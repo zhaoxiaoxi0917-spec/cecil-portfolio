@@ -1,860 +1,384 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="赵松杰 (Cecil) — AI 影视导演 & AIGC 制片工作流架构师。近 100 部海外 AI 真人短剧实战，主力攻坚前 10 集一卡核心钩子，自研 13+ 导演 Skill、9-Agent 协同流水线与 6–12s/段双引擎自动投产体系。">
-  <meta name="theme-color" content="#141918">
-  <meta property="og:title" content="cecil. — 赵松杰 · AI 影视导演 & 工作流架构师">
-  <meta property="og:description" content="近 100 部海外 AI 短剧实战 · 前 10 集一卡核心攻坚 · 13+ Skills & 9-Agent 流水线 · 6–12s/段双引擎自动投产。">
-  <meta property="og:type" content="website">
-  <title>cecil. — 赵松杰 · AI 影视导演 &amp; 制片工作流架构师</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23141918'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%23d9ee99' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='-apple-system,sans-serif' font-weight='700' font-size='32' fill='%23eeeae1'%3Ec%3Ctspan fill='%23d9ee99'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <title>CECIL ZHAO · 赵松杰 — AI Film Director &amp; Creative Producer</title>
+  <meta name="description" content="赵松杰（Cecil Zhao）个人品牌与电影导演作品集 V2.0：故事先于技术。海外真人 AI 短剧全流程导演、剧作与场面调度、视觉资产管理与 AI 影视工作流研发。">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    /* Home — Proposal B: Independent Film Studio / A24 Screening Room */
+    .hero-stage {
+      position: relative;
+      background: var(--charcoal-deep);
+      color: var(--paper);
+      min-height: min(92vh, 860px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.72; filter: contrast(1.04) saturate(0.88);
+      transition: opacity 380ms var(--ease-expo);
+    }
+    .hero-vignette {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(18,21,19,0.74) 0%, rgba(18,21,19,0.20) 38%, rgba(18,21,19,0.56) 72%, rgba(28,32,30,0.96) 100%);
+    }
+    .hero-body { position: relative; z-index: 2; padding: 180px 0 64px; }
+    .hero-left { grid-column: 1 / 8; }
+    .hero-right { grid-column: 9 / 13; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; text-align: right; }
+    .hero-kicker { color: var(--terracotta-hi); margin-bottom: 16px; }
+    .hero-h1 { font-family: var(--serif-zh); font-size: clamp(38px, 4.4vw, 60px); line-height: 1.14; letter-spacing: 0.04em; color: var(--paper); font-weight: 600; margin-bottom: 12px; }
+    .hero-sub { font-family: var(--serif-en); font-style: italic; font-size: clamp(19px, 1.8vw, 24px); color: rgba(243,240,233,0.86); margin-bottom: 22px; }
+    .hero-p { font-size: 16px; line-height: 1.8; color: rgba(243,240,233,0.80); max-width: 540px; margin-bottom: 32px; }
+    .hero-cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .plate-switcher { border-top: 1px solid var(--rule-dark); padding-top: 14px; width: 100%; max-width: 300px; }
+    .plate-tabs { display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 10px; }
+    .plate-tab { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--stone); padding-bottom: 3px; border-bottom: 1px solid transparent; }
+    .plate-tab.active, .plate-tab:hover { color: var(--paper); border-bottom-color: var(--terracotta-hi); }
+    .plate-desc { font-size: 12px; color: var(--stone); line-height: 1.6; }
+    .plate-desc strong { display: block; color: var(--paper); font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; margin-bottom: 3px; }
+
+    /* Section 03: Selected Works (4-Up 2:3 Slate + Wide Feature) */
+    .poster-col { grid-column: span 3; display: flex; flex-direction: column; }
+    .poster-link { display: block; }
+    .poster-box { aspect-ratio: 2 / 3; background: var(--charcoal); overflow: hidden; margin-bottom: 14px; }
+    .poster-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 420ms var(--ease-expo); }
+    .poster-link:hover .poster-box img { transform: scale(1.028); }
+    .poster-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--stone); margin-bottom: 6px; }
+    .poster-meta .tag { color: var(--terracotta); }
+    .poster-title { font-family: var(--serif-en); font-size: 20px; line-height: 1.24; color: var(--ink); transition: color var(--t-fast) var(--ease-expo); }
+    .poster-link:hover .poster-title { color: var(--terracotta); }
+    .poster-zh { font-size: 13px; color: var(--ink-2); margin-top: 5px; }
+    .poster-actions { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; }
+    .play-text-btn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--ink); }
+    .play-text-btn:hover { color: var(--terracotta); }
+
+    .feature-wide { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--rule); align-items: center; }
+    .fw-img { grid-column: 1 / 8; aspect-ratio: 16 / 9; background: var(--charcoal); overflow: hidden; }
+    .fw-img img { width: 100%; height: 100%; object-fit: cover; }
+    .fw-copy { grid-column: 9 / 13; }
+    .fw-copy h3 { font-family: var(--serif-zh); font-size: 26px; line-height: 1.32; margin: 10px 0 14px; }
+    .fw-copy p { font-size: 15px; line-height: 1.8; color: var(--ink-2); margin-bottom: 22px; }
+
+    /* Section 04: Screening Room Profile */
+    .dark-bio-l { grid-column: 1 / 7; padding-right: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .dark-bio-r { grid-column: 8 / 13; }
+    .dark-quote { font-family: var(--serif-zh); font-size: clamp(24px, 2.5vw, 32px); line-height: 1.44; color: var(--paper); margin: 16px 0 24px; }
+    .dark-p { font-size: 16px; line-height: 1.82; color: var(--ink-dark-2); margin-bottom: 18px; }
+    .credit-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; border-top: 1px solid var(--rule-dark); padding-top: 24px; margin-top: 24px; }
+    .credit-strip .val { font-family: var(--serif-en); font-size: 28px; color: var(--paper); line-height: 1.1; }
+    .credit-strip .lbl { font-size: 13px; color: var(--stone); margin-top: 6px; line-height: 1.5; }
+
+    /* Section 05 & 06: Split Architecture */
+    .cap-col { grid-column: 1 / 7; padding-right: 28px; }
+    .sys-col { grid-column: 7 / 13; padding-left: 28px; border-left: 1px solid var(--rule); }
+    .list-item { display: block; padding: 20px 0; border-top: 1px solid var(--rule); transition: border-color var(--t-fast) var(--ease-expo); }
+    .list-item:last-of-type { border-bottom: 1px solid var(--rule); }
+    .list-item:hover .li-title { color: var(--terracotta); }
+    .li-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+    .li-title { font-family: var(--serif-zh); font-size: 19px; color: var(--ink); transition: color var(--t-fast) var(--ease-expo); }
+    .li-desc { font-size: 14px; line-height: 1.76; color: var(--ink-2); }
+
+    /* Section 07: Condensed Career Trajectory */
+    .tl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .tl-block { border-top: 1px solid var(--rule-strong); padding-top: 18px; }
+    .tl-block .yr { color: var(--terracotta); margin-bottom: 8px; }
+    .tl-block .org { font-family: var(--serif-zh); font-size: 18px; margin-bottom: 8px; }
+    .tl-block .txt { font-size: 14px; line-height: 1.74; color: var(--ink-2); }
+
+    @media (max-width: 1080px) {
+      .poster-col { grid-column: span 4; }
+      .fw-img { grid-column: 1 / 6; }
+      .fw-copy { grid-column: 6 / 9; }
+      .dark-bio-l { grid-column: 1 / 5; padding-right: 12px; }
+      .dark-bio-r { grid-column: 5 / 9; }
+      .cap-col, .sys-col { grid-column: 1 / -1; padding: 0; border-left: none; }
+      .sys-col { margin-top: 48px; }
+      .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .hero-stage { min-height: 620px; }
+      .hero-body { padding: 112px 0 40px; }
+      .hero-left, .hero-right, .fw-img, .fw-copy, .dark-bio-l, .dark-bio-r { grid-column: 1 / -1; }
+      .hero-right { align-items: flex-start; text-align: left; margin-top: 28px; }
+      .plate-tabs { justify-content: flex-start; }
+      .poster-col { grid-column: span 2; }
+      .poster-title { font-size: 16px; }
+      .poster-actions { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .dark-bio-l { padding-right: 0; }
+      .tl-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳转至正文</a>
+  <a class="skip-link" href="#main">跳至正文</a>
 
-  <!-- 00 / STICKY STUDIO HEADER -->
-  <header class="site-header" id="site-header">
-    <nav class="wrap nav" aria-label="主导航">
-      <a class="brand" href="#home" aria-label="返回顶部">
-        <span class="brand-word">cecil<span>.</span></span>
-        <span class="brand-sep" aria-hidden="true">/</span>
-        <span class="brand-cn">赵松杰</span>
-      </a>
+  <!-- SECTION 01 + 02: TOP NAV + FULL-BLEED CINEMA HERO (NO AI PORTRAIT) -->
+  <section class="hero-stage" aria-label="电影视觉开篇">
+    <div class="hero-bg"><img id="hero-plate-img" src="assets/visual-studies/scene-indigo-stage.jpg" alt="靛蓝星幕复古音乐舞台视觉研究"></div>
+    <div class="hero-vignette"></div>
+    <div id="site-nav"></div>
 
-      <button class="nav-toggle mono" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">MENU</button>
-
-      <div class="nav-links" id="nav-links">
-        <a href="#work" data-nav="work">作品案例</a>
-        <a href="#lab" data-nav="lab">分镜实验室</a>
-        <a href="#workflow" data-nav="workflow">开源与工作流</a>
-        <a href="#gallery" data-nav="gallery">导演画廊</a>
-        <a href="#career" data-nav="career">履历与联系</a>
+    <div class="hero-body">
+      <div class="wrap grid">
+        <div class="hero-left">
+          <div class="mono hero-kicker">赵松杰 / CECIL ZHAO · AI FILM DIRECTOR &amp; CREATIVE PRODUCER</div>
+          <h1 class="hero-h1">故事先于技术。</h1>
+          <div class="hero-sub">Narrative Craft, Mise-en-Scène &amp; AI Film Production.</div>
+          <p class="hero-p">兼具头部综艺研发、实拍短剧剧组制片与海外 AI 真人短剧全流程导演实践。以剧作因果、三维场面调度与电影级视听控制为核心，构建可验证、可返修的 AI 影视生产工作流。</p>
+          <div class="hero-cta-row">
+            <a class="btn-paper" href="films.html">观看作品集 →</a>
+            <a class="btn-ghost-dark" href="resume.html">查看个人简历</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="plate-switcher" aria-label="首屏原创视觉研究切换">
+            <div class="plate-tabs" role="tablist">
+              <button type="button" class="plate-tab active" data-plate="0">01 舞台</button>
+              <button type="button" class="plate-tab" data-plate="1">02 庄园</button>
+              <button type="button" class="plate-tab" data-plate="2">03 城堡</button>
+            </div>
+            <div class="plate-desc" id="hero-plate-caption">
+              <strong>VISUAL STUDY · PLATE 01 · 16:9</strong>
+              靛蓝星幕复古舞台 · 原创视觉研究（非商业成片）
+            </div>
+          </div>
+        </div>
       </div>
-
-      <a class="nav-end mono" href="https://github.com/zhaoxiaoxi0917-spec" target="_blank" rel="noopener">GITHUB ↗</a>
-    </nav>
-  </header>
+    </div>
+  </section>
 
   <main id="main">
-    <!-- 00 / HERO (A24 / Criterion Monograph Dark) -->
-    <section class="hero-wrap" id="home">
-      <div class="wrap hero">
-        <div class="hero-copy">
-          <div class="eyebrow">INDEPENDENT CREATIVE / AI FILM DIRECTOR &amp; WORKFLOW ARCHITECT</div>
-          <h1>cecil<em>.</em><br>DIRECT<br><em>THE</em> STORY.</h1>
-          <h2>赵松杰 · AI 影视导演 · AIGC 制片工作流架构师</h2>
-          <p class="hero-lead">
-            累计参与<strong>近 100 部海外 AI 真人短剧</strong>全流程制作，主力攻坚商业短剧<strong>前 10 集「一卡」核心钩子与定调段落</strong>。将实拍剧组工业基准、电影视听调度与 Multi-Agent 自动化工程编译为低返修、高吞吐的规模化生产力。
-          </p>
-          <div class="actions">
-            <a class="btn primary" href="#work">探索作品案例 <span aria-hidden="true">↘</span></a>
-            <a class="btn" href="#workflow">GitHub 开源生态 <span aria-hidden="true">↗</span></a>
-            <a class="btn ghost" href="#lab">进入七栏分镜实验室 →</a>
-          </div>
-        </div>
-
-        <!-- Viewfinder Hero Frame with Live Portrait / Blocking Toggle -->
-        <div class="heroart" id="heroart" aria-label="导演主视觉与场面调度视窗">
-          <div class="arttop mono">
-            <span id="heroart-label">FIG. 01 / DIRECTOR PORTRAIT · BEIJING</span>
-            <div class="hero-switcher" role="tablist" aria-label="主视窗视图切换">
-              <button class="hero-tab" type="button" role="tab" id="hero-tab-portrait" data-hero-view="portrait" aria-selected="true">导演肖像</button>
-              <button class="hero-tab" type="button" role="tab" id="hero-tab-blocking" data-hero-view="blocking" aria-selected="false">场面调度</button>
-            </div>
-          </div>
-
-          <!-- Viewfinder Corner Brackets -->
-          <div class="vf-corners" aria-hidden="true">
-            <span class="vf tl"></span>
-            <span class="vf tr"></span>
-            <span class="vf bl"></span>
-            <span class="vf br"></span>
-          </div>
-
-          <!-- View A: Director Editorial Portrait -->
-          <div class="hero-pane" id="hero-pane-portrait" role="tabpanel" aria-labelledby="hero-tab-portrait">
-            <div class="hero-portrait-stage">
-              <img
-                src="assets/portraits/portrait-hero.jpg"
-                alt="赵松杰 (Cecil) 导演编辑风主肖像"
-                loading="eager"
-                decoding="sync"
-              >
-              <div class="hero-portrait-grade" aria-hidden="true"></div>
-            </div>
-          </div>
-
-          <!-- View B: Architectural Scene Blocking Floorplan SVG -->
-          <div class="hero-pane hero-pane-svg" id="hero-pane-blocking" role="tabpanel" aria-labelledby="hero-tab-blocking" hidden>
-            <svg viewBox="0 0 500 470" role="img" aria-label="办公室长桌、演员位置与同侧镜位的导演平面调度图">
-              <defs>
-                <linearGradient id="hero-floor" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#3c493b"/>
-                  <stop offset="1" stop-color="#19231b"/>
-                </linearGradient>
-                <linearGradient id="hero-table" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#c4aa7d"/>
-                  <stop offset="1" stop-color="#695944"/>
-                </linearGradient>
-                <pattern id="hero-grid" width="30" height="30" patternUnits="userSpaceOnUse">
-                  <path d="M30 0H0V30" fill="none" stroke="#9caa90" stroke-opacity=".18"/>
-                </pattern>
-              </defs>
-              <rect x="35" y="38" width="430" height="392" fill="url(#hero-floor)" stroke="#85917b"/>
-              <rect x="35" y="38" width="430" height="392" fill="url(#hero-grid)"/>
-              <path d="M155 430H220M220 430H280M280 430H345" fill="none" stroke="#a9b397" stroke-width="3"/>
-              <rect x="220" y="425" width="60" height="7" fill="#927b5a" stroke="#d2c39a"/>
-              <path d="M250 65V407" stroke="#d9ee99" stroke-dasharray="5 8" opacity=".82"/>
-              <rect x="182" y="130" width="136" height="210" rx="3" fill="url(#hero-table)" stroke="#d2c39a"/>
-              <rect x="202" y="144" width="55" height="30" rx="2" fill="#2b3829" stroke="#a4b191"/>
-              <circle cx="198" cy="232" r="10" fill="#e5d092"/>
-              <path d="M198 232L123 300L142 170Z" fill="#d5c281" opacity=".18"/>
-              <g fill="#d9ee99" stroke="#172219" stroke-width="4">
-                <circle cx="250" cy="103" r="16"/>
-                <circle cx="250" cy="370" r="16"/>
-              </g>
-              <text x="250" y="79" fill="#d9ee99" text-anchor="middle" font-size="12" font-family="ui-monospace,monospace">ELLIS</text>
-              <text x="250" y="403" fill="#d9ee99" text-anchor="middle" font-size="12" font-family="ui-monospace,monospace">NORA</text>
-              <g fill="none" stroke="#d9ee99" stroke-width="1.5">
-                <path d="M385 152L270 115M385 152L289 204M385 285L285 245M385 285L267 354"/>
-                <path d="M385 152V285" stroke-dasharray="5 6"/>
-                <circle cx="385" cy="152" r="8" fill="#d9ee99"/>
-                <circle cx="385" cy="285" r="8" fill="#d9ee99"/>
-              </g>
-              <g fill="#d9ee99" font-family="ui-monospace,monospace" font-size="10">
-                <text x="398" y="156">CAM A · 65mm</text>
-                <text x="398" y="289">CAM B · 40mm</text>
-                <text x="54" y="61">N ↑</text>
-                <text x="54" y="416">180° AXIS / SAME-SIDE</text>
-              </g>
-            </svg>
-          </div>
-
-          <div class="artbottom mono">
-            <span id="heroart-foot">CECIL ZHAO · MONOGRAPH EDITION 2026</span>
-            <span class="cross">✳ 01 — 08</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4-Column Hairline Stats Strip -->
-      <div class="wrap stats" aria-label="核心实战与工作流指标">
-        <div class="stat">
-          <strong>近100部</strong>
-          <span>海外 AI 真人短剧实战交付 · Seedance 2.5</span>
-        </div>
-        <div class="stat">
-          <strong>前10集</strong>
-          <span>主力攻坚商业短剧「一卡」核心钩子与定调</span>
-        </div>
-        <div class="stat">
-          <strong>13+ / 9-Agent</strong>
-          <span>自研导演 Skill 套件与多智能体协同流水线</span>
-        </div>
-        <div class="stat">
-          <strong>6–12s</strong>
-          <span>双引擎单段自动投产 · 0-Token 投前防错</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 01 / SELECTED WORK (Warm Archival Script Paper) -->
-    <section class="sect paper" id="work">
+    <!-- SECTION 03: SELECTED WORKS -->
+    <section class="sec-paper">
       <div class="wrap">
-        <div class="sectionhead">
+        <div class="sec-head">
           <div>
-            <div class="eyebrow">01 / SELECTED WORK &amp; CRAFT ARCHIVE</div>
-            <h2>精选实战与研究案例</h2>
+            <div class="mono kicker">01 / SELECTED FILMS &amp; DIRECTING ARCHIVE</div>
+            <h2 class="h2-sec">精选作品展映</h2>
           </div>
-          <p>
-            遵循<strong>混合安全展示边界</strong>：结合原创非涉密空间光影原画与脱敏导演平面调度示意，系统呈现海外 AI 短剧前 10 集「一卡」攻坚、群像调度、静态资产光影与单镜定向返修方法。
-          </p>
+          <a class="link-underline" href="films.html">ALL FILMS &amp; STUDIES (12) →</a>
         </div>
 
-        <div class="filters" role="toolbar" aria-label="案例分类筛选">
-          <button class="filter" type="button" data-filter="all" aria-pressed="true">全部 <span class="fcount">8</span></button>
-          <button class="filter" type="button" data-filter="card1" aria-pressed="false">前10集一卡 <span class="fcount">2</span></button>
-          <button class="filter" type="button" data-filter="blocking" aria-pressed="false">场面与群像调度 <span class="fcount">2</span></button>
-          <button class="filter" type="button" data-filter="assets" aria-pressed="false">视觉资产与光影 <span class="fcount">2</span></button>
-          <button class="filter" type="button" data-filter="qa" aria-pressed="false">成片返修与质检 <span class="fcount">1</span></button>
-          <button class="filter" type="button" data-filter="research" aria-pressed="false">视听研究 <span class="fcount">1</span></button>
-        </div>
+        <div class="grid" id="home-poster-grid"></div>
 
-        <div class="projects" id="projects"></div>
-
-        <div class="work-meta">
-          <p class="smallnote mono" id="case-count" aria-live="polite">显示 8 / 8 项实战与研究案例</p>
-          <p class="smallnote">注：每项案例均清晰标注「原创空间资产图」与「脱敏调度示意图 / 开源预演」，严格遵守商业 NDA，不泄露未上线剧目原稿与保密客户素材。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 / STORYBOARD & V5.0 LAB (Deep Studio Dark) -->
-    <section class="sect" id="lab">
-      <div class="wrap">
-        <div class="sectionhead">
-          <div>
-            <div class="eyebrow">02 / STORYBOARD &amp; V5.0 DIRECTOR LAB</div>
-            <h2>把一场戏拍清楚。</h2>
+        <div class="grid feature-wide">
+          <div class="fw-img">
+            <img src="assets/visual-studies/scene-castle.jpg" alt="奇幻建筑空间视觉研究" data-lightbox-img="assets/visual-studies/scene-castle.jpg" data-lightbox-title="VISUAL STUDY · 中世纪欧洲城堡空间建立图（原创视觉研究）" style="cursor:zoom-in;">
           </div>
-          <p>
-            从开源预演案例提取 30 秒 8 镜的导演意图，并与 V5.0 七栏结构解剖及 R01–R24 质检防线打通。切换顶部模式体验交互播放器与七栏编译规范。
-          </p>
-        </div>
-
-        <!-- Lab Mode Switcher -->
-        <div class="lab-bar">
-          <div class="lab-tabs" role="tablist" aria-label="分镜实验室模式切换">
-            <button class="lab-tab" type="button" role="tab" id="tab-player" aria-selected="true" aria-controls="panel-player">
-              <span class="mono">MODE A</span>
-              <span>八镜 30 秒分镜播放器</span>
-            </button>
-            <button class="lab-tab" type="button" role="tab" id="tab-anatomy" aria-selected="false" aria-controls="panel-anatomy">
-              <span class="mono">MODE B</span>
-              <span>七栏导演 V5.0 结构解剖 · R01–R24 防线</span>
-            </button>
-          </div>
-          <div class="lab-specs mono">
-            <span>SEEDANCE 2.5 · 9:16</span>
-            <span>30.0s · 8 SHOTS</span>
-            <span>3200K / 500T</span>
-          </div>
-        </div>
-
-        <!-- MODE A: 8-Shot Interactive Storyboard Player -->
-        <div class="lab-panel" id="panel-player" role="tabpanel" aria-labelledby="tab-player">
-          <div class="workbench">
-            <div class="caseinfo">
-              <div class="kicker">CASE 08 / ORIGINAL TEXT PREVIS</div>
-              <h3>一张没有签过的文件</h3>
-              <p>
-                深夜高层办公室，Nora 站在长桌南端追问，Ellis 坐在北端按住文件夹。戏剧冲突不是争夺文件，而是逼对方亲口承认没有签过。
-              </p>
-              <div class="quote">“I didn't sign it.”</div>
-              <p>
-                导演策略：先用空桌面距离建立关系，Ellis 两次发言刻意复用完全相同的 65mm 机位形成对照，把全段唯一一次缓慢推近留给听者接收真相。结尾回到原关系，文件始终无交接。
-              </p>
-              <div class="specs">
-                <div><strong>30s</strong><span>规划总时长</span></div>
-                <div><strong>08</strong><span>连续镜头单元</span></div>
-                <div><strong>9:16</strong><span>目标竖屏画幅</span></div>
-                <div><strong>3200K</strong><span>唯一物理动机光</span></div>
-              </div>
-              <div class="actions">
-                <a class="btn" target="_blank" rel="noopener" href="https://github.com/zhaoxiaoxi0917-spec/zhao-xiaoxi-director-25/blob/main/skills/zhao-xiaoxi-director-25/references/08-worked-examples.md">查看完整导演台源案例 ↗</a>
-              </div>
-            </div>
-
-            <div class="viewer">
-              <div class="viewer-dual">
-                <div class="viewbox">
-                  <div class="viewhead mono">
-                    <span>FLOOR PLAN · 180° AXIS</span>
-                    <span id="fp-cam-tag">CAM A · 35mm</span>
-                  </div>
-                  <div class="viewframe" id="floorplan-svg"></div>
-                </div>
-
-                <div class="viewbox">
-                  <div class="viewhead mono">
-                    <span>9:16 FRAME PREVIS</span>
-                    <span id="frame-tc-tag">0.00—4.00s</span>
-                  </div>
-                  <div class="viewframe" id="framing-svg"></div>
-                </div>
-              </div>
-
-              <div class="transport">
-                <button class="tbtn" id="btn-prev" type="button" aria-label="上一镜">← 上一镜</button>
-                <button class="tbtn tplay" id="btn-play" type="button" aria-pressed="false">▶ 自动预演 30s</button>
-                <button class="tbtn" id="btn-next" type="button" aria-label="下一镜">下一镜 →</button>
-                <span class="mono kb-hint">支持方向键 ← / → 逐镜切换</span>
-              </div>
-
-              <div class="timeline" id="timeline" role="group" aria-label="八镜分镜时间轴"></div>
-              <div class="shotdesc" id="shotdesc" aria-live="polite"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODE B: V5.0 7-Column Anatomy & R01–R24 Guardrails -->
-        <div class="lab-panel" id="panel-anatomy" role="tabpanel" aria-labelledby="tab-anatomy" hidden>
-          <div class="anatomy-shell">
-            <div class="anatomy-nav" id="anatomy-nav" role="tablist" aria-label="七栏栏目切换"></div>
-            <div class="anatomy-detail" id="anatomy-detail" aria-live="polite"></div>
-          </div>
-
-          <div class="constitution-bar">
-            <div class="const-head mono">
-              <span>6大视觉成像宪法（开工六选一 · 全集严禁漂移）</span>
-              <span>R01–R24 质检门禁 · 14条 P0 一票否决</span>
-            </div>
-            <div class="const-grid">
-              <span>01 现代数字电影写实</span>
-              <span>02 化学胶片实拍（250D / 500T）</span>
-              <span>03 温润柔光言情</span>
-              <span>04 高反差冷峻暗夜</span>
-              <span>05 史诗宽银幕</span>
-              <span>06 风格图定制媒介</span>
+          <div class="fw-copy">
+            <div class="mono kicker">05 / VISUAL DEVELOPMENT &amp; VARIETY ARCHIVE</div>
+            <h3>从舞台与奇幻空间研究，到 2025 商业内容一手实证</h3>
+            <p>整合《女巫的委托人》20 段 221 镜空场站位返修、《Hitched to the Secret Mogul》48 张场景精修，以及 2023–2025 年《无名歌手-SingAgain》研发、PEL 4952W 话题与腾讯巴黎奥运《中国星耀》真实原件归档。</p>
+            <div style="display:flex;gap:20px;flex-wrap:wrap;">
+              <a class="link-underline" href="project.html?id=variety-singagain-olympics">查看 2025 商业与综艺实证 →</a>
+              <a class="link-underline" href="visual.html">进入视觉开发画廊 →</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 03 / OPEN-SOURCE GITHUB, 9-AGENT ARCHITECTURE & WORKFLOW (Warm Script Paper) -->
-    <section class="sect paper" id="workflow">
-      <div class="wrap">
-        <div class="sectionhead">
+    <!-- SECTION 04: PERSONAL CREATIVE PROFILE (OFFICIAL ORIGINAL PORTRAIT ONLY) -->
+    <section class="sec-dark">
+      <div class="wrap grid">
+        <div class="dark-bio-l">
           <div>
-            <div class="eyebrow">03 / OPEN-SOURCE ECOSYSTEM &amp; PRODUCTION WORKFLOW</div>
-            <h2>开源体系与制片工程</h2>
+            <div class="mono kicker">02 / DIRECTOR'S PROFILE</div>
+            <h2 class="dark-quote">“看一部好剧、听一首好歌，期待有一天我也可以创作出来，享受它。”</h2>
+            <p class="dark-p">赵松杰（Cecil Zhao），毕业于四川传媒学院。从湖南小梦马综艺台本、英雄电竞 PEL 赛事 UGC、腾讯体育巴黎奥运商业化视频号、湖南七维动力海外版权综艺研发，到点众科技实拍短剧《长恨长勿念》现场制片与河南大象融媒体编导，现于北京红棉小冰科技专注海外 AI 真人短剧全流程导演制作。</p>
+            <p class="dark-p">传统影视与商业内容的长期积累，让我面对生成式视频时始终先问三个导演问题：这场戏人物要什么？摄影机站在哪一侧最残酷也最准确？剪辑切点落在哪半秒情绪才成立？</p>
+            <div style="margin-top:20px;">
+              <a class="link-underline" style="color:var(--paper);" href="about.html">阅读完整个人自述 →</a>
+            </div>
           </div>
-          <p>
-            不是让模型代替导演判断，而是将导演方法、静态资产防污染协议、9-Agent 协同分工与双引擎自动化投产封装为可审计、可复用的开源工具栈。
-          </p>
-        </div>
-
-        <!-- 3 Live GitHub Repositories -->
-        <div class="repo-grid">
-          <a class="repo-card" href="https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills" target="_blank" rel="noopener">
-            <div class="repo-top mono">
-              <span>REPO 01 / DIRECTOR &amp; QA SKILLS</span>
-              <span class="repo-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>ai-drama-director-skills</h3>
-            <p>
-              完整开源 <strong>01–08 &amp; 13</strong> 全套 AI 短剧导演、场景资产、图像提示词与独立质检 Skill，内含 <strong>A00–A07 + Expert</strong> 9-Agent 角色协议与 Python 硬校验脚本。
-            </p>
-            <div class="repo-tags">
-              <span>V5.0 七栏内核</span>
-              <span>R01–R24 质检门禁</span>
-              <span>9-Agent 角色规范</span>
-              <span>资产单责防污染</span>
-            </div>
-            <div class="repo-foot mono">
-              <span>zhaoxiaoxi0917-spec/ai-drama-director-skills</span>
-              <strong>查看仓库 →</strong>
-            </div>
-          </a>
-
-          <a class="repo-card" href="https://github.com/zhaoxiaoxi0917-spec/ai-drama-production-workflow" target="_blank" rel="noopener">
-            <div class="repo-top mono">
-              <span>REPO 02 / AUTOMATION &amp; WORKBENCH</span>
-              <span class="repo-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>ai-drama-production-workflow</h3>
-            <p>
-              工业级 AIGC 视频自动化生产引擎与全栈本地工作台：<strong>主备双引擎 6–12 秒/段自动投产</strong>、0-Token 秒级投前防错、SHA-256 防重，以及 <strong>ZXX Drama Studio</strong> 全栈原型。
-            </p>
-            <div class="repo-tags">
-              <span>6–12s/段双引擎</span>
-              <span>0-Token 投前防错</span>
-              <span>FastAPI + React</span>
-              <span>Chrome 扩展 &amp; MCP</span>
-            </div>
-            <div class="repo-foot mono">
-              <span>zhaoxiaoxi0917-spec/ai-drama-production-workflow</span>
-              <strong>查看仓库 →</strong>
-            </div>
-          </a>
-
-          <a class="repo-card" href="https://github.com/zhaoxiaoxi0917-spec/zhao-xiaoxi-director-25" target="_blank" rel="noopener">
-            <div class="repo-top mono">
-              <span>REPO 03 / CINEMA CRAFT EDITION</span>
-              <span class="repo-arrow" aria-hidden="true">↗</span>
-            </div>
-            <h3>zhao-xiaoxi-director-25</h3>
-            <p>
-              「赵小惜导演台 2.5」影视视听知识体系：沉淀 <strong>20 份导演参考模块</strong>、<strong>164 项电影视听技法</strong>、<strong>19 类典型场景调度案例</strong> 与 12 部高口碑影视作品美学研究。
-            </p>
-            <div class="repo-tags">
-              <span>20 份参考模块</span>
-              <span>164 项视听技法</span>
-              <span>19 类场景调度</span>
-              <span>七栏/九栏双轨</span>
-            </div>
-            <div class="repo-foot mono">
-              <span>zhaoxiaoxi0917-spec/zhao-xiaoxi-director-25</span>
-              <strong>查看仓库 →</strong>
-            </div>
-          </a>
-        </div>
-
-        <!-- Interactive 9-Agent Pipeline & L0–L3 Compute Tiering -->
-        <div class="arch-panel">
-          <div class="arch-head">
+          <div class="credit-strip">
             <div>
-              <div class="eyebrow">9-AGENT PIPELINE &amp; L0–L3 COMPUTE TIERING</div>
-              <h3>多智能体协同制片流水线</h3>
+              <div class="val">1,500+</div>
+              <div class="lbl">剧集、电影与综艺阅片档案（2025 作品集实证）</div>
             </div>
-            <div class="tier-filters" role="group" aria-label="按算力层级筛选 Agent">
-              <button class="tier-btn" type="button" data-tier="all" aria-pressed="true">全部层级</button>
-              <button class="tier-btn" type="button" data-tier="L0" aria-pressed="false">L0 · 0-Token 脚本</button>
-              <button class="tier-btn" type="button" data-tier="L1" aria-pressed="false">L1 · 轻量执行</button>
-              <button class="tier-btn" type="button" data-tier="L2" aria-pressed="false">L2 · 协同中模</button>
-              <button class="tier-btn" type="button" data-tier="L3" aria-pressed="false">L3 · 主力推理</button>
-            </div>
-          </div>
-
-          <div class="agent-flow" id="agent-flow" role="list"></div>
-          <div class="agent-inspector" id="agent-inspector" aria-live="polite"></div>
-        </div>
-
-        <!-- Dual-Engine & ZXX Drama Studio -->
-        <div class="studio-split">
-          <div class="studio-box">
-            <div class="studio-top mono">
-              <span>DUAL-ENGINE AUTO-SUBMISSION</span>
-              <span>6–12s / SEGMENT</span>
-            </div>
-            <h3>松耦合双引擎视频自动投产</h3>
-            <p class="studio-lead">
-              全剧平台资产库单次缓存、0 切页、0 重搜弹窗；投前执行 0-Token P0/P1 秒级防错，拿到回执即落盘交付。
-            </p>
-            <div class="dual-cards">
-              <div class="mini-card">
-                <span class="mono">ENGINE A · PRIMARY</span>
-                <strong>6–12 秒 / 段</strong>
-                <p>单页剪贴板 JSON 连发：标准库内 IP 与远程场景/道具直连，自动核对标签数，0 重置连发回执。</p>
-              </div>
-              <div class="mini-card">
-                <span class="mono">ENGINE B · FALLBACK</span>
-                <strong>~23 秒 / 段</strong>
-                <p>本机 127.0.0.1 便携桥接：应对本地带人脸图上传与 20+ 段复杂批次，原文零改动断言与断点续传。</p>
-              </div>
-            </div>
-            <div class="guard-strip mono">
-              <span>✓ 含人脸自动分流 IP 槽</span>
-              <span>✓ 悬空引用 P0 阻断</span>
-              <span>✓ SHA-256 防重复扣费</span>
-            </div>
-          </div>
-
-          <div class="studio-box">
-            <div class="studio-top mono">
-              <span>LOCAL FULL-STACK PROTOTYPE</span>
-              <span>ZXX DRAMA STUDIO</span>
-            </div>
-            <h3>ZXX Drama Studio 本地制片工作台</h3>
-            <p class="studio-lead">
-              自研本地/局域网全栈桌面制片原型，默认 Dry-Run 安全演练防误扣费，打通导演知识库、批编译与质检闭环。
-            </p>
-            <div class="bento-4">
-              <div class="bento-item">
-                <span class="mono">01 · BACKEND</span>
-                <strong>FastAPI 19 业务服务</strong>
-                <p>剧本拆解、批量编译、资产扫描、硬校验与多模型编排服务</p>
-              </div>
-              <div class="bento-item">
-                <span class="mono">02 · FRONTEND</span>
-                <strong>React 导演可视化台</strong>
-                <p>剧目资产矩阵、A05 独立复审建议、知识库检索与批次追踪</p>
-              </div>
-              <div class="bento-item">
-                <span class="mono">03 · EXTENSION</span>
-                <strong>Chrome 扩展与 CDP</strong>
-                <p>参考链接安全抓取、双源资产对照看板与外部平台安全调度</p>
-              </div>
-              <div class="bento-item">
-                <span class="mono">04 · PROTOCOL</span>
-                <strong>MCP Server 工具接入</strong>
-                <p>向 Antigravity / Codex 等 AI Agent 暴露工具形成人机闭环</p>
-              </div>
+            <div>
+              <div class="val">~100 部</div>
+              <div class="lbl">海外 AI 短剧参与 · 主力前 10 集「一卡」定调（本地实证 18+ 部抽样与 218 条台账）</div>
             </div>
           </div>
         </div>
-
-        <!-- 6-Step Hairline Production Method Grid (GPT Signature Structure) -->
-        <div class="subhead">
-          <div class="eyebrow">PRODUCTION DISCIPLINE / 6-STEP METHOD</div>
-          <h3>六步工业化制片方法</h3>
-        </div>
-        <div class="steps">
-          <article class="step">
-            <span class="index">01 / SCRIPT</span>
-            <h4>零改词剧本研读</h4>
-            <p>拆解人物目标、戏剧弧、信息差与三层知情表；100% 冻结英语原对白，严控 ≤70–75 词/30s 节奏预算。</p>
-          </article>
-          <article class="step">
-            <span class="index">02 / ASSETS</span>
-            <h4>双源资产与单责隔离</h4>
-            <p>8 线程并发拉取图文审图看板，核对出入口、光源与道具持有态；严禁空场图含人影、人设板污染姿态。</p>
-          </article>
-          <article class="step">
-            <span class="index">03 / BLOCKING</span>
-            <h4>A/I/L 平面排演与调度</h4>
-            <p>废除东西南北罗盘，以物理世界坐标锚定空间；按七步因果与 180° 同侧轴线收口全员站位与段末 6 项交接卡。</p>
-          </article>
-          <article class="step">
-            <span class="index">04 / CINEMATOGRAPHY</span>
-            <h4>视觉宪法与摄影美学</h4>
-            <p>开工六选一锁定全集唯一视觉成像地基，规划对角线 FOV、物理动机光、L1–L5 情绪张力与四档运动控制。</p>
-          </article>
-          <article class="step">
-            <span class="index">05 / COMPILE</span>
-            <h4>七栏编译与自动投产</h4>
-            <p>编译为单栏单责的 Seedance 2.5 V5.0 七栏正文，落盘即跑硬校验脚本，再由双引擎 6–12 秒/段自动投产。</p>
-          </article>
-          <article class="step">
-            <span class="index">06 / QUALITY</span>
-            <h4>独立质检与单镜返修</h4>
-            <p>A05 独立盲审 R01–R24 门禁（14 条 P0 零容忍）；成片后回溯最早错镜，用局部精准指令终结整段盲抽。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / DIRECTOR'S GALLERY & CRAFT SYSTEMS (Deep Studio Dark Monograph) -->
-    <section class="sect gallery-sect" id="gallery">
-      <div class="wrap">
-        <div class="sectionhead">
-          <div>
-            <div class="eyebrow">04 / DIRECTOR'S MONOGRAPH · THREE PILLARS</div>
-            <h2>导演三面画廊与能力体系</h2>
-          </div>
-          <p>
-            三组极简建筑光影编辑风肖像，构成完整的复合底色：从商业内容与实拍剧组一线，走向电影视听语法与 Multi-Agent 制片工程。
-          </p>
-        </div>
-
-        <!-- A24 Monograph Portrait Triptych -->
-        <div class="triptych-grid" id="triptych-grid">
-          <article class="monograph-card is-active" tabindex="0">
-            <div class="mono-frame">
-              <div class="mono-top mono">
-                <span>FRAME 01 / ORIGIN</span>
-                <span>24MM · STUDIO DAYLIGHT</span>
-              </div>
-              <div class="vf-corners small" aria-hidden="true">
-                <span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span>
-              </div>
-              <div class="mono-stage">
-                <img src="assets/portraits/portrait-hero.jpg" alt="FRAME 01：赵松杰 传统影视与大厂商业内容基因" loading="eager">
-                <div class="mono-grade" aria-hidden="true"></div>
-              </div>
+        <div class="dark-bio-r">
+          <div class="portrait-mat">
+            <div class="portrait-mat-frame">
+              <img src="assets/portraits/cecil-official-portrait.jpg" alt="赵松杰官方真实原始肖像">
             </div>
-            <div class="mono-body">
-              <div class="kicker">PILLAR 01 · FIELD &amp; COMMERCIAL DNA</div>
-              <h3>传统影视与大厂内容基因</h3>
-              <p>历经腾讯 PCG 奥运爆款矩阵、英雄电竞 PEL 5000W+ 话题、七维动力头部综艺研发、点众实拍短剧现场制片与河南卫视广电 AI 短剧落地，兼具商业网感与剧组工业基准。</p>
-              <ul class="mono-list">
-                <li>真实短剧剧组「分镜 → 实拍 → 后期」一线现场统筹</li>
-                <li>深度把握海外商业短剧前 10 集「一卡」强付费节奏</li>
-              </ul>
+            <div class="mono portrait-mat-cap">
+              <span>ZHAO SONGJIE · CECIL</span>
+              <span>ORIGINAL PORTRAIT</span>
             </div>
-          </article>
-
-          <article class="monograph-card" tabindex="0">
-            <div class="mono-frame">
-              <div class="mono-top mono">
-                <span>FRAME 02 / CRAFT</span>
-                <span>50MM · ARCHITECTURAL LIGHT</span>
-              </div>
-              <div class="vf-corners small" aria-hidden="true">
-                <span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span>
-              </div>
-              <div class="mono-stage">
-                <img src="assets/portraits/portrait-studio.jpg" alt="FRAME 02：赵松杰 AI 导演视听语法" loading="eager">
-                <div class="mono-grade" aria-hidden="true"></div>
-              </div>
-            </div>
-            <div class="mono-body">
-              <div class="kicker">PILLAR 02 · CINEMATIC GRAMMAR</div>
-              <h3>AI 导演视听语法</h3>
-              <p>拒绝盲目堆词抽卡。将读本四步、A/I/L 平面图、6 大视觉成像宪法、对角线 FOV、物理动机光与三段微表演编译为模型高响应的七栏视听语言。</p>
-              <ul class="mono-list">
-                <li>沉淀 20 份导演参考模块、164 项视听技法与 19 类场景调度</li>
-                <li>英语原声 100% 逐字冻结、听者反应镜与遮挡揭示调度</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="monograph-card" tabindex="0">
-            <div class="mono-frame">
-              <div class="mono-top mono">
-                <span>FRAME 03 / SYSTEM</span>
-                <span>85MM · STUDIO PROFILE</span>
-              </div>
-              <div class="vf-corners small" aria-hidden="true">
-                <span class="vf tl"></span><span class="vf tr"></span><span class="vf bl"></span><span class="vf br"></span>
-              </div>
-              <div class="mono-stage">
-                <img src="assets/portraits/portrait-system.jpg" alt="FRAME 03：赵松杰 Multi-Agent 工业化制片工程" loading="eager">
-                <div class="mono-grade" aria-hidden="true"></div>
-              </div>
-            </div>
-            <div class="mono-body">
-              <div class="kicker">PILLAR 03 · INDUSTRIAL PIPELINE</div>
-              <h3>Multi-Agent 工业化工作流</h3>
-              <p>将高频排雷与导演审片直觉工程化：9-Agent 角色分权 + L0–L3 算力分层 + 0-Token 投前防错 + 6–12 秒/段双引擎自动投产 + ZXX Drama Studio 全栈工作台。</p>
-              <ul class="mono-list">
-                <li>SHA-256 防重复扣费、含人脸本地图自动分流 IP 槽</li>
-                <li>R01–R24 质检门禁与最早错镜回溯单镜外科手术式返修</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-
-        <!-- 6-Capability Hairline Grid (GPT Signature Craft & Systems) -->
-        <div class="craft-block">
-          <div class="subhead dark-subhead">
-            <div class="eyebrow">CRAFT &amp; SYSTEMS / SIX CAPABILITIES</div>
-            <h3>六大导演与工程能力体系</h3>
-          </div>
-          <div class="skillgrid">
-            <article class="skill">
-              <span class="index">01</span>
-              <div>
-                <h4>编剧诊断与强钩子叙事</h4>
-                <p>故事节拍、前 10 集「一卡」转化张力、人物任务、三层信息释放、≤70–75 词/段英文对白预算控制。</p>
-              </div>
-            </article>
-            <article class="skill">
-              <span class="index">02</span>
-              <div>
-                <h4>静态资产规划与单责美学</h4>
-                <p>多视角空场建置、180° 同空间反打补图、人物三视图一致性核验、材质肌理与物理照明连续性控制。</p>
-              </div>
-            </article>
-            <article class="skill">
-              <span class="index">03</span>
-              <div>
-                <h4>电影镜头语言与三维调度</h4>
-                <p>A/I/L 机位平面图、世界坐标空间锚定、对角线 FOV、前景遮挡揭示、四档运镜控制与 R20 器材零入画。</p>
-              </div>
-            </article>
-            <article class="skill">
-              <span class="index">04</span>
-              <div>
-                <h4>微表演时序与三层声景</h4>
-                <p>起态/触发/余波三段微表演、倾听者反应镜、前景/中景/底噪三层声景设计、J/L-cut 声音跨切与闭口锁。</p>
-              </div>
-            </article>
-            <article class="skill">
-              <span class="index">05</span>
-              <div>
-                <h4>AI 规模化制作与双引擎投产</h4>
-                <p>Seedance 2.5 V5.0 七栏编译、6 项段末交接状态继承、主备双引擎 6–12s/段极速提交与断点续传台账。</p>
-              </div>
-            </article>
-            <article class="skill">
-              <span class="index">06</span>
-              <div>
-                <h4>开源 Skill 系统与质量门禁</h4>
-                <p>13+ 可复用导演与资产 Skill、9-Agent 协同协议、Python 硬校验、R01–R24 独立审片与单镜定向返修闭环。</p>
-              </div>
-            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 05 / CAREER ARC & DUAL RESUME (Warm Archival Script Paper) -->
-    <section class="sect paper" id="career">
-      <div class="wrap">
-        <div class="sectionhead">
-          <div>
-            <div class="eyebrow">05 / CAREER ARC &amp; CREDENTIALS</div>
-            <h2>职业演进时间轴</h2>
-          </div>
-          <p>
-            从大厂商业爆款与综艺研发，到实拍短剧剧组一线，再经由广电 AI 短剧切入海外商业 AI 真人短剧规模化导演与工作流架构——每一段经历都向同一条主航道收敛。
-          </p>
+    <!-- SECTION 05 & 06: CORE CAPABILITIES + METHODOLOGY & AI STUDIO -->
+    <section class="sec-paper">
+      <div class="wrap grid">
+        <div class="cap-col">
+          <div class="mono kicker">03 / CORE CAPABILITIES</div>
+          <h2 class="h2-sec" style="margin-bottom:28px;">核心创作能力</h2>
+          <div id="home-capabilities"></div>
         </div>
+        <div class="sys-col">
+          <div class="mono kicker">04 / METHODOLOGY &amp; AI STUDIO</div>
+          <h2 class="h2-sec" style="margin-bottom:28px;">导演方法论与开源技术</h2>
+          <a class="list-item" href="directing.html">
+            <div class="li-top"><span class="li-title">七栏导演 V5.0</span><span class="status-mark status-mark--live">已实现并测试</span></div>
+            <div class="li-desc">6 大视觉成像宪法、L1–L5 视觉张力、R01–R24 质检门禁与 86/86 单元测试通过（ai-drama-director-skills）。</div>
+          </a>
+          <a class="list-item" href="directing.html#storyboard-lab">
+            <div class="li-top"><span class="li-title">赵小惜导演台 2.5</span><span class="status-mark status-mark--live">开源维护</span></div>
+            <div class="li-desc">20 份导演参考模块、164 项电影视听技法、19 类场景调度案例与九栏分镜编译标准（zhao-xiaoxi-director-25）。</div>
+          </a>
+          <a class="list-item" href="ai-studio.html">
+            <div class="li-top"><span class="li-title">9-Agent 协同与双引擎自动化</span><span class="status-mark status-mark--live">实战落地</span></div>
+            <div class="li-desc">A00–A07 + Expert 角色分工、L0–L3 算力分层、0-Token P0/P1 防错审查与 6–12 秒/段双引擎投产机制。</div>
+          </a>
+          <a class="list-item" href="ai-studio.html#studio-workbench">
+            <div class="li-top"><span class="li-title">ZXX Drama Studio</span><span class="status-mark">本地原型</span></div>
+            <div class="li-desc">FastAPI 19 服务 + React 前端 + Chrome MV3 扩展 + 17 工具 MCP Server 构成的自研本地制片工作台原型。</div>
+          </a>
+          <div style="margin-top:26px;">
+            <a class="link-underline" href="ai-studio.html">进入 AI STUDIO 查看 3 大 GITHUB 仓库详情 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="career-layout">
-          <ol class="timeline-list">
-            <li class="tl-item is-current">
-              <div class="tl-period mono">2026.06 – 至今</div>
-              <div class="tl-body">
-                <div class="tl-top">
-                  <h3>北京红棉小冰科技有限公司</h3>
-                  <span class="tl-role">AIGC 短剧制作（AI 影视导演方向）</span>
-                </div>
-                <p>
-                  主力承担海外商业 AI 真人短剧全流程制作（累计参与近 100 部海外短剧，重点攻坚决定付费转化的前 10 集「一卡」核心定调与高冲突段落）。独立统筹英文剧本拆解、三维场面调度、多视角静态资产一致性核验与成片定向返修，并主导沉淀七栏导演规范与双引擎自动投产提效流程。
-                </p>
-                <div class="tl-tags">
-                  <span>近 100 部海外 AI 短剧</span>
-                  <span>前 10 集一卡核心攻坚</span>
-                  <span>视听调度与连续性</span>
-                  <span>自动化流程提效</span>
-                </div>
-              </div>
-            </li>
-
-            <li class="tl-item">
-              <div class="tl-period mono">2025.12 – 2026.06</div>
-              <div class="tl-body">
-                <div class="tl-top">
-                  <h3>河南大象融媒体技术有限公司</h3>
-                  <span class="tl-role">编导（河南卫视广电 AIGC 与文旅内容）</span>
-                </div>
-                <p>
-                  参与河南卫视融媒体 AI 短剧项目落地，负责剧本分镜化改编、AI 角色/场景/关键帧视觉筛选与质量评估及提示词迭代；独立完成“京华豫韵”豫剧进京百场展演策划方案，协助执行周口春会等大型文旅活动与梨园频道新媒体传播复盘。
-                </p>
-                <div class="tl-tags">
-                  <span>广电 AI 短剧实战</span>
-                  <span>视觉资产筛选评估</span>
-                  <span>大型文旅展演策划</span>
-                </div>
-              </div>
-            </li>
-
-            <li class="tl-item">
-              <div class="tl-period mono">2025.07 – 2025.12</div>
-              <div class="tl-body">
-                <div class="tl-top">
-                  <h3>点众科技 &amp; 河南加米文化传媒</h3>
-                  <span class="tl-role">实拍短剧现场制片（项目制） · 商业直播活动策划</span>
-                </div>
-                <p>
-                  <strong>2025.07–08 点众科技</strong>：担任短剧《长恨长勿念》现场制片，深入实拍短剧剧组一线统筹拍摄调度、演员与场务衔接，建立真实剧组工业基准。<br>
-                  <strong>2025.09–12 河南加米文化</strong>：主导《征途20周年庆》《梦幻消除站》《三国谋定天下》大型游戏商业直播全案策划、逐字稿与数据转化监控 SOP。
-                </p>
-                <div class="tl-tags">
-                  <span>实拍短剧剧组一线</span>
-                  <span>大型游戏商业直播</span>
-                  <span>转化数据 SOP</span>
-                </div>
-              </div>
-            </li>
-
-            <li class="tl-item">
-              <div class="tl-period mono">2023.07 – 2025.04</div>
-              <div class="tl-body">
-                <div class="tl-top">
-                  <h3>早期商业内容与综艺研发（在校实习 / 项目）</h3>
-                  <span class="tl-role">七维动力 · 腾讯 PCG · 英雄电竞 VSPO · 小梦马传媒</span>
-                </div>
-                <p>
-                  <strong>湖南七维动力</strong>（2024.10–2025.04）：参与韩国版权综艺《无名歌手-SingAgain》本土化全案策划、抖音海外音乐/美食节目提案及腾讯视频 × BOSS直聘职场综艺策划。<br>
-                  <strong>腾讯 PCG</strong>（2024.07–08）：统筹巴黎奥运视频号“中国星耀”生产，产出数百条短视频与数十条 10W+ 爆款。<br>
-                  <strong>英雄电竞 VSPO</strong>（2024.02–07）：策划 PEL「#PEL随手拍」获 5000W+ 播放、2500+ 参与，0→1 孵化赛事账号。<br>
-                  <strong>湖南小梦马</strong>（2023.07–2024.02）：负责 EP01–07 执行台本（单期 100W+ / 累计破千万）与 22 位艺人直播统筹。
-                </p>
-                <div class="tl-tags">
-                  <span>SingAgain 综艺研发</span>
-                  <span>腾讯奥运 10W+ 矩阵</span>
-                  <span>PEL 5000W+ 话题</span>
-                  <span>千万级执行台本</span>
-                </div>
-              </div>
-            </li>
-
-            <li class="tl-item">
-              <div class="tl-period mono">2021.09 – 2025.06</div>
-              <div class="tl-body">
-                <div class="tl-top">
-                  <h3>四川传媒学院</h3>
-                  <span class="tl-role">播音与主持专业（综艺主持人方向） · 全日制本科</span>
-                </div>
-                <p>
-                  曾任校电竞社副社长；在校期间主导近千人级校园音乐会、原创真人秀、纪录片与剧情短片创作，多次担任主创导演，奠定扎实镜头叙事与现场掌控功底。
-                </p>
-                <div class="tl-tags">
-                  <span>全日制本科</span>
-                  <span>千人级大型活动导演</span>
-                  <span>剧情短片与纪录片</span>
-                </div>
-              </div>
-            </li>
-          </ol>
-
-          <!-- Archival Profile & Dual Resume Sidebar -->
-          <aside class="career-side">
-            <div class="side-card">
-              <div class="eyebrow">DIRECTOR DOSSIER</div>
-              <h3>赵松杰 · Cecil</h3>
-              <p class="side-note">北京 · 在职（到岗时间面议）· 欢迎 AI 影视导演、精品短剧制作与 AIGC 制片工作流架构合作交流。</p>
-
-              <dl class="dossier-list">
-                <div>
-                  <dt class="mono">ROLE</dt>
-                  <dd>AI 影视导演 / AIGC 制片工作流架构师</dd>
-                </div>
-                <div>
-                  <dt class="mono">LOCATION</dt>
-                  <dd>中国 · 北京</dd>
-                </div>
-                <div>
-                  <dt class="mono">EMAIL</dt>
-                  <dd class="email-row">
-                    <a href="mailto:1533427918@qq.com">1533427918@qq.com</a>
-                    <button class="copy-pill mono" id="copy-email-side" type="button" data-email="1533427918@qq.com">复制</button>
-                  </dd>
-                </div>
-                <div>
-                  <dt class="mono">GITHUB</dt>
-                  <dd><a href="https://github.com/zhaoxiaoxi0917-spec" target="_blank" rel="noopener">github.com/zhaoxiaoxi0917-spec ↗</a></dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="side-card">
-              <div class="eyebrow">DUAL-TRACK RESUME</div>
-              <h4>双版本专业矢量简历</h4>
-              <p class="side-note">面向创意导演与制片工程两类核心岗位，沉淀同源两页 A4 矢量 PDF 简历（邮件联系即可获取完整版及授权 Showreel）：</p>
-              <div class="track-box">
-                <span class="mono">EDITION A</span>
-                <strong>AI 影视导演 / AIGC 短剧全流程</strong>
-                <p>聚焦近百部海外短剧实战、前 10 集一卡攻坚、视听调度与成片返修审美。</p>
-              </div>
-              <div class="track-box">
-                <span class="mono">EDITION B</span>
-                <strong>AI 影视工作流架构师 / 制片技术</strong>
-                <p>聚焦 V5.0 Skill 内核、9-Agent 分层流水线、双引擎投产与 ZXX Drama Studio。</p>
-              </div>
-            </div>
-          </aside>
+    <!-- SECTION 07: CONDENSED CAREER TRAJECTORY -->
+    <section class="sec-paper" style="padding:72px 0;">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:32px;">
+          <div>
+            <div class="mono kicker">05 / CAREER TRAJECTORY</div>
+            <h2 class="h2-sec">精简职业路径</h2>
+          </div>
+          <a class="link-underline" href="resume.html">完整履历与双版 PDF 简历 →</a>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-block">
+            <div class="mono yr">2026.06 – NOW</div>
+            <div class="org">北京红棉小冰科技</div>
+            <div class="txt">AIGC 短剧制作（AI 影视导演方向）· 海外真人短剧全流程导演、前 10 集一卡攻坚与流程标准化。</div>
+          </div>
+          <div class="tl-block">
+            <div class="mono yr">2025.07 – 2026.06</div>
+            <div class="org">大象融媒体 · 加米 · 点众</div>
+            <div class="txt">河南卫视 AI 短剧编导、“京华豫韵”百场策划、游戏大型直播 SOP 及实拍短剧《长恨长勿念》现场制片。</div>
+          </div>
+          <div class="tl-block">
+            <div class="mono yr">2023.07 – 2025.04</div>
+            <div class="org">七维 · 腾讯 · VSPO · 小梦马</div>
+            <div class="txt">《无名歌手-SingAgain》本土化研发、腾讯巴黎奥运视频号 VV +800%、PEL 4952W 话题与千万级综艺台本。</div>
+          </div>
+          <div class="tl-block">
+            <div class="mono yr">2021.09 – 2025.06</div>
+            <div class="org">四川传媒学院</div>
+            <div class="txt">播音与主持艺术（综艺主持人方向）本科 · 多次担任校园近千人级音乐会、纪录片与剧情短片主创导演。</div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 06 / CONNECT FOOTER (Deep Studio Dark) -->
-  <footer class="footer-wrap">
-    <div class="wrap footer">
-      <div class="eyebrow">06 / CONNECT · BEIJING</div>
-      <h2>Let's tell<br>a better story<span>.</span></h2>
-      <p class="footer-lead">
-        赵松杰 · Cecil — AI 影视导演 · 海外短剧前 10 集一卡攻坚 · 剧本分镜与 Multi-Agent 制片工作流架构
-      </p>
+  <div id="site-footer"></div>
 
-      <div class="actions">
-        <a class="btn primary" href="mailto:1533427918@qq.com?subject=Portfolio%20Inquiry%20%E2%80%94%20Cecil%20Zhao">发送邮件 1533427918@qq.com ↗</a>
-        <button class="btn" id="copy-email-footer" type="button" data-email="1533427918@qq.com">一键复制邮箱</button>
-        <a class="btn" href="https://github.com/zhaoxiaoxi0917-spec" target="_blank" rel="noopener">GitHub 主页 ↗</a>
-        <button class="btn" id="print-btn" type="button">打印 / 导出作品集</button>
-      </div>
+  <script src="data/site-data.js"></script>
+  <script src="scripts/common.js"></script>
+  <script>
+    CecilUI.renderNav("home", "dark");
+    CecilUI.renderFooter();
 
-      <div class="footbar mono">
-        <span>© 2026 赵松杰 (Cecil Zhao) · BEIJING · DIRECTOR'S PORTFOLIO</span>
-        <div class="foot-links">
-          <a href="https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills" target="_blank" rel="noopener">Director Skills ↗</a>
-          <a href="https://github.com/zhaoxiaoxi0917-spec/ai-drama-production-workflow" target="_blank" rel="noopener">Workflow &amp; Studio ↗</a>
-          <a href="https://github.com/zhaoxiaoxi0917-spec/zhao-xiaoxi-director-25" target="_blank" rel="noopener">Director 2.5 ↗</a>
-          <a href="#home">TOP ↑</a>
+    // Hero visual study switcher (strictly original non-commercial studies)
+    const heroPlates = [
+      { src: "assets/visual-studies/scene-indigo-stage.jpg", code: "VISUAL STUDY · PLATE 01 · 16:9", text: "靛蓝星幕复古舞台 · 原创视觉研究（非商业成片）" },
+      { src: "assets/visual-studies/scene-snow-manor.jpg", code: "VISUAL STUDY · PLATE 02 · 16:9", text: "冬日雪岭庄园空场建立图 · 原创视觉研究（非商业成片）" },
+      { src: "assets/visual-studies/scene-castle.jpg", code: "VISUAL STUDY · PLATE 03 · 16:9", text: "中世纪欧洲城堡空间建立图 · 原创视觉研究（非商业成片）" }
+    ];
+    const plateImg = document.getElementById("hero-plate-img");
+    const plateCap = document.getElementById("hero-plate-caption");
+    document.querySelectorAll(".plate-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.plate);
+        const item = heroPlates[idx];
+        document.querySelectorAll(".plate-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        plateImg.style.opacity = "0.25";
+        setTimeout(() => {
+          plateImg.src = item.src;
+          plateImg.alt = item.text;
+          plateCap.innerHTML = `<strong>${item.code}</strong>${item.text}`;
+          plateImg.style.opacity = "0.72";
+        }, 120);
+      });
+    });
+
+    // Render 4 featured vertical short drama posters dynamically from site-data.js
+    const featuredIds = ["backstage-standoff-9267", "bow-down-real-heiress", "he-tested-my-love-ashes", "evidence-confrontation-1221"];
+    const posterGrid = document.getElementById("home-poster-grid");
+    featuredIds.forEach((id, i) => {
+      const p = CECIL_SITE.projects.find(x => x.id === id);
+      if (!p) return;
+      const el = document.createElement("article");
+      el.className = "poster-col";
+      el.innerHTML = `
+        <a class="poster-link" href="project.html?id=${p.id}">
+          <div class="poster-box"><img src="${p.poster}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}"></div>
+          <div class="mono poster-meta"><span>0${i + 1} / ${p.aspect}</span><span class="tag">${p.nature.split(" + ")[0]}</span></div>
+          <h3 class="poster-title">${p.title}</h3>
+          <div class="poster-zh">${p.role}</div>
+        </a>
+        <div class="poster-actions">
+          ${p.videos.length ? `<button type="button" class="play-text-btn" data-screen-id="${p.id}">▶ 放映预览</button>` : `<span class="mono" style="color:var(--stone);">档案案例</span>`}
+          <a class="mono" style="color:var(--stone);" href="project.html?id=${p.id}">案例详情 →</a>
         </div>
-      </div>
-    </div>
-  </footer>
+      `;
+      posterGrid.appendChild(el);
+    });
 
-  <!-- Accessible Case Study Monograph Modal -->
-  <dialog class="dialog" id="case-dialog" aria-labelledby="dialog-title">
-    <div class="dialogtop">
-      <span class="mono" id="dialog-meta">CASE NOTES / DIRECTOR'S FILE</span>
-      <button class="close" id="dialog-close" type="button" aria-label="关闭案例详情">×</button>
-    </div>
-    <div class="dialogbody" id="dialogbody"></div>
-  </dialog>
+    posterGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-screen-id]");
+      if (!btn) return;
+      const p = CECIL_SITE.projects.find(x => x.id === btn.dataset.screenId);
+      if (!p || !p.videos.length) return;
+      CecilUI.openScreeningLightbox({
+        kicker: `SCREENING ROOM · ${p.aspect} · ${p.year}`,
+        title: p.title,
+        meta: `${p.format} · ${p.nature}`,
+        summary: p.summary,
+        role: `ROLE: ${p.role}`,
+        video: p.videos[0].src,
+        poster: p.videos[0].poster,
+        aspect: p.aspect,
+        detailHref: `project.html?id=${p.id}`
+      });
+    });
 
-  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
-
-  <script src="app.js" defer></script>
+    // Render 5 editorial capabilities
+    const capWrap = document.getElementById("home-capabilities");
+    CECIL_SITE.capabilities.forEach(c => {
+      const a = document.createElement("a");
+      a.className = "list-item";
+      a.href = c.href;
+      a.innerHTML = `
+        <div class="li-top"><span class="li-title">${c.title}</span><span class="mono" style="color:var(--stone);">${c.num} · ${c.key} →</span></div>
+        <div class="li-desc">${c.summary}</div>
+      `;
+      capWrap.appendChild(a);
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Studio · 开源导演体系与制片工程 — CECIL ZHAO</title>
+  <meta name="description" content="赵松杰开源 AI 影视工程体系：3 大 GitHub 仓库、七栏导演 V5.0、导演台 2.5、9-Agent 协同、双引擎自动投产与 ZXX Drama Studio 本地工作台原型。">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    /* Architectural Technical Dossier Aesthetic (Clean Hairlines, ZERO SaaS Slop) */
+    .repo-col { grid-column: span 4; border: 1px solid var(--rule-strong); background: var(--paper-elev); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .repo-col h2 { font-family: var(--serif-en); font-size: 22px; margin: 12px 0 6px; word-break: break-word; }
+    .repo-zh { font-family: var(--serif-zh); font-size: 16px; color: var(--ink-2); margin-bottom: 12px; }
+    .repo-metrics { font-family: var(--mono); font-size: 11px; color: var(--terracotta); padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 16px; line-height: 1.6; }
+    .repo-ul { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
+    .repo-ul li { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); padding-left: 14px; position: relative; }
+    .repo-ul li::before { content: "·"; position: absolute; left: 0; color: var(--terracotta); font-weight: 700; }
+
+    /* 9-Agent Pipeline Matrix */
+    .agent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule-dark); border: 1px solid var(--rule-dark); }
+    .agent-cell { background: var(--charcoal); padding: 22px 24px; }
+    .agent-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .agent-code { color: var(--terracotta-hi); }
+    .agent-tier { color: var(--stone); }
+    .agent-cell h3 { font-family: var(--serif-zh); font-size: 18px; color: var(--paper); margin-bottom: 6px; }
+    .agent-cell p { font-size: 13.5px; line-height: 1.7; color: var(--ink-dark-2); }
+
+    /* Truth Maturity Matrix */
+    .truth-table { width: 100%; border-collapse: collapse; }
+    .t-row { display: grid; grid-template-columns: 1.3fr 140px 2fr 1.1fr; gap: 20px; padding: 16px 0; border-top: 1px solid var(--rule); align-items: baseline; font-size: 14px; }
+    .t-row.head { border-top: 1px solid var(--rule-strong); color: var(--stone); padding: 12px 0; }
+    .t-row:last-child { border-bottom: 1px solid var(--rule); }
+
+    /* ZXX Drama Studio Workbench Breakdown */
+    .wb-col { grid-column: span 3; border-top: 1px solid var(--rule-strong); padding-top: 18px; }
+    .wb-col h3 { font-family: var(--serif-zh); font-size: 18px; margin: 8px 0 8px; }
+    .wb-col p { font-size: 13.5px; line-height: 1.75; color: var(--ink-2); }
+
+    @media (max-width: 1024px) {
+      .repo-col { grid-column: 1 / -1; }
+      .agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wb-col { grid-column: span 4; }
+    }
+    @media (max-width: 760px) {
+      .agent-grid { grid-template-columns: 1fr; }
+      .t-row.head { display: none; }
+      .t-row { grid-template-columns: 1fr; gap: 6px; }
+      .wb-col { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div id="site-nav"></div>
+
+  <section class="page-banner page-banner--dark">
+    <div class="wrap">
+      <div class="mono kicker" style="color:var(--terracotta-hi);">AI STUDIO · OPEN-SOURCE DIRECTING SYSTEMS &amp; WORKFLOW ENGINEERING</div>
+      <h1 class="h1-page">开源导演体系、多智能体流水线与本地工作台</h1>
+      <p class="page-banner-lead">本页完整呈现已公开部署至 GitHub（zhaoxiaoxi0917-spec）的三套核心研发仓库。严格区隔「已实现并测试」「实战落地」「文字预演」「本地原型」与「待验证」状态，绝不混淆提示词工程与基础算法训练。</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- 01: 3 Live GitHub Repositories -->
+    <section class="sec-paper">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="mono kicker">01 / OPEN-SOURCE REPOSITORIES (LIVE ON GITHUB)</div>
+            <h2 class="h2-sec">三大公开 GitHub 仓库</h2>
+          </div>
+          <a class="link-underline" href="https://github.com/zhaoxiaoxi0917-spec" target="_blank" rel="noopener">GITHUB PROFILE ↗</a>
+        </div>
+        <div class="grid" id="repo-cards"></div>
+      </div>
+    </section>
+
+    <!-- 02: 9-Agent Pipeline & L0-L3 Compute Tiering -->
+    <section class="sec-dark">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="mono kicker">02 / MULTI-AGENT PRODUCTION PIPELINE · L0–L3 算力分层</div>
+            <h2 class="h2-sec" style="color:var(--paper);">9-Agent 协同制片分工与独立导演质检</h2>
+          </div>
+          <span class="mono" style="color:var(--stone);">A00–A07 + EXPERT</span>
+        </div>
+        <div class="agent-grid">
+          <div class="agent-cell"><div class="mono agent-top"><span class="agent-code">A00</span><span class="agent-tier">ORCHESTRATOR</span></div><h3>制片总控</h3><p>核实原稿版次与集段边界，调度双线起跑、按集并发与断点恢复，主控窗口保持轻量隔离。</p></div>
+          <div class="agent-cell"><div class="mono agent-top"><span class="agent-code">A01</span><span class="agent-tier">L0 + L1</span></div><h3>资产锁定与索引</h3><p>全剧单次采集并 8 线程并发下载配对看板（sync_and_match_assets.py），杜绝反复翻找链接。</p></div>
+          <div class="agent-cell"><div class="mono agent-top"><span class="agent-code">A02</span><span class="agent-tier">L0 SCRIPT</span></div><h3>剧本研究与分段</h3><p>按 ≤70–75 词/30s 控本切分剧集，100% 冻结英语原声 JSON，定位首尾接戏边界。</p></div>
+          <div class="agent-cell"><div class="mono agent-top"><span class="agent-code">A03</span><span class="agent-tier">L2 VISION</span></div><h3>影视美术与资产审核</h3><p>核对门窗锚点、光向、手搓优先版次与道具状态，按镜号输出补面或局改静帧图词。</p></div>
+          <div class="agent-cell"><div class="mono agent-top"><span class="agent-code">A04</span><span class="agent-tier">L3 DIRECTOR</span></div><h3>七栏短剧导演 V5.0</h3><p>先建平面图与 7 列镜头表，再编译高细节七栏提示词，落实 6 大成像体系与三层声景。</p></div>
+          <div class="agent-cell"><div class="mono agent-top"><span class="agent-code">A05</span><span class="agent-tier">L3 INDEPENDENT QA</span></div><h3>独立导演质检</h3><p>独立上下文核对原稿、实图与站位接戏，95 分+与 8/8 硬项通过方发批准凭据。</p></div>
+          <div class="agent-cell"><div class="mono agent-top"><span class="agent-code">A06</span><span class="agent-tier">L0 + L1</span></div><h3>分集打包交付</h3><p>按实际批准版本归档逐段 TXT、资产/IP 对照表、SHA-256 哈希清单与质检报告。</p></div>
+          <div class="agent-cell"><div class="mono agent-top"><span class="agent-code">A07</span><span class="agent-tier">L0 + L1 ENGINE</span></div><h3>双引擎极速视频执行</h3><p>0-Token P0/P1 防错审查 + 方案 A 单页剪贴板 6–12s/段连发 / 方案 B 便携桥接页断点续传。</p></div>
+          <div class="agent-cell"><div class="mono agent-top"><span class="agent-code">EXPERT</span><span class="agent-tier">SPECIALIST</span></div><h3>复杂调度与疑难返修</h3><p>专攻多人群像、硬核打戏 30/50/20 物理拆段、成片抽帧归因与必要时 Blender 三维实测。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: ZXX Drama Studio Workbench Prototype -->
+    <section class="sec-paper-inset" id="studio-workbench">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:32px;">
+          <div>
+            <div class="mono kicker">03 / ZXX DRAMA STUDIO · 本地运行原型（持续迭代）</div>
+            <h2 class="h2-sec">本地 / 局域网 AI 短剧制片工作台架构</h2>
+          </div>
+          <span class="status-mark">LOCAL PROTOTYPE · DRY-RUN SAFETY LOCK</span>
+        </div>
+        <div class="grid">
+          <div class="wb-col"><div class="mono" style="color:var(--terracotta);">BACKEND · FASTAPI</div><h3>19 个核心业务服务</h3><p>覆盖剧本解析、资产索引、多模型推理编译、0-Token 校验、批处理编译、局域网共享与文件监听。</p></div>
+          <div class="wb-col"><div class="mono" style="color:var(--terracotta);">FRONTEND · REACT / VITE</div><h3>可视化导演操作台</h3><p>集成剧目管理、参考链接抓取、资产画廊、分集提示词编辑、A05 独立审读建议与 RBAC 权限隔离。</p></div>
+          <div class="wb-col"><div class="mono" style="color:var(--terracotta);">BRIDGE · CHROME MV3</div><h3>伴随扩展与安全调度</h3><p>配合浏览器自动化与默认 dry_run=true 防误扣费安全锁，未获明确确认绝不自动提交收费云端任务。</p></div>
+          <div class="wb-col"><div class="mono" style="color:var(--terracotta);">PROTOCOL · MCP SERVER</div><h3>17 工具 MCP 接口</h3><p>向 Antigravity / Codex 等 Agent 客户端暴露标准化剧目、审查与工作流调用能力，实现人机协同。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Strict Verification & Maturity Ledger -->
+    <section class="sec-paper">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:28px;">
+          <div>
+            <div class="mono kicker">04 / HONEST ENGINEERING STATUS LEDGER</div>
+            <h2 class="h2-sec">能力真实状态分级总表</h2>
+          </div>
+          <span class="mono" style="color:var(--stone);">ZERO EXAGGERATION</span>
+        </div>
+        <div class="truth-table">
+          <div class="t-row head mono"><span>MODULE / CAPABILITY</span><span>STATUS</span><span>VERIFIED EVIDENCE</span><span>BOUNDARY</span></div>
+          <div class="t-row"><strong>七栏导演 V5.0 + 硬校验脚本</strong><span><span class="status-mark status-mark--live">已实现并测试</span></span><span>GitHub ai-drama-director-skills 公开；validate_prompt.py 与 86/86 单元测试通过。</span><span>提示词与规则校验，不替代模型实片验收</span></div>
+          <div class="t-row"><strong>赵小惜导演台 2.5（20 模块 / 164 技法 / 19 场景）</strong><span><span class="status-mark status-mark--live">已实现 · 公开</span></span><span>GitHub zhao-xiaoxi-director-25 v1.14 公开维护；含完整 8 镜教学案例。</span><span>教学案例属文字预演，非商业成片</span></div>
+          <div class="t-row"><strong>双引擎视频自动投产 + P0/P1 防错</strong><span><span class="status-mark status-mark--live">已实测落地</span></span><span>实战验证 6–12 秒/段连发与 SHA-256 防重；开源版 36/36 Py &amp; 19/19 JS 单测通过。</span><span>开源版已抽象脱敏内部平台端点</span></div>
+          <div class="t-row"><strong>独立导演质检（A05 95 分门禁）</strong><span><span class="status-mark status-mark--live">已实战验证</span></span><span>本地《Bow Down》EP15（97–98 分）与《A Vow Under Fire》（82→99 分）实录在案。</span><span>文本与参考图核验，成片须另行片验</span></div>
+          <div class="t-row"><strong>ZXX Drama Studio &amp; MCP Server</strong><span><span class="status-mark">本地原型</span></span><span>本机已跑通 FastAPI 19 服务 + React + Chrome MV3 + MCP，开源脱敏骨架在案。</span><span>个人自用原型，非对外商业 SaaS</span></div>
+          <div class="t-row"><strong>端到端全自动成片视觉验收闭环</strong><span><span class="status-mark">待验证演进</span></span><span>目前成片抽帧（如 20 帧复盘）仍结合导演人工审片做最终判断。</span><span>持续探索视觉多模态辅助审片</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="scripts/common.js"></script>
+  <script>
+    CecilUI.renderNav("ai-studio", "solid-dark");
+    CecilUI.renderFooter();
+
+    document.getElementById("repo-cards").innerHTML = CECIL_SITE.aiStudioRepos.map(r => `
+      <article class="repo-col">
+        <div>
+          <span class="status-mark ${r.statusKey === "live" ? "status-mark--live" : ""}">${r.status}</span>
+          <h2>${r.name}</h2>
+          <div class="repo-zh">${r.zh}</div>
+          <div class="repo-metrics">${r.metrics}</div>
+          <ul class="repo-ul">${r.highlights.map(h => `<li>${h}</li>`).join("")}</ul>
+        </div>
+        <a class="btn-ink" style="width:100%;" href="${r.url}" target="_blank" rel="noopener">访问 GITHUB 仓库 ↗</a>
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>

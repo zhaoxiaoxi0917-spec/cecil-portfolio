@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · 关于赵松杰 — CECIL ZHAO</title>
+  <meta name="description" content="关于赵松杰（Cecil Zhao）：个人创作信念、真实原始肖像、1500+ 阅片与电影学研究积累、教育背景与合作方式。">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    /* Intimate Monograph Portrait & Essay Layout */
+    .about-photo { grid-column: 1 / 6; }
+    .about-essay { grid-column: 7 / 13; padding-top: 8px; }
+    .about-quote { font-family: var(--serif-zh); font-size: clamp(26px, 2.8vw, 36px); line-height: 1.44; color: var(--ink); margin-bottom: 28px; }
+    .about-p { font-size: 16px; line-height: 1.9; color: var(--ink-2); margin-bottom: 20px; max-width: 600px; }
+
+    .culture-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+    .cul-cell { border-top: 1px solid var(--rule-strong); padding-top: 16px; }
+    .cul-val { font-family: var(--serif-en); font-size: 32px; color: var(--ink); line-height: 1.1; }
+    .cul-lbl { font-size: 13px; color: var(--ink-2); margin-top: 8px; line-height: 1.6; }
+
+    .coop-col { grid-column: span 4; border-top: 1px solid var(--rule-dark-hi); padding-top: 20px; }
+    .coop-col h3 { font-family: var(--serif-zh); font-size: 20px; color: var(--paper); margin: 8px 0 10px; }
+    .coop-col p { font-size: 14px; line-height: 1.78; color: var(--ink-dark-2); }
+
+    @media (max-width: 960px) {
+      .about-photo, .about-essay { grid-column: 1 / -1; }
+      .about-photo { max-width: 440px; margin-bottom: 32px; }
+      .culture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .coop-col { grid-column: span 4; }
+    }
+    @media (max-width: 760px) {
+      .culture-grid { grid-template-columns: 1fr; }
+      .coop-col { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div id="site-nav"></div>
+
+  <main id="main">
+    <!-- Personal Portrait & Director Statement -->
+    <section class="sec-paper">
+      <div class="wrap grid">
+        <div class="about-photo">
+          <div class="portrait-mat">
+            <div class="portrait-mat-frame">
+              <img src="assets/portraits/cecil-official-portrait.jpg" alt="赵松杰真实原始肖像">
+            </div>
+            <div class="mono portrait-mat-cap">
+              <span>ZHAO SONGJIE · CECIL</span>
+              <span>UNALTERED ORIGINAL</span>
+            </div>
+          </div>
+          <div style="margin-top:20px;border-top:1px solid var(--rule);padding-top:16px;font-size:13px;color:var(--ink-2);line-height:1.8;">
+            <div class="mono" style="color:var(--terracotta);margin-bottom:6px;">PERSONAL NOTES</div>
+            <div>2002.10 · 郑州 → 成都（四川传媒学院）→ 北京</div>
+            <div>爱好：影视拉片、音乐、电竞、动漫与剧作结构研究</div>
+            <div>曾获：四川省 LOLM 高校联赛冠军 · 王者荣耀电竞解说</div>
+          </div>
+        </div>
+
+        <div class="about-essay">
+          <div class="mono kicker">ABOUT · 个人成长与导演理念</div>
+          <h1 class="about-quote">“看一部好剧、听一首好歌，期待有一天我也可以创作出来，享受它。”</h1>
+          <p class="about-p">我是赵松杰（Cecil Zhao，也用笔名赵小惜）。最初吸引我走进内容行业的，并不是某个炫酷的新工具，而是被一部好剧、一段精准剪辑或一首好歌击中的瞬间。</p>
+          <p class="about-p">在四川传媒学院播音与主持艺术专业就读期间，我作为主创导演做过校园近千人级音乐会、真人秀、纪录片与剧情短片。随后几年里，我刻意让自己在不同内容现场完成底层补课：在湖南小梦马写千万播放综艺台本，在英雄电竞 VSPO 做出近 5000W 播放的 PEL 话题与垂类账号，在腾讯体育巴黎奥运战场上跑通高并发商业短视频，在七维动力深度研发《无名歌手-SingAgain》本土化赛制，并在点众科技实拍短剧剧组一线感受真实摄影机与场记连戏。</p>
+          <p class="about-p">当生成式 AI 视频进入影视制作现场，这些看似分散的经历瞬间汇聚到了一起：商业运营让我懂得观众 3 秒内的注意力分配，综艺与编剧让我习惯先立住人物弧线，实拍剧组让我拒绝物理上不成立的虚假镜头。如今在 AI 短剧生产中，我一方面坚持用传统电影语言打磨每一镜表演与光影，另一方面通过开源导演 Skill、多 Agent 协同与本地工作台，探索让好审美能够稳定复制的工业路径。</p>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:28px;">
+            <a class="btn-ink" href="films.html">浏览影视作品库 →</a>
+            <a class="btn-ghost-paper" href="resume.html">阅读完整履历与 PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cultural & Film Research Archive -->
+    <section class="sec-paper-inset">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:24px;">
+          <div>
+            <div class="mono kicker">CULTURAL &amp; RESEARCH ARCHIVE</div>
+            <h2 class="h2-sec">观影积累与本地电影学研究库</h2>
+          </div>
+          <span class="mono" style="color:var(--stone);">CONTINUOUS STUDY</span>
+        </div>
+        <p style="font-size:15px;line-height:1.82;color:var(--ink-2);max-width:700px;">审美不是凭空生成的，它来自长期系统的拉片、原剧本精读与电影史学习。我的个人本地研究库持续追踪权威电影理论书目与近年高口碑电影/流媒体原剧本，并直接反哺至日常短剧分镜与导演台 Skill 更新。</p>
+        <div class="culture-grid">
+          <div class="cul-cell"><div class="cul-val">1,500+</div><div class="cul-lbl">剧集、电影与综艺累计阅片量（单平台 900+）</div></div>
+          <div class="cul-cell"><div class="cul-val">20,000+</div><div class="cul-lbl">长期听歌积累（支撑声景与情绪节拍直觉）</div></div>
+          <div class="cul-cell"><div class="cul-val">36 Books</div><div class="cul-lbl">电影专业书目追踪（含 7 部本地开放全文电子书）</div></div>
+          <div class="cul-cell"><div class="cul-val">33 Scripts</div><div class="cul-lbl">第 97/98 届奥斯卡电影原稿 17 部 + 流媒体剧集 16 集</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collaboration Directions -->
+    <section class="sec-dark">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="mono kicker">COLLABORATION · 合作与职业方向</div>
+            <h2 class="h2-sec" style="color:var(--paper);">开放交流与合作领域</h2>
+          </div>
+          <button type="button" class="btn-paper" data-copy-email="1533427918@qq.com">复制邮箱：1533427918@qq.com</button>
+        </div>
+        <div class="grid">
+          <div class="coop-col">
+            <div class="mono" style="color:var(--terracotta-hi);">01 · DIRECTING</div>
+            <h3>AI 影视导演 / 短剧导演</h3>
+            <p>海外商业短剧前 10 集一卡定调、精品 AI 剧情短片导演阐述、分镜设计与高难度镜头视觉把控。</p>
+          </div>
+          <div class="coop-col">
+            <div class="mono" style="color:var(--terracotta-hi);">02 · WORKFLOW &amp; CREATIVE TECH</div>
+            <h3>AI 影视生产工作流设计</h3>
+            <p>为制片团队建立导演 Skill 体系、视觉资产一致性标准、独立质检 SOP 与 Multi-Agent 自动化提效管线。</p>
+          </div>
+          <div class="coop-col">
+            <div class="mono" style="color:var(--terracotta-hi);">03 · DEVELOPMENT</div>
+            <h3>内容策划与剧作研发</h3>
+            <p>商业短剧剧本诊断、海外版权综艺本土化改编、人物小传与高转化传播内容架构。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="scripts/common.js"></script>
+  <script>
+    CecilUI.renderNav("about", "light");
+    CecilUI.renderFooter();
+  </script>
+</body>
+</html>

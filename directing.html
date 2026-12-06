@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Directing · 导演与视听实验室 — CECIL ZHAO</title>
+  <meta name="description" content="赵松杰导演创作理念、6大视觉成像体系、Blender 3D 机位预演实测与 8 镜 30 秒分镜实验室。">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    .const-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-bottom: 28px; }
+    .const-btn { background: var(--paper); padding: 18px 20px; text-align: left; transition: background var(--t-fast); }
+    .const-btn:hover, .const-btn.active { background: var(--charcoal); color: var(--paper); }
+    .const-btn .c-name { font-family: var(--serif-zh); font-size: 16px; display: block; margin-bottom: 4px; }
+    .const-btn .c-spec { font-family: var(--mono); font-size: 10px; color: var(--stone); }
+    .const-btn.active .c-spec { color: var(--terracotta-hi); }
+    .const-panel { border: 1px solid var(--rule-strong); background: var(--paper-elev); padding: 28px 32px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: center; }
+
+    /* Blender Previs vs Final Comparison */
+    .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; align-items: start; }
+    .vid-frame { background: #0C0E0D; border: 1px solid var(--rule-dark-hi); }
+    .vid-frame video { width: 100%; aspect-ratio: 9 / 16; max-height: 540px; background: #000; }
+    .vid-cap { padding: 16px 20px; border-top: 1px solid var(--rule-dark); }
+
+    /* Interactive 8-Shot 30s Storyboard & 180-deg Floorplan Lab */
+    .lab-wrap { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 40px; align-items: start; }
+    .fp-box { background: var(--charcoal-deep); border: 1px solid var(--rule-dark-hi); padding: 20px; }
+    .shot-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+    .s-pill { font-family: var(--mono); font-size: 11px; padding: 10px 8px; border: 1px solid var(--rule-dark-hi); color: var(--ink-dark-2); text-align: center; }
+    .s-pill.active, .s-pill:hover { background: var(--paper); color: var(--charcoal); border-color: var(--paper); }
+    .lab-card { border-top: 1px solid var(--rule-dark-hi); padding-top: 20px; }
+    .lab-meta-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--rule-dark); margin-bottom: 18px; }
+
+    /* Craft Pillars */
+    .pillar-col { grid-column: span 4; border-top: 1px solid var(--rule-strong); padding-top: 20px; }
+    .pillar-col h3 { font-family: var(--serif-zh); font-size: 21px; margin: 10px 0 10px; }
+    .pillar-col p { font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+
+    @media (max-width: 960px) {
+      .const-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .const-panel, .compare-grid, .lab-wrap { grid-template-columns: 1fr; }
+      .pillar-col { grid-column: span 4; }
+    }
+    @media (max-width: 760px) {
+      .const-tabs { grid-template-columns: 1fr; }
+      .shot-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lab-meta-row { grid-template-columns: 1fr; }
+      .pillar-col { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div id="site-nav"></div>
+
+  <section class="page-banner page-banner--dark">
+    <div class="wrap">
+      <div class="mono kicker" style="color:var(--terracotta-hi);">DIRECTING CRAFT &amp; MISE-EN-SCÈNE</div>
+      <h1 class="h1-page">导演创作理念与视听实验室</h1>
+      <p class="page-banner-lead">先调演员，再找摄影机；先画平面图，再写时间码。面对生成式视频，真正稀缺的不是堆叠“8K/电影感”空词，而是建立严谨的视点、轴线、光线动机与声音留白。</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- 01: 6 Visual Constitutions Interactive Selector -->
+    <section class="sec-paper">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="mono kicker">01 / VISUAL CONSTITUTIONS · V5.0</div>
+            <h2 class="h2-sec">全集统一视觉成像体系（六选一宪法）</h2>
+          </div>
+          <span class="mono" style="color:var(--stone);">ANTI-DRIFT LOCK</span>
+        </div>
+        <div class="const-tabs" id="const-tabs"></div>
+        <div class="const-panel" id="const-panel"></div>
+      </div>
+    </section>
+
+    <!-- 02: Interactive 8-Shot 30s Storyboard & Floorplan Lab -->
+    <section class="sec-dark" id="storyboard-lab">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="mono kicker">02 / STORYBOARD &amp; BLOCKING LAB · 导演台 2.5 教学案例</div>
+            <h2 class="h2-sec" style="color:var(--paper);">《一张没有签过的文件》30 秒八镜调度实验室</h2>
+          </div>
+          <span class="mono" style="color:var(--stone);">180° SAME-SIDE AXIS · 9:16</span>
+        </div>
+
+        <div class="lab-wrap">
+          <div class="fp-box">
+            <div class="mono" style="display:flex;justify-content:space-between;color:var(--stone);margin-bottom:12px;">
+              <span>FLOOR PLAN · A/I/L GEOMETRY</span>
+              <span id="fp-cam-label" style="color:var(--terracotta-hi);">CAM 01</span>
+            </div>
+            <svg id="floorplan-svg" viewBox="0 0 460 340" style="width:100%;height:auto;display:block;" role="img" aria-label="180度轴线办公室场面调度平面图"></svg>
+          </div>
+          <div>
+            <div class="shot-strip" id="lab-shot-strip"></div>
+            <div class="lab-card" id="lab-shot-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Real Blender 3D Previs vs Generated Final -->
+    <section class="sec-dark" style="background:var(--charcoal-deep);">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="mono kicker">03 / 3D PREVIS → LIVE ACTION AI · 实测对照</div>
+            <h2 class="h2-sec" style="color:var(--paper);">三维空间预演与实测成片对照（EP15 Bennett 会议室）</h2>
+          </div>
+          <a class="link-underline" style="color:var(--paper);" href="project.html?id=bow-down-real-heiress">查看 EP15 完整案例 →</a>
+        </div>
+        <div class="compare-grid">
+          <div class="vid-frame">
+            <video controls playsinline preload="metadata" poster="assets/stills/bow-down-ep15-previs.jpg">
+              <source src="assets/videos/bow-down-ep15-previs.mp4" type="video/mp4">
+            </video>
+            <div class="vid-cap">
+              <div class="mono" style="color:var(--terracotta-hi);">STEP A · BLENDER 3D 机位实测预演</div>
+              <p style="font-size:14px;color:var(--ink-dark-2);margin-top:6px;">验证门端到主位椅纵深距离、转椅露脸遮挡边界与无窗侧单边取景轴线。</p>
+            </div>
+          </div>
+          <div class="vid-frame">
+            <video controls playsinline preload="metadata" poster="assets/stills/bow-down-ep15.jpg">
+              <source src="assets/videos/bow-down-ep15-s01.mp4" type="video/mp4">
+            </video>
+            <div class="vid-cap">
+              <div class="mono" style="color:var(--terracotta-hi);">STEP B · SEEDANCE 2.5 实测成片（97/100 终审通过）</div>
+              <p style="font-size:14px;color:var(--ink-dark-2);margin-top:6px;">严格兑现 11 镜硬切、5 次英语同期原声与门扇开启控制可见范围。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Performance, Sound & Continuity Pillars -->
+    <section class="sec-paper">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="mono kicker">04 / PERFORMANCE, SOUND &amp; CONTINUITY</div>
+            <h2 class="h2-sec">微表演、三层声景与连续性控制铁律</h2>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="pillar-col">
+            <div class="mono" style="color:var(--terracotta);">ACTING · 三段时序法</div>
+            <h3>废除情绪标签，改写物理微动作</h3>
+            <p>拒绝“悲伤/震惊”结果式形容词；逐镜落实「说前刺激抵达 → 说中语流与呼吸微差 → 说后滞后余波」，并强制保障倾听者反应镜覆盖与手部承重因果链。</p>
+          </article>
+          <article class="pillar-col">
+            <div class="mono" style="color:var(--terracotta);">SOUND · 三层声景结构</div>
+            <h3>声音在定镜前参与叙事</h3>
+            <p>每镜分层设计前景主声（100% 冻结英语原声）、中景拟音（脚步/纸张/衣料）与背景室温底噪（Room Tone），善用 J-cut/L-cut 与静默留白，严禁编造画外新台词。</p>
+          </article>
+          <article class="pillar-col">
+            <div class="mono" style="color:var(--terracotta);">CONTINUITY · 狙击四大通病</div>
+            <h3>六项段末交接卡与跨段锁死</h3>
+            <p>显式封死 AI 四大默认毛病：极近景人脸自动提亮、转身背景贴片跟随、无动机假炫光、跨镜状态重置与段尾微笑摆拍；每段末必填 6 项交接状态卡直承下段。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="scripts/common.js"></script>
+  <script>
+    CecilUI.renderNav("directing", "solid-dark");
+    CecilUI.renderFooter();
+
+    // 1. Visual Constitutions
+    const cTabs = document.getElementById("const-tabs");
+    const cPanel = document.getElementById("const-panel");
+    function renderConst(idx) {
+      const c = CECIL_SITE.visualConstitutions[idx];
+      cTabs.querySelectorAll(".const-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      cPanel.innerHTML = `
+        <div>
+          <div class="mono" style="color:var(--terracotta);margin-bottom:8px;">SELECTED CONSTITUTION · 0${idx + 1}</div>
+          <h3 class="serif-zh" style="font-size:24px;margin-bottom:8px;">${c.name}</h3>
+          <div class="mono" style="color:var(--stone);">${c.spec}</div>
+        </div>
+        <p style="font-size:15px;line-height:1.85;color:var(--ink-2);">${c.desc}</p>
+      `;
+    }
+    cTabs.innerHTML = CECIL_SITE.visualConstitutions.map((c, i) => `
+      <button type="button" class="const-btn ${i === 0 ? "active" : ""}" data-cidx="${i}">
+        <span class="c-name">${c.name}</span>
+        <span class="c-spec">${c.spec}</span>
+      </button>
+    `).join("");
+    renderConst(0);
+    cTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cidx]");
+      if (btn) renderConst(Number(btn.dataset.cidx));
+    });
+
+    // 2. Interactive 8-Shot 30s Storyboard Lab (from public zhao-xiaoxi-director-25 case)
+    const labShots = [
+      { no: "01", tc: "0.0–3.5s", size: "中全景建立", focal: "35mm · T2.8", tension: "L2 克制压迫", cam: [110, 265, 240, 150], action: "会议长桌同侧建立：左侧高管背窗坐定，右侧人物立于门内两步处，未签名文件平置桌面中央构成视觉锚点。", sound: "前景：纸页轻压桌面；背景：空调低频室温底噪。" },
+      { no: "02", tc: "3.5–7.0s", size: "过肩中近景", focal: "50mm · T2.0", tension: "L2 信息试探", cam: [330, 255, 165, 130], action: "经右侧人物肩缘压向高管，高管指尖轻敲文件边沿但目光未抬，保持权力上位姿态。", sound: "前景：指节敲纸两下 + 英文原声平缓起音。" },
+      { no: "03", tc: "7.0–10.5s", size: "单人反应近景", focal: "85mm · T2.0", tension: "L3 潜台词抵达", cam: [145, 250, 315, 135], action: "切至听者近景：咽喉微动、瞳孔短暂收向桌面文件又抬回对手眼线，全程闭口消化压力。", sound: "L-cut：对手尾音跨镜落完，室温静默半拍。" },
+      { no: "04", tc: "10.5–14.5s", size: "桌面特写移焦", focal: "65mm · T2.8", tension: "L3 物件证据", cam: [230, 235, 230, 155], action: "焦点由钢笔笔尖拉向签名栏空白处，右侧手入画按住纸角却不签字，反将文件推回中线。", sound: "前景：纸张摩擦胡桃木桌面的清晰干脆声。" },
+      { no: "05", tc: "14.5–18.5s", size: "微贴身近正面", focal: "50mm · T2.0", tension: "L4 权力反转", cam: [290, 245, 155, 130], action: "高管动作停顿 0.3 秒，第一次真正抬眼直视对方；窗侧硬光擦过颧骨凸显惊愕暗影。", sound: "短促呼吸停顿，背景环境声主动抽离 3dB。" },
+      { no: "06", tc: "18.5–22.5s", size: "单人胸上反打", focal: "85mm · T2.0", tension: "L4 摊牌发声", cam: [155, 240, 325, 135], action: "右侧人物身体微微前倾抢占轴线主动权，语速克制但重音精准落在关键原句。", sound: "前景：核心反转台词清晰起音（口型全可见）。" },
+      { no: "07", tc: "22.5–26.5s", size: "轴侧双人中景", focal: "35mm · T2.8", tension: "L4 空间重组", cam: [220, 285, 230, 140], action: "回到同侧关系镜：右侧人物已收手站直，高管坐姿明显显低，高度差完成视觉权力易位。", sound: "椅轮微移轻响 + 窗外极远城市低鸣。" },
+      { no: "08", tc: "26.5–30.0s", size: "单人余波收束", focal: "85mm · T2.0", tension: "L3 悬念留白", cam: [320, 245, 155, 130], action: "停在高管凝视空白签名栏的微颤眼神，拒绝平静微笑摆拍，保留完整情绪余波直承下段。", sound: "无新增配乐；高跟鞋步离画外渐远。" }
+    ];
+
+    const strip = document.getElementById("lab-shot-strip");
+    const detail = document.getElementById("lab-shot-detail");
+    const fpSvg = document.getElementById("floorplan-svg");
+    const fpLabel = document.getElementById("fp-cam-label");
+
+    function renderLab(i) {
+      const sh = labShots[i];
+      strip.querySelectorAll(".s-pill").forEach((b, idx) => b.classList.toggle("active", idx === i));
+      fpLabel.textContent = `CAM ${sh.no} · ${sh.focal}`;
+      const [cx, cy, tx, ty] = sh.cam;
+      const angle = Math.atan2(ty - cy, tx - cx);
+      const spread = 0.28;
+      const len = 115;
+      const x1 = cx + Math.cos(angle - spread) * len;
+      const y1 = cy + Math.sin(angle - spread) * len;
+      const x2 = cx + Math.cos(angle + spread) * len;
+      const y2 = cy + Math.sin(angle + spread) * len;
+
+      fpSvg.innerHTML = `
+        <rect x="24" y="24" width="412" height="292" fill="#181C1A" stroke="rgba(243,240,233,0.18)" />
+        <line x1="24" y1="74" x2="436" y2="74" stroke="rgba(243,240,233,0.08)" stroke-dasharray="4 4"/>
+        <text x="36" y="46" fill="#99958C" font-family="SF Mono, monospace" font-size="10">NORTH WINDOW LIGHT (5500K DAYLIGHT)</text>
+        <rect x="140" y="128" width="180" height="58" fill="#2A2722" stroke="rgba(243,240,233,0.28)" />
+        <rect x="216" y="148" width="28" height="18" fill="#F3F0E9" opacity="0.9" />
+        <text x="230" y="178" fill="#99958C" font-family="SF Mono, monospace" font-size="9" text-anchor="middle">UNSIGNED DOC</text>
+        <line x1="90" y1="132" x2="380" y2="132" stroke="#C87F67" stroke-dasharray="5 4" stroke-width="1.2"/>
+        <text x="382" y="126" fill="#C87F67" font-family="SF Mono, monospace" font-size="9" text-anchor="end">180° AXIS</text>
+        <circle cx="155" cy="132" r="11" fill="#F3F0E9" />
+        <text x="155" y="114" fill="#F3F0E9" font-family="SF Mono, monospace" font-size="10" text-anchor="middle">ACTOR A</text>
+        <circle cx="315" cy="132" r="11" fill="none" stroke="#F3F0E9" stroke-width="2" />
+        <text x="315" y="114" fill="#F3F0E9" font-family="SF Mono, monospace" font-size="10" text-anchor="middle">ACTOR B</text>
+        <polygon points="${cx},${cy} ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="rgba(200,127,103,0.24)" stroke="#C87F67" stroke-width="1"/>
+        <circle cx="${cx}" cy="${cy}" r="7" fill="#C87F67" />
+        <text x="${cx}" y="${cy + 20}" fill="#F3F0E9" font-family="SF Mono, monospace" font-size="10" text-anchor="middle">CAM ${sh.no}</text>
+        <text x="36" y="302" fill="#99958C" font-family="SF Mono, monospace" font-size="10">SAME-SIDE CAMERA ZONE (ZERO AXIS JUMP)</text>
+      `;
+
+      detail.innerHTML = `
+        <div class="lab-meta-row">
+          <div><div class="mono" style="color:var(--stone);margin-bottom:4px;">TIMECODE</div><div style="color:var(--paper);font-family:var(--serif-en);font-size:20px;">${sh.tc}</div></div>
+          <div><div class="mono" style="color:var(--stone);margin-bottom:4px;">FRAMING · LENS</div><div style="color:var(--paper);font-size:15px;">${sh.size} · ${sh.focal}</div></div>
+          <div><div class="mono" style="color:var(--stone);margin-bottom:4px;">TENSION LEVEL</div><div style="color:var(--terracotta-hi);font-size:15px;">${sh.tension}</div></div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <div class="mono" style="color:var(--terracotta-hi);margin-bottom:6px;">BLOCKING &amp; PERFORMANCE</div>
+          <p style="font-size:15px;line-height:1.82;color:var(--paper);">${sh.action}</p>
+        </div>
+        <div>
+          <div class="mono" style="color:var(--stone);margin-bottom:6px;">THREE-LAYER SOUNDSCAPE</div>
+          <p style="font-size:14px;line-height:1.78;color:var(--ink-dark-2);">${sh.sound}</p>
+        </div>
+      `;
+    }
+
+    strip.innerHTML = labShots.map((s, i) => `<button type="button" class="s-pill ${i === 0 ? "active" : ""}" data-lidx="${i}">镜${s.no} · ${s.tc}</button>`).join("");
+    renderLab(0);
+    strip.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-lidx]");
+      if (btn) renderLab(Number(btn.dataset.lidx));
+    });
+  </script>
+</body>
+</html>

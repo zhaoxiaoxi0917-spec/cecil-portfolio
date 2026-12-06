@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume · 个人履历与简历下载 — CECIL ZHAO</title>
+  <meta name="description" content="赵松杰（Cecil Zhao）完整个人职业履历、代表项目与双版 A4 编辑风矢量 PDF 简历下载（A版：AI影视导演 / B版：AI影视工作流技术）。">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    .resume-layout { align-items: start; }
+    .res-side { grid-column: 1 / 5; position: sticky; top: 32px; }
+    .res-main { grid-column: 6 / 13; }
+
+    .res-card { border-top: 1px solid var(--rule-strong); padding-top: 20px; margin-top: 28px; }
+    .res-kv { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
+    .res-kv .k { color: var(--stone); }
+    .res-kv .v { color: var(--ink); text-align: right; }
+
+    .pdf-box { margin-top: 28px; border: 1px solid var(--rule-strong); background: var(--paper-elev); padding: 20px; }
+    .pdf-box h2 { font-family: var(--serif-zh); font-size: 18px; margin-bottom: 8px; }
+    .pdf-box p { font-size: 13px; color: var(--ink-2); line-height: 1.65; margin-bottom: 16px; }
+    .pdf-links { display: flex; flex-direction: column; gap: 10px; }
+    .pdf-btn {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border: 1px solid var(--charcoal); background: var(--charcoal); color: var(--paper);
+      font-size: 13px; transition: background var(--t-fast), border-color var(--t-fast);
+    }
+    .pdf-btn:hover { background: var(--terracotta); border-color: var(--terracotta); }
+    .pdf-btn--sec { background: transparent; color: var(--ink); }
+    .pdf-btn--sec:hover { background: var(--charcoal); color: var(--paper); border-color: var(--charcoal); }
+
+    .cv-group { margin-bottom: 56px; }
+    .cv-group-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--rule-strong); margin-bottom: 24px; }
+    .cv-group-head h2 { font-family: var(--serif-zh); font-size: 26px; }
+
+    .job-entry { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+    .job-entry:first-of-type { padding-top: 0; }
+    .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+    .job-org { font-family: var(--serif-zh); font-size: 21px; color: var(--ink); }
+    .job-period { color: var(--terracotta); }
+    .job-role { font-size: 14px; color: var(--ink-2); font-weight: 500; margin-bottom: 12px; }
+    .job-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .job-list li { font-size: 15px; line-height: 1.8; color: var(--ink-2); padding-left: 16px; position: relative; }
+    .job-list li::before { content: "—"; position: absolute; left: 0; color: var(--stone); }
+    .job-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+    .job-proj-link { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--terracotta); border-bottom: 1px solid var(--terracotta); padding-bottom: 2px; }
+
+    details.early-fold { border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+    details.early-fold summary {
+      padding: 18px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline;
+      list-style: none; font-family: var(--serif-zh); font-size: 22px;
+    }
+    details.early-fold summary span { font-family: var(--mono); font-size: 11px; color: var(--terracotta); letter-spacing: 0.1em; }
+
+    .skill-row { display: grid; grid-template-columns: 160px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+    .skill-row strong { font-family: var(--serif-zh); font-size: 15px; color: var(--ink); font-weight: 600; }
+    .skill-row span { color: var(--ink-2); line-height: 1.75; }
+
+    @media (max-width: 960px) {
+      .res-side, .res-main { grid-column: 1 / -1; position: static; }
+      .res-side { max-width: 420px; margin-bottom: 40px; }
+    }
+    @media (max-width: 760px) {
+      .skill-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div id="site-nav"></div>
+
+  <section class="page-banner">
+    <div class="wrap">
+      <div class="mono kicker">CURRICULUM VITAE · MONOGRAPH EDITION</div>
+      <h1 class="h1-page">赵松杰 / Cecil Zhao — 个人履历</h1>
+      <p class="page-banner-lead">主职业定位为 AI 影视导演与创意制片，完整保留传统影视、综艺研发、商业内容运营、实拍短剧制片与 AI 短剧工程化生产的全部真实经历。所有量化口径均标注来源，未审计统计明确说明范围。</p>
+    </div>
+  </section>
+
+  <main id="main" class="sec-paper">
+    <div class="wrap grid resume-layout">
+      <!-- LEFT STICKY DOSSIER (SOLE OFFICIAL REAL PORTRAIT) -->
+      <aside class="res-side">
+        <div class="portrait-mat">
+          <div class="portrait-mat-frame">
+            <img src="assets/portraits/cecil-official-portrait.jpg" alt="赵松杰真实原始肖像">
+          </div>
+          <div class="mono portrait-mat-cap">
+            <span>ZHAO SONGJIE</span>
+            <span>ORIGINAL PHOTO</span>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <div class="res-kv"><span class="mono k">LOCATION</span><span class="v">北京（籍贯郑州）</span></div>
+          <div class="res-kv"><span class="mono k">AGE</span><span class="v">24 岁（2002.10）</span></div>
+          <div class="res-kv"><span class="mono k">EMAIL</span><button type="button" class="v" data-copy-email="1533427918@qq.com" style="border-bottom:1px solid var(--terracotta);">1533427918@qq.com</button></div>
+          <div class="res-kv"><span class="mono k">STATUS</span><span class="v">在职 · 到岗时间面议</span></div>
+          <div class="res-kv"><span class="mono k">GITHUB</span><a class="v" href="https://github.com/zhaoxiaoxi0917-spec" target="_blank" rel="noopener">zhaoxiaoxi0917-spec ↗</a></div>
+        </div>
+
+        <div class="pdf-box">
+          <h2>双版编辑风 A4 PDF 简历</h2>
+          <p>公开下载版已隐藏私人手机号以保护隐私；采用 A4 纸本编辑排版（10–11pt 正文，可搜索复制，仅用本人原始照片）。</p>
+          <div class="pdf-links">
+            <a class="pdf-btn" href="assets/docs/Cecil_Zhao_Director_Resume_A_Public.pdf" download>
+              <span>A版 · AI 影视导演与创意制作</span><span class="mono">PDF ↓</span>
+            </a>
+            <a class="pdf-btn pdf-btn--sec" href="assets/docs/Cecil_Zhao_Workflow_Resume_B_Public.pdf" download>
+              <span>B版 · AI 影视工作流与技术</span><span class="mono">PDF ↓</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT REVERSE-CHRONOLOGICAL CAREER LEDGER -->
+      <div class="res-main">
+        <section class="cv-group">
+          <div class="cv-group-head">
+            <h2>核心影视与 AI 制作经历</h2>
+            <span class="mono" style="color:var(--stone);">2025.07 – PRESENT</span>
+          </div>
+          <div id="cv-core-list"></div>
+        </section>
+
+        <section class="cv-group">
+          <details class="early-fold" open>
+            <summary>
+              早期综艺研发与商业内容经历（2023.07 – 2025.04）
+              <span>COLLAPSE / EXPAND</span>
+            </summary>
+            <div id="cv-early-list" style="padding-top:12px;"></div>
+          </details>
+        </section>
+
+        <section class="cv-group">
+          <div class="cv-group-head">
+            <h2>开源研发与 AI 制片体系成果</h2>
+            <span class="mono" style="color:var(--stone);">OPEN SOURCE &amp; PROTOTYPE</span>
+          </div>
+          <div id="cv-rd-list"></div>
+        </section>
+
+        <section class="cv-group">
+          <div class="cv-group-head">
+            <h2>专业能力矩阵</h2>
+            <span class="mono" style="color:var(--stone);">CRAFT &amp; TOOLS</span>
+          </div>
+          <div class="skill-row"><strong>影视导演与调度</strong><span>剧本四步诊断、三维平面图与 180° 轴线调度、演员微表演三段时序、6 大视觉成像体系、三层声景结构、Blender 三维机位辅助实测。</span></div>
+          <div class="skill-row"><strong>编剧与综艺研发</strong><span>海外商业短剧前 10 集「一卡」钩子与情绪反转、版权综艺本土化策划、人物小传与选角、竞品赛制拉片（《黑白厨师》《第二个世界》）。</span></div>
+          <div class="skill-row"><strong>视觉资产与美术</strong><span>参考图单责防污染隔离、三栏人物板/四视图、同场景 180° 反打补图、日夜改光与 TARGET/CHANGE/PROTECTED 局部精修。</span></div>
+          <div class="skill-row"><strong>AI 视频生成与质检</strong><span>Seedance 2.5、可灵、即梦、Runway、Sora、Midjourney；长对白英语原声冻结、抽帧复盘定位错镜、定向补拍与 R01–R24 质检门禁。</span></div>
+          <div class="skill-row"><strong>工作流与后期</strong><span>Multi-Agent 分工编排、Skill 体系设计、Python 校验与自动化脚本、MCP / Chrome 扩展、FastAPI + React（AI 辅助原型）；Premiere、DaVinci Resolve、Photoshop、剪映。</span></div>
+        </section>
+
+        <section class="cv-group" style="margin-bottom:0;">
+          <div class="cv-group-head">
+            <h2>教育背景</h2>
+            <span class="mono" style="color:var(--stone);">2021.09 – 2025.06</span>
+          </div>
+          <div id="cv-edu-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="scripts/common.js"></script>
+  <script>
+    CecilUI.renderNav("resume", "light");
+    CecilUI.renderFooter();
+
+    function renderJob(j) {
+      const linksHtml = (j.relatedProjects && j.relatedProjects.length) ? `
+        <div class="job-links">
+          ${j.relatedProjects.map(pid => {
+            const proj = CECIL_SITE.projects.find(x => x.id === pid);
+            return proj ? `<a class="job-proj-link" href="project.html?id=${proj.id}">关联案例：${proj.title} →</a>` : "";
+          }).join("")}
+        </div>
+      ` : "";
+      return `
+        <article class="job-entry">
+          <div class="job-top">
+            <h3 class="job-org">${j.org}</h3>
+            <span class="mono job-period">${j.period}</span>
+          </div>
+          <div class="job-role">${j.role}</div>
+          <ul class="job-list">${j.highlights.map(h => `<li>${h}</li>`).join("")}</ul>
+          ${linksHtml}
+        </article>
+      `;
+    }
+
+    document.getElementById("cv-core-list").innerHTML = CECIL_SITE.career.filter(c => ["CORE", "CONTENT", "SET"].includes(c.category)).map(renderJob).join("");
+    document.getElementById("cv-early-list").innerHTML = CECIL_SITE.career.filter(c => c.category === "EARLY").map(renderJob).join("");
+    document.getElementById("cv-edu-list").innerHTML = CECIL_SITE.career.filter(c => c.category === "EDU").map(renderJob).join("");
+
+    document.getElementById("cv-rd-list").innerHTML = CECIL_SITE.aiStudioRepos.map(r => `
+      <article class="job-entry">
+        <div class="job-top">
+          <h3 class="job-org">${r.zh}</h3>
+          <span class="status-mark ${r.statusKey === "live" ? "status-mark--live" : ""}">${r.status}</span>
+        </div>
+        <div class="job-role">${r.metrics}</div>
+        <ul class="job-list">${r.highlights.map(h => `<li>${h}</li>`).join("")}</ul>
+        <div class="job-links">
+          <a class="job-proj-link" href="${r.url}" target="_blank" rel="noopener">GitHub 仓库：${r.name} ↗</a>
+          <a class="job-proj-link" href="ai-studio.html">AI Studio 架构说明 →</a>
+        </div>
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Films · 影视作品库 — CECIL ZHAO</title>
+  <meta name="description" content="赵松杰（Cecil Zhao）影视作品库：海外竖屏 AI 真人短剧实测成片、导演返修档案、实拍制片与 2025 综艺商业内容实证。">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    .filter-bar { background: var(--paper-elev); border-bottom: 1px solid var(--rule); padding: 20px 0; }
+    .filter-wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .filter-groups { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+    .f-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .f-lbl { color: var(--stone); }
+    .f-btn {
+      font-size: 13px; color: var(--ink-2); padding: 4px 0;
+      border-bottom: 1px solid transparent; transition: color var(--t-fast), border-color var(--t-fast);
+    }
+    .f-btn:hover, .f-btn.active { color: var(--ink); border-bottom-color: var(--terracotta); }
+    .view-toggle { display: flex; gap: 14px; }
+    .v-btn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--stone); padding: 6px 12px; border: 1px solid transparent; }
+    .v-btn.active { color: var(--ink); border-color: var(--ink); }
+
+    /* Poster Grid (Respecting Native Aspect Ratios — 3-Up 12-Col Symmetry, Zero Orphan Gaps) */
+    .film-card-v { grid-column: span 4; display: flex; flex-direction: column; margin-bottom: 28px; }
+    .film-card-w { grid-column: span 4; display: flex; flex-direction: column; margin-bottom: 28px; }
+    .card-frame-23 { aspect-ratio: 2 / 3; background: var(--charcoal); overflow: hidden; margin-bottom: 14px; }
+    .card-frame-169 { aspect-ratio: 16 / 9; background: var(--charcoal); overflow: hidden; margin-bottom: 14px; }
+    .card-frame-23 img, .card-frame-169 img { width: 100%; height: 100%; object-fit: cover; transition: transform 420ms var(--ease-expo); }
+    .card-a:hover img { transform: scale(1.028); }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; color: var(--stone); margin-bottom: 6px; }
+    .card-top .nat { color: var(--terracotta); }
+    .card-title { font-family: var(--serif-en); font-size: 21px; line-height: 1.24; color: var(--ink); }
+    .card-zh { font-family: var(--serif-zh); font-size: 15px; color: var(--ink-2); margin-top: 4px; }
+    .card-role { font-size: 13px; color: var(--stone); margin-top: 6px; }
+    .card-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; }
+
+    /* Swiss Index Table View */
+    .idx-table { display: none; }
+    .idx-table.active { display: block; }
+    .stills-grid.hidden { display: none; }
+    .idx-row {
+      display: grid; grid-template-columns: 56px 86px 1.6fr 1fr 1.2fr 160px;
+      gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule); align-items: baseline;
+    }
+    .idx-row.head { border-top: 1px solid var(--rule-strong); color: var(--stone); padding: 12px 0; }
+    .idx-row:last-child { border-bottom: 1px solid var(--rule); }
+    .idx-row:not(.head):hover { background: var(--paper-elev); }
+
+    /* Archive Ledger for Additional Local Projects & Ledger-Only Titles */
+    .ledger-item { grid-column: span 4; border-top: 1px solid var(--rule); padding-top: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ledger-item h3 { font-family: var(--serif-en); font-size: 19px; margin: 8px 0 6px; }
+    .ledger-item p { font-size: 14px; line-height: 1.72; color: var(--ink-2); margin-bottom: 14px; }
+
+    @media (max-width: 1080px) {
+      .film-card-v { grid-column: span 4; }
+      .film-card-w { grid-column: span 8; }
+      .ledger-item { grid-column: span 4; }
+      .idx-row { grid-template-columns: 44px 72px 1.5fr 1fr 120px; }
+      .idx-row > :nth-child(5) { display: none; }
+    }
+    @media (max-width: 760px) {
+      .film-card-v { grid-column: span 2; }
+      .film-card-w, .ledger-item { grid-column: 1 / -1; }
+      .card-title { font-size: 16px; }
+      .idx-row.head { display: none; }
+      .idx-row { grid-template-columns: 1fr; gap: 4px; }
+      .idx-row > :nth-child(5) { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div id="site-nav"></div>
+
+  <section class="page-banner page-banner--dark">
+    <div class="wrap">
+      <div class="mono kicker" style="color:var(--terracotta-hi);">FILMOGRAPHY &amp; MEDIA ARCHIVE · 2023–2026</div>
+      <h1 class="h1-page">影视作品库与项目归档</h1>
+      <p class="page-banner-lead">海外竖屏短剧保持原生 2:3 海报比例与 9:16 影院双栏播放器；实拍、广电、综艺与视觉研究按真实画幅展陈。仅对本地存在可播原片的作品提供真实播放入口，绝无虚假播放按钮。</p>
+    </div>
+  </section>
+
+  <div class="filter-bar" role="region" aria-label="作品筛选器">
+    <div class="wrap filter-wrap">
+      <div class="filter-groups">
+        <div class="f-group" data-filter-group="type">
+          <span class="mono f-lbl">TYPE</span>
+          <button type="button" class="f-btn active" data-val="all">全部</button>
+          <button type="button" class="f-btn" data-val="海外 AI 短剧">海外 AI 短剧</button>
+          <button type="button" class="f-btn" data-val="实拍与广电">实拍与广电</button>
+          <button type="button" class="f-btn" data-val="综艺与商业内容">综艺与商业内容</button>
+        </div>
+        <div class="f-group" data-filter-group="role">
+          <span class="mono f-lbl">ROLE</span>
+          <button type="button" class="f-btn active" data-val="all">全部职责</button>
+          <button type="button" class="f-btn" data-val="AI 导演">AI 导演</button>
+          <button type="button" class="f-btn" data-val="资产与返修">资产与返修</button>
+          <button type="button" class="f-btn" data-val="编剧与策划">编剧与策划</button>
+          <button type="button" class="f-btn" data-val="制片与运营">制片与运营</button>
+        </div>
+      </div>
+      <div class="view-toggle" role="group" aria-label="视图切换">
+        <button type="button" class="v-btn active" data-view="stills">STILLS 展映</button>
+        <button type="button" class="v-btn" data-view="index">INDEX 片目表</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="sec-paper">
+      <div class="wrap">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:32px;">
+          <span class="mono" style="color:var(--stone);" id="film-count">SHOWING 12 PROJECTS</span>
+          <span class="mono" style="color:var(--terracotta);">CLICK ANY TITLE FOR 10-SECTION DIRECTOR MONOGRAPH</span>
+        </div>
+
+        <div class="grid stills-grid" id="films-stills-grid"></div>
+        <div class="idx-table" id="films-index-table"></div>
+      </div>
+    </section>
+
+    <!-- Additional Verified Local Short-Drama Archive & Ledger-Only Entries -->
+    <section class="sec-paper-inset">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:32px;">
+          <div>
+            <div class="mono kicker">EXTENDED ARCHIVE · 本地额外实证与台账项目</div>
+            <h2 class="h2-sec">其他已检出短剧实测与提交台账索引</h2>
+          </div>
+          <span class="mono" style="color:var(--stone);">STRICT EVIDENCE LABELING</span>
+        </div>
+        <div class="grid">
+          <article class="ledger-item">
+            <div>
+              <div class="mono" style="color:var(--terracotta);">实测成片 · 7 段 30s</div>
+              <h3>Crowned in Curves</h3>
+              <p>50 集标准校准分场剧本与 7 段实测竖屏生成成片，现可直接在线放映首段实测片段。</p>
+            </div>
+            <button type="button" class="link-underline" id="play-crowned-btn">▶ 放映首段实测片段</button>
+          </article>
+          <article class="ledger-item">
+            <div>
+              <div class="mono" style="color:var(--terracotta);">实测成片 · EP06 8 段</div>
+              <h3>My Billionaire Husband Shares My Pregnancy Sickness</h3>
+              <p>孙嘉逸组 61 集剧本实测归档，本地留存 EP06 共 8 段生成视频与 4 张参考图。</p>
+            </div>
+            <button type="button" class="link-underline" id="play-pregnancy-btn">▶ 放映 EP06 实测片段</button>
+          </article>
+          <article class="ledger-item">
+            <div>
+              <div class="mono" style="color:var(--stone);">分镜与补面档案 · 54 稿</div>
+              <h3>Fake Dating My Pureblood Nemesis</h3>
+              <p>奇幻校园多人群像剧目，归档 EP06–10 完整读本、场景补面图词与 EP06 整集独立质检报告。</p>
+            </div>
+            <span class="mono" style="color:var(--stone);">状态：文本与资产归档 · 暂无公开视频</span>
+          </article>
+          <article class="ledger-item">
+            <div>
+              <div class="mono" style="color:var(--stone);">zxx 组主力 · 42 稿 · 14 提交</div>
+              <h3>Raised by the Biker, Destined for Ivy（机车养父）</h3>
+              <p>EP06–10 分集七栏提示词与 27 张参考图，并作为自动化方案 B（本机桥接页）实战验证剧目。</p>
+            </div>
+            <span class="mono" style="color:var(--stone);">状态：台账 14 提交 · 暂无本地成片</span>
+          </article>
+          <article class="ledger-item">
+            <div>
+              <div class="mono" style="color:var(--stone);">场景精修库 · 48 图</div>
+              <h3>Hitched to the Secret Mogul &amp; My Delivery Guy</h3>
+              <p>分别沉淀 EP06–10 v01→v02 48 张场景连续性精修图，及 EP11–13 深度导演分析与分镜稿。</p>
+            </div>
+            <span class="mono" style="color:var(--stone);">状态：设计稿与视觉开发归档</span>
+          </article>
+          <article class="ledger-item">
+            <div>
+              <div class="mono" style="color:var(--stone);">台账在案 · 素材待补充</div>
+              <h3>The Little Sugar Crown &amp; The Penguins Said You're My Grandpa</h3>
+              <p>本地 提交台账.sqlite3 实测记录 2026-12-01 分别完成 11 条与 2 条任务提交；分镜与成片待从云端补充。</p>
+            </div>
+            <span class="mono" style="color:var(--stone);">状态：台账核实 · 待补充素材</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="scripts/common.js"></script>
+  <script>
+    CecilUI.renderNav("films", "solid-dark");
+    CecilUI.renderFooter();
+
+    let state = { type: "all", role: "all", view: "stills" };
+    const stillsEl = document.getElementById("films-stills-grid");
+    const indexEl = document.getElementById("films-index-table");
+    const countEl = document.getElementById("film-count");
+
+    function renderFilms() {
+      const list = CECIL_SITE.projects.filter(p =>
+        (state.type === "all" || p.type === state.type) &&
+        (state.role === "all" || p.roleFilter === state.role)
+      );
+      countEl.textContent = `SHOWING ${list.length} OF ${CECIL_SITE.projects.length} PROJECTS`;
+
+      stillsEl.innerHTML = list.map(p => {
+        const isVert = p.aspect === "9:16";
+        return `
+          <article class="${isVert ? "film-card-v" : "film-card-w"}">
+            <a class="card-a" href="project.html?id=${p.id}">
+              <div class="${isVert ? "card-frame-23" : "card-frame-169"}">
+                <img src="${p.poster}" alt="${p.title}">
+              </div>
+              <div class="mono card-top">
+                <span>${p.num} · ${p.year} · ${p.aspect}</span>
+                <span class="nat">${p.nature.split(" + ")[0]}</span>
+              </div>
+              <h2 class="card-title">${p.title}</h2>
+              <div class="card-zh">${p.titleZh}</div>
+              <div class="card-role">${p.role}</div>
+            </a>
+            <div class="card-foot">
+              ${p.videos.length
+                ? `<button type="button" class="link-underline" data-play-id="${p.id}">▶ 放映预览 (${p.videos.length})</button>`
+                : `<span class="mono" style="color:var(--stone);">${p.type}</span>`}
+              <a class="mono" style="color:var(--ink-2);" href="project.html?id=${p.id}">案例详情 →</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      indexEl.innerHTML = `
+        <div class="idx-row head mono">
+          <span>NO.</span><span>YEAR</span><span>TITLE</span><span>TYPE · ASPECT</span><span>ROLE</span><span style="text-align:right;">NATURE</span>
+        </div>
+        ${list.map(p => `
+          <a class="idx-row" href="project.html?id=${p.id}">
+            <span class="mono" style="color:var(--stone);">${p.num}</span>
+            <span class="mono">${p.year}</span>
+            <div><div class="serif-en" style="font-size:19px;">${p.title}</div><div style="font-size:13px;color:var(--ink-2);">${p.titleZh}</div></div>
+            <div style="font-size:13px;color:var(--ink-2);">${p.type} · ${p.aspect}</div>
+            <div style="font-size:13px;color:var(--ink-2);">${p.role}</div>
+            <span class="mono" style="color:var(--terracotta);text-align:right;">${p.nature.split(" + ")[0]} →</span>
+          </a>
+        `).join("")}
+      `;
+
+      stillsEl.classList.toggle("hidden", state.view !== "stills");
+      indexEl.classList.toggle("active", state.view === "index");
+    }
+
+    document.querySelectorAll("[data-filter-group]").forEach(group => {
+      const key = group.dataset.filterGroup;
+      group.querySelectorAll(".f-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          group.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[key] = btn.dataset.val;
+          renderFilms();
+        });
+      });
+    });
+
+    document.querySelectorAll(".v-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".v-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        renderFilms();
+      });
+    });
+
+    stillsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-play-id]");
+      if (!btn) return;
+      const p = CECIL_SITE.projects.find(x => x.id === btn.dataset.playId);
+      if (!p || !p.videos.length) return;
+      CecilUI.openScreeningLightbox({
+        kicker: `SCREENING ROOM · ${p.num} · ${p.aspect}`,
+        title: p.title,
+        meta: `${p.format} · ${p.nature}`,
+        summary: p.summary,
+        role: `ROLE: ${p.role}`,
+        video: p.videos[0].src,
+        poster: p.videos[0].poster,
+        aspect: p.aspect,
+        detailHref: `project.html?id=${p.id}`
+      });
+    });
+
+    document.getElementById("play-crowned-btn").addEventListener("click", () => {
+      CecilUI.openScreeningLightbox({
+        kicker: "EXTENDED ARCHIVE · 9:16",
+        title: "Crowned in Curves",
+        meta: "9:16 竖屏 · 30s 实测生成片段（本地归档共 7 段）",
+        summary: "基于 50 集标准校准分场剧本执行的竖屏生成实测样本。",
+        role: "ROLE: AI 短剧视频制作与分镜测试",
+        video: "assets/videos/crowned-s01.mp4",
+        poster: "assets/stills/crowned-s01.jpg",
+        aspect: "9:16"
+      });
+    });
+
+    document.getElementById("play-pregnancy-btn").addEventListener("click", () => {
+      CecilUI.openScreeningLightbox({
+        kicker: "EXTENDED ARCHIVE · 9:16",
+        title: "My Billionaire Husband Shares My Pregnancy Sickness",
+        meta: "9:16 竖屏 · EP06 30s 实测生成片段（本地归档共 8 段）",
+        summary: "孙嘉逸组 61 集海外短剧 EP06 竖屏生成实测样本。",
+        role: "ROLE: AI 短剧视频制作与分镜测试",
+        video: "assets/videos/pregnancy-ep06-s01.mp4",
+        poster: "assets/stills/pregnancy-ep06-s01.jpg",
+        aspect: "9:16"
+      });
+    });
+
+    renderFilms();
+  </script>
+</body>
+</html>

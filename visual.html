@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Development · 视觉开发与资产一致性画廊 — CECIL ZHAO</title>
+  <meta name="description" content="赵松杰视觉开发画廊：原创电影空间与光影氛围研究、四层真值资产体系、参考图单责防污染与 TARGET/CHANGE/PROTECTED 局部返修。">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <style>
+    /* Dark Museum Exhibition Gallery Layout (Distinct from Writing & AI Studio) */
+    .exhibit-sec { background: var(--charcoal-deep); color: var(--paper); padding: 72px 0; border-bottom: 1px solid var(--rule-dark); }
+    .plate-hero { margin-bottom: 56px; }
+    .plate-hero figure { border: 1px solid var(--rule-dark); background: #0C0E0D; }
+    .plate-hero img { width: 100%; aspect-ratio: 16 / 8.8; object-fit: cover; cursor: zoom-in; }
+    .plate-cap-bar { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 20px; border-top: 1px solid var(--rule-dark); flex-wrap: wrap; gap: 12px; }
+    .plate-cap-bar h2 { font-family: var(--serif-zh); font-size: 22px; color: var(--paper); }
+
+    .exhibit-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-bottom: 40px; }
+    .ex-card figure { border: 1px solid var(--rule-dark); background: #0C0E0D; }
+    .ex-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; cursor: zoom-in; transition: opacity var(--t-fast); }
+    .ex-card img:hover { opacity: 0.9; }
+    .ex-meta { padding: 16px 18px; border-top: 1px solid var(--rule-dark); }
+    .ex-meta h3 { font-family: var(--serif-zh); font-size: 19px; color: var(--paper); margin: 6px 0 6px; }
+    .ex-meta p { font-size: 13px; color: var(--stone); line-height: 1.7; }
+
+    /* Asset Engineering Tables on Warm Paper */
+    .truth-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-bottom: 56px; }
+    .truth-col { border-top: 1px solid var(--rule-strong); padding-top: 18px; }
+    .truth-col h3 { font-family: var(--serif-zh); font-size: 19px; margin: 8px 0 10px; }
+    .truth-col p { font-size: 14px; line-height: 1.76; color: var(--ink-2); }
+
+    .repair-anatomy { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; border-top: 1px solid var(--rule-strong); padding-top: 36px; }
+    .tcp-row { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+    .tcp-row strong { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--terracotta); display: block; margin-bottom: 6px; }
+    .tcp-row p { font-size: 14px; line-height: 1.78; color: var(--ink-2); }
+
+    @media (max-width: 960px) {
+      .exhibit-two, .repair-anatomy { grid-template-columns: 1fr; }
+      .truth-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .truth-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+  <div id="site-nav"></div>
+
+  <section class="page-banner page-banner--dark">
+    <div class="wrap">
+      <div class="mono kicker" style="color:var(--terracotta-hi);">VISUAL DEVELOPMENT · LIGHTING, SPACE &amp; ASSET CONSISTENCY</div>
+      <h1 class="h1-page">视觉开发、光影研究与资产工程画廊</h1>
+      <p class="page-banner-lead">好资产先建立唯一真值，再谈风格质感。本展厅收录 5 幅原创空间与光影氛围研究大板（明确标注为视觉研究，非商业成片），并拆解跨集人物/场景/道具一致性控制与局部精准返修方法。</p>
+    </div>
+  </section>
+
+  <main id="main">
+    <!-- Large Dark Visual Gallery -->
+    <section class="exhibit-sec">
+      <div class="wrap">
+        <div class="plate-hero">
+          <figure>
+            <img src="assets/visual-studies/scene-snow-manor.jpg" alt="冬日雪岭庄园空间建立图" data-lightbox-img="assets/visual-studies/scene-snow-manor.jpg" data-lightbox-title="PLATE 01 · 冬日雪岭庄园（16:9 原创空场建立图与冷暖动机光研究）">
+            <figcaption class="plate-cap-bar">
+              <div>
+                <div class="mono" style="color:var(--terracotta-hi);margin-bottom:4px;">PLATE 01 · 16:9 VISUAL STUDY · 严禁标为商业成片</div>
+                <h2>冬日雪岭庄园 — 冷蓝雪境与室内暖窗动机光对照</h2>
+              </div>
+              <span class="mono" style="color:var(--stone);">CLICK TO ZOOM FULLSCREEN ↗</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="exhibit-two">
+          <article class="ex-card">
+            <figure>
+              <img src="assets/visual-studies/scene-castle.jpg" alt="中世纪欧洲城堡" data-lightbox-img="assets/visual-studies/scene-castle.jpg" data-lightbox-title="PLATE 02 · 中世纪欧洲城堡（建筑尺度与空间建立研究）">
+              <figcaption class="ex-meta">
+                <div class="mono" style="color:var(--terracotta-hi);">PLATE 02 · ARCHITECTURE STUDY</div>
+                <h3>古典庄园建筑与中轴庭院透视</h3>
+                <p>验证空场建立图中的建筑立面比例、门窗对称锚点与斜照自然日光阴影衰减，服务跨集外景镜头空间一致性。</p>
+              </figcaption>
+            </figure>
+          </article>
+          <article class="ex-card">
+            <figure>
+              <img src="assets/visual-studies/scene-indigo-stage.jpg" alt="靛蓝星幕复古音乐舞台" data-lightbox-img="assets/visual-studies/scene-indigo-stage.jpg" data-lightbox-title="PLATE 03 · 靛蓝星幕下的复古音乐舞台（舞台光影研究）">
+              <figcaption class="ex-meta">
+                <div class="mono" style="color:var(--terracotta-hi);">PLATE 03 · STAGE LIGHTING STUDY</div>
+                <h3>靛蓝星幕下的复古音乐舞台</h3>
+                <p>顶束聚光、贝壳脚灯暖辉与深靛蓝幕布三层光色分离，服务音乐综艺空间美学与舞台纵深层次推演。</p>
+              </figcaption>
+            </figure>
+          </article>
+          <article class="ex-card">
+            <figure>
+              <img src="assets/visual-studies/scene-star-stage.jpg" alt="星幕下的静候舞台" data-lightbox-img="assets/visual-studies/scene-star-stage.jpg" data-lightbox-title="PLATE 04 · 星幕下的静候舞台（情绪氛围与暗部密度研究）">
+              <figcaption class="ex-meta">
+                <div class="mono" style="color:var(--terracotta-hi);">PLATE 04 · ATMOSPHERE STUDY</div>
+                <h3>星幕下的静候舞台（同空间情绪变体）</h3>
+                <p>测试同一舞台在不同光比与观众席暗部压降下的情绪转换，保持台口弧度与建筑结构零漂移。</p>
+              </figcaption>
+            </figure>
+          </article>
+          <article class="ex-card">
+            <figure>
+              <img src="assets/visual-studies/scene-tv-stage.jpg" alt="熄灯待演的电视音乐舞台" data-lightbox-img="assets/visual-studies/scene-tv-stage.jpg" data-lightbox-title="PLATE 05 · 熄灯待演的电视音乐舞台（日夜改光与演播厅实景光研究）">
+              <figcaption class="ex-meta">
+                <div class="mono" style="color:var(--terracotta-hi);">PLATE 05 · RELIGHTING STUDY</div>
+                <h3>熄灯待演的电视演播厅空场</h3>
+                <p>验证“熄灯工作态”与“开演态”的参考场景改光控制，严格区分实景顶灯、反射溢出光与暗区结构可读性。</p>
+              </figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asset Consistency & Local Edit Methodology -->
+    <section class="sec-paper">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="mono kicker">ASSET ENGINEERING · 04 &amp; 05 SKILL SYSTEM</div>
+            <h2 class="h2-sec">四层真值体系与参考图单责防污染</h2>
+          </div>
+          <a class="link-underline" href="ai-studio.html">查看开源资产规范 →</a>
+        </div>
+
+        <div class="truth-grid">
+          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 01 · 不可变资产</div><h3>身份与建筑硬锚点</h3><p>角色脸型与体型、固定服装版本、门窗方位、核心道具形制一经锁定跨集不变。</p></div>
+          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 02 · 场次临时态</div><h3>绝不污染基础底板</h3><p>表情、泪痕、血迹、湿雪、门扇开关与手持位置归属单场状态，严禁写死进人设标准板。</p></div>
+          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 03 · 单责隔离</div><h3>反向废除参考图污染</h3><p>人设图禁静态微笑站姿、场景图禁强行广角套构图、道具图禁商品包装与手部干扰，带人脸资产严禁入普通图片槽。</p></div>
+          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 04 · 多视角连续</div><h3>180° 反打与日夜改光</h3><p>共享同一空间母版坐标，按镜头需要补齐反打墙面与收银台顾客侧，确保人物转身背景不穿帮。</p></div>
+        </div>
+
+        <div class="repair-anatomy">
+          <div>
+            <div class="mono kicker">LOCAL IMAGE EDIT CASE · 局部精确返修范式</div>
+            <h3 class="serif-zh" style="font-size:26px;line-height:1.3;margin:10px 0 14px;">TARGET / CHANGE / PROTECTED 三段式局改</h3>
+            <p style="font-size:15px;line-height:1.82;color:var(--ink-2);margin-bottom:20px;">当已有场景图整体成立、仅单处材质或道具比例失真时，严禁整图重抽破坏全集连续性。以《He Tested My Love》EP07 试衣间散钻返修为例：</p>
+            <a class="link-underline" href="project.html?id=he-tested-my-love-ashes">查看 EP07 完整原稿与返修案例 →</a>
+          </div>
+          <div>
+            <div class="tcp-row"><strong>01 · TARGET（唯一授权修改区）</strong><p>仅限定画面中央稍偏右、紧邻地毯近端裸露黑色镜面石地约“两只鞋并放宽度”的落钻区域，其余区域零改动。</p></div>
+            <div class="tcp-row"><strong>02 · CHANGE（量化物理修正）</strong><p>移除地毯与四周夸大透明塑料颗粒，复原灰米地毯毛向与黑石浅金细纹，重绘 20–40 颗 1–4mm 贴地无色切面碎钻与细短倒影。</p></div>
+            <div class="tcp-row"><strong>03 · PROTECTED（强制零变化保护区）</strong><p>完整锁死弧形暖金槽灯、镜边竖灯、三面金框镜倒影、浅米圆试衣台、左侧沙发、壁龛礼服及右侧深色门与金把手，保持原 16:9 透视与白平衡。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="scripts/common.js"></script>
+  <script>
+    CecilUI.renderNav("visual", "solid-dark");
+    CecilUI.renderFooter();
+  </script>
+</body>
+</html>

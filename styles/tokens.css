@@ -1,0 +1,66 @@
+/* CECIL ZHAO V2.0 — Design Tokens (Proposal B: Independent Film Studio / A24)
+ * Strictly aligned with DESIGN_SYSTEM.md:
+ * #F3F0E9 Archival Paper | #1C201E Charcoal Screening Room | #99958C Stone | #8B4D3B Terracotta (<=3%)
+ */
+:root {
+  /* Core Surfaces */
+  --paper:          #F3F0E9;
+  --paper-elev:     #FAF8F3;
+  --paper-inset:    #E8E3D8;
+  --charcoal:       #1C201E;
+  --charcoal-2:     #242926;
+  --charcoal-deep:  #121513;
+
+  /* Ink Hierarchy */
+  --ink:            #1C201E;
+  --ink-2:          #52514C;
+  --stone:          #99958C;
+  --ink-dark:       #F3F0E9;
+  --ink-dark-2:     rgba(243, 240, 233, 0.78);
+  --ink-dark-muted: #99958C;
+
+  /* Single Signature Accent (<= 3% viewport area) */
+  --terracotta:     #8B4D3B;
+  --terracotta-hi:  #C87F67;
+
+  /* 1px Architectural Hairlines */
+  --rule:           rgba(28, 32, 30, 0.14);
+  --rule-strong:    rgba(28, 32, 30, 0.34);
+  --rule-dark:      rgba(243, 240, 233, 0.16);
+  --rule-dark-hi:   rgba(243, 240, 233, 0.38);
+
+  /* Bilingual Typography */
+  --serif-zh:       "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+  --serif-en:       "Baskerville", "Cormorant Garamond", "Georgia", serif;
+  --sans:           "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", "Inter", sans-serif;
+  --mono:           "SF Mono", "IBM Plex Mono", "Menlo", monospace;
+
+  /* 12-Col Swiss Grid & 4/8px Spacing */
+  --max-w:          1440px;
+  --margin:         72px;
+  --gutter:         24px;
+  --sec-pad:        96px;
+  --sec-pad-sm:     64px;
+
+  /* Restrained Cinema Motion */
+  --ease-expo:      cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast:         160ms;
+  --t-med:          320ms;
+}
+
+@media (max-width: 1120px) {
+  :root {
+    --margin: 40px;
+    --gutter: 20px;
+    --sec-pad: 72px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --margin: 20px;
+    --gutter: 16px;
+    --sec-pad: 56px;
+    --sec-pad-sm: 44px;
+  }
+}
