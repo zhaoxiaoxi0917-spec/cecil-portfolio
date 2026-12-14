@@ -883,6 +883,18 @@ code {
   .scrolly-plate.active { display: block; }
   .scrolly-code-grid, .evo-metrics { grid-template-columns: 1fr; }
   .strip-cell { width: 220px; }
+  .wipe-tag {
+    top: 8px;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    padding: 4px 7px;
+    max-width: calc(50% - 14px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wipe-tag--l { left: 8px; }
+  .wipe-tag--r { right: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .viz-pulse, .tc-rec-dot { animation: none; }

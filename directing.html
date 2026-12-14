@@ -17,16 +17,51 @@
     .tier-card p { font-size: 13.5px; line-height: 1.76; color: var(--ink-2); }
 
     /* Interactive Manor Lake 5-3 180-deg Axis Repair Lab */
-    .axis-lab { border: 1px solid var(--rule-dark-hi); background: var(--charcoal-deep); color: var(--paper); }
+    .axis-lab { border: 1px solid var(--rule-dark-hi); background: var(--charcoal-deep); color: var(--paper); overflow: hidden; }
     .axis-lab-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid var(--rule-dark); background: #141816; }
     .axis-toggle-group { display: flex; gap: 8px; flex-wrap: wrap; }
     .axis-btn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; padding: 9px 16px; border: 1px solid var(--rule-dark-hi); color: var(--ink-dark-2); }
     .axis-btn.active, .axis-btn:hover { background: var(--terracotta); border-color: var(--terracotta); color: var(--paper); }
-    .axis-lab-body { display: grid; grid-template-columns: 1.15fr 0.85fr; }
-    .axis-svg-pane { padding: 22px; border-right: 1px solid var(--rule-dark); background: #0E110F; }
-    .axis-notes-pane { padding: 26px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .axis-callout { border-left: 2px solid var(--terracotta-hi); padding-left: 16px; font-size: 14px; line-height: 1.82; color: var(--ink-dark-2); }
-    .axis-prompt-snippet { font-family: var(--sans); font-size: 13px; line-height: 1.75; background: #141816; border: 1px solid var(--rule-dark); padding: 14px 16px; color: var(--paper); }
+    .axis-lab-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+    .axis-svg-pane { padding: 22px; border-right: 1px solid var(--rule-dark); background: #0E110F; min-width: 0; }
+    .axis-notes-pane { padding: 26px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-width: 0; }
+    .axis-callout { border-left: 2px solid var(--terracotta-hi); padding-left: 16px; font-size: 14px; line-height: 1.82; color: var(--ink-dark-2); overflow-wrap: anywhere; }
+    .axis-prompt-snippet { font-family: var(--sans); font-size: 13px; line-height: 1.75; background: #141816; border: 1px solid var(--rule-dark); padding: 14px 16px; color: var(--paper); overflow-wrap: anywhere; word-break: break-word; }
+
+    /* Interactive Multi-Version Skill Prompt Archive Library */
+    .prompt-lib-wrap { border: 1px solid var(--rule-strong); background: var(--paper-elev); overflow: hidden; }
+    .prompt-lib-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border-bottom: 1px solid var(--rule-strong); }
+    .plib-tab {
+      background: var(--paper);
+      padding: 16px 18px;
+      text-align: left;
+      min-width: 0;
+      transition: background var(--t-fast), color var(--t-fast);
+    }
+    .plib-tab:hover,
+    .plib-tab.active { background: var(--charcoal); color: var(--paper); }
+    .plib-tab .pt-ver { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--terracotta); margin-bottom: 4px; }
+    .plib-tab.active .pt-ver { color: var(--terracotta-hi); }
+    .plib-tab .pt-name { display: block; font-family: var(--serif-zh); font-size: 15.5px; line-height: 1.3; }
+    .plib-body { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
+    .plib-meta { padding: 26px 24px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-width: 0; }
+    .plib-meta h3 { font-family: var(--serif-zh); font-size: 22px; line-height: 1.3; margin: 6px 0 10px; }
+    .plib-meta p { font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
+    .plib-tags { list-style: none; border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 7px; font-size: 13px; color: var(--ink-2); }
+    .plib-tags li { position: relative; padding-left: 16px; }
+    .plib-tags li::before { content: "—"; position: absolute; left: 0; color: var(--terracotta); font-family: var(--mono); }
+    .plib-code-pane { padding: 24px; background: var(--charcoal-deep); color: var(--paper); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .plib-pre {
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.82;
+      color: rgba(243, 240, 233, 0.9);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
 
     /* Visual Constitutions */
     .const-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-bottom: 28px; }
@@ -59,8 +94,10 @@
 
     @media (max-width: 1040px) {
       .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .axis-lab-body { grid-template-columns: 1fr; }
+      .axis-lab-body, .plib-body { grid-template-columns: 1fr; }
       .axis-svg-pane { border-right: none; border-bottom: 1px solid var(--rule-dark); }
+      .plib-meta { border-right: none; border-bottom: 1px solid var(--rule); }
+      .prompt-lib-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 960px) {
       .const-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -68,7 +105,7 @@
       .pillar-col { grid-column: span 4; }
     }
     @media (max-width: 760px) {
-      .tier-grid, .const-tabs { grid-template-columns: 1fr; }
+      .tier-grid, .const-tabs, .prompt-lib-tabs { grid-template-columns: 1fr; }
       .shot-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lab-meta-row { grid-template-columns: 1fr; }
       .pillar-col { grid-column: 1 / -1; }
@@ -141,6 +178,24 @@
             </div>
             <div class="axis-notes-pane" id="lake-axis-notes"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 00.5: Multi-Version Skill Prompt Real Case Library (8 Authentic Examples across Skill Generations) -->
+    <section class="sec-paper" id="skill-prompt-cases" style="border-top:1px solid var(--rule);">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <div>
+            <div class="mono kicker">PROMPT EVOLUTION ARCHIVE · 跨版本 SKILL 真实提示词与模板案例库（8 份原稿精选）</div>
+            <h2 class="h2-sec">从早期九栏、七栏 V5.0、五段式探索到 Codex 状态机、OC V3.0 与自由电影</h2>
+          </div>
+          <a class="link-underline" style="white-space:nowrap;flex-shrink:0;" href="https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills" target="_blank" rel="noopener">在 GitHub 查阅完整原文 ↗</a>
+        </div>
+
+        <div class="prompt-lib-wrap" data-reveal>
+          <div class="prompt-lib-tabs" id="prompt-lib-tabs" role="tablist" aria-label="选择不同版本 Skill 的提示词案例"></div>
+          <div class="plib-body" id="prompt-lib-body"></div>
         </div>
       </div>
     </section>
@@ -350,6 +405,230 @@
     }
     axisBtns.forEach(b => b.addEventListener("click", () => renderLakeLab(b.dataset.axisMode)));
     renderLakeLab("fixed");
+
+    // 0.5 Multi-Version Skill Prompt Real Case Library (8 Authentic Cases Across Skill Generations)
+    const SKILL_CASES = [
+      {
+        ver: "0-ZXX-SCRIPT-DOCTOR · V1.1",
+        name: "01｜剧本排雷与整剧风格圣经",
+        title: "上游源头治理：0-Token 排雷 + 零改原声 + Series Bible",
+        summary: "在进入任何分镜写词之前，先用 audit_script.py 自动扫描整集英文词数、场景切换频率与知情边界，在不改核心剧情和一字英文原声的前提下，输出《剧本审计排雷单》《整剧风格圣经》与补全跳步细节的《专业故事剧本》。",
+        points: [
+          "0-Token 自动统计：精准定位超载对白段、单段多场景与缺过渡跳步。",
+          "跨段站位顺延锁：超长台词不强砍戏，自然向后顺延并锁死交接站位。",
+          "前置实图审查单：开拍前拦截缺反打视角、脏底图与未对齐道具。"
+        ],
+        sourceUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/0-zxx-script-doctor/SKILL.md",
+        codeLabel: "0-ZXX-SCRIPT-DOCTOR V1.1 · 剧本排雷与 Series Bible 模板实案",
+        prompt: `【剧本审计排雷与资产修补单（节选）】
+1. 自动化统计（audit_script.py）：EP10 共 4 场、182 英文词，按 150 WPM 需 3 段（30s×3），禁止硬塞进 2 段导致抢词崩口型。
+2. 动作跳步补全：原稿只写“他脸色一沉把孩子赶下车”，补全前置因果——司机停稳车 → 听见「I'm going alone.」望一眼空座 → 收好零钱 → 走向左座。
+3. 前置实图缺口：走廊夜图与日图门框位置不一致，交 05 资产工坊先锁同机位母图，严禁直接开写分镜。
+
+【整剧风格圣经 Series Bible（锁定项）】
+- 影像基调：克制现实主义实光，走廊 2700K 顶灯 vs 卧室门缝 3200K 暖橙光差；
+- 肤质与暗部：全员哑光自然肤质，保留暗部木纹层次，严禁自动提亮人脸；
+- AUDIO POLICY：全剧仅保留画面内真实同期人声与拟音，零背景配乐，100% 冻结英文台词原文。`
+      },
+      {
+        ver: "07-赵小惜导演台 25 · V1 九栏",
+        name: "02｜《未签文件》九栏与轴线图",
+        title: "早期 V1 导演台九栏范式：先画平面调度，再落 8 镜逐镜表",
+        summary: "源自开源早期体系 skills/07-赵小惜导演台25/references/08-worked-examples.md。展示最初如何把一张南北长桌、一只深色文件夹与 180° 东侧机位轴线编入九栏结构，建立“不抢正脸、靠手部与桌面留白演潜台词”的导演雏形。",
+        points: [
+          "九栏架构：本场导演设计 → 生成任务 → 视觉风格 → 场景/人设/道具 → 站位调度 → 镜头 → 本段锁定。",
+          "先立机位轴线：明确南端画左、北端画右，所有机位严格锁在轴东侧，零越轴跳位。",
+          "克制把紧近景留给高潮：前 5 镜保空间距离，唯独在承认未签后才沿东侧缓靠一步。"
+        ],
+        sourceUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/07-%E8%B5%B5%E5%B0%8F%E6%83%9C%E5%AF%BC%E6%BC%94%E5%8F%B025/references/08-worked-examples.md",
+        codeLabel: "07-赵小惜导演台 25（V1 早期版）· 九栏 8 镜原稿节选",
+        prompt: `◆本场导演设计
+我从桌面拍起，让她没有伸过去的那段距离先入画。他想结束谈话，她只把手放到自己一侧的桌沿，等他亲口说完。把最紧的近景留给她听完答案之后：摄影机靠近，她却不向他走。最后回到桌侧，两人仍然隔着桌子。
+
+◆站位调度
+<Nora> 桌南朝北站立，<Ellis> 桌北朝南坐，两者隔桌对望。各机位保持在南北关系轴东侧；基准关系镜里南端画左、北端画右。她右手从身侧落到南沿再撤回；他右掌一直压住北端封面，演员双脚位置无变化。
+
+◆镜头（节选）
+镜头01｜0—4秒｜轴东侧 35mm T5.6 贴桌面缓升至双人关系，桌上淡光止在深色文件夹布纹边，两人之间空出很长一段。
+镜头04｜12.5—15秒｜75mm T4 桌北端手部细节：<Ellis> 听完后右手指节在布面上屈了一下，封面边缘受压微弯；这次迟疑只有手先泄露。
+镜头06｜18.5—23.5秒｜65mm T2.8 东北侧定焦前推：<Nora> 嘴唇张开却停住，缓缓闭拢；摄影机在这个动作结束前停住，留最后一拍静止。`
+      },
+      {
+        ver: "02-七栏短剧导演 · V5.0 量产",
+        name: "03｜《相纸背面》标准七栏 10 镜",
+        title: "零器材词、纯视点推进与 60 项单测全绿的工业量产标杆",
+        summary: "收录于 skills/02-七栏短剧导演-项目版/assets/example-30s.txt。精简九栏为更适合量产流水线的七栏结构，仅凭 2 句极简英文对白，靠“递出相纸 → 翻转半圈 → 跨入东窗冷天光 → 背面蓝墨字【For Mara.】显露”完成教科书级视听叙事。",
+        points: [
+          "R20 零器材词转译：不写“滑轨右移”，写“画面与她平行，近柜沿向画左退去，深处抽屉移动得慢”。",
+          "物理光区穿越：第一步走出奶白暖灯，第二步鼻梁与靠窗颊进开阔冷天光。",
+          "单件道具守恒：相纸起初正面朝上，镜03接稳、镜06只翻一次、镜08首现题字。"
+        ],
+        sourceUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/02-%E4%B8%83%E6%A0%8F%E7%9F%AD%E5%89%A7%E5%AF%BC%E6%BC%94-%E9%A1%B9%E7%9B%AE%E7%89%88/assets/example-30s.txt",
+        codeLabel: "02-七栏导演 V5.0 · example-30s.txt 原文节选（60/60 TESTS PASS）",
+        prompt: `【场景】《相纸背面》｜1998 年秋，英格兰北海沿岸小镇。清晨，照相馆还没营业。街沿东墙橱窗的玻璃外面挂着雨珠，里面是干的。上方那盏奶白罩灯已经亮了，灯外的木面仍然哑着。
+
+【摄影与灯光】
+此前画框一直停稳，等 <Mara> 决定走向窗，才沿柜外向右平稳横移。近柜沿先向左退，深处的抽屉移动得慢。她停步，画面随之停住。阴天的蓝灰由东窗照入，她面西时窗光只擦亮后颊，转向东走第二步时，额侧与鼻梁才进开阔的冷天光。
+
+【精准时间码、表演与对白（节选）】
+09.00—12.75 秒｜镜04　贴着轴南看 <Mara> 的近正面。她右手已拿着照片，视线却从纸面抬回左侧画外。吸进一小口气才开口。<Mara>（同期，对 <June>，英语，口型可见）{Did he come back for it?} 问完下唇停住，她还在等。
+22.00—24.50 秒｜镜08　从她身后偏南斜俯。<Mara> 略放低靠自己的一边，整行【For Mara.】第一次落进同一清晰面，两指让出句点。窗光侧擦过纸纤维，远街响着一滴接一滴的落水。`
+      },
+      {
+        ver: "2-ZXX-DIRECTOR-CUT · 五段式",
+        name: "04｜五段式电影叙事编译模板",
+        title: "去繁琐栏位的过渡探索：Director IR → 五段式连续视听流",
+        summary: "源自 2-zxx-director-cut-v1 演进支线：尝试打破传统表格与多栏分割，将视觉基准、戏剧立场、开场锚点与连续镜流压缩为【影像基调】【叙事世界】【开场状态】【连续视听叙事】【落幅与执行边界】五段式直写结构，为后续 V3.0 融合直写铺路。",
+        points: [
+          "显式声明戏剧立场：在【影像基调】先确立谁压迫、谁反控，以及情绪视点锚定对象。",
+          "强化声画错位：将 L-cut 尾音跨镜与 1 秒心理留白固化在【连续视听叙事】中。",
+          "可审计落幅边界：在【落幅与执行边界】锁死跨段状态累积与不微笑摆拍底线。"
+        ],
+        sourceUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills",
+        codeLabel: "2-ZXX-DIRECTOR-CUT V1.1 · five-sections.txt 五段式编译示范",
+        prompt: `【影像基调】
+视觉基准：冷灰顶光与暖侧轮廓对撞的高反差现实主义室内质感，65%–70% 暗部负补光保留立体阴影层次；人脸保持自然受光绝不自动提亮，背景随运镜真实透视变化绝不贴片跟随。
+戏剧核心立场：林越隔桌试探压迫，苏澄以绝对静默和稳态姿态瓦解对方虚张声势。
+
+【叙事世界】与【开场状态】
+空间绑定：审讯室 = 【图1】｜人物锁定：林越 = 【IP1】、苏澄 = 【IP2】｜关键物件：黑色录音笔 = 【图2】置桌心偏左 0.25m。
+
+【连续视听叙事（节选）】
+0.00—7.50 秒｜镜01｜Dirty OTS：画右虚化带过苏澄右肩轮廓，前推锁定画左林越双眼与桌面撑手，冷灰顶灯 4800K 切割半脸。林越（同期英语，L-cut 跨镜延续）{You know what happens if you stay silent.}
+7.50—17.50 秒｜镜02｜MCU Reaction：50mm 平视定镜接住林越跨镜尾音；苏澄闭口静坐画右，下颌在尾音落尽后仅微顿半拍完成无声反制。
+
+【落幅与执行边界】
+人物服装与状态随剧情跨镜持续累积且绝不重置，段尾保持情绪张力绝不平静微笑摆拍。`
+      },
+      {
+        ver: "1-ZXX-DIRECTOR-OC · CODEX 两轮",
+        name: "05｜《VOW EP01》两轮状态机",
+        title: "先定戏与支点，再用 shot_table_check.py 抓出隐蔽跳变",
+        summary: "源自开源核心教案 10_vow_ep01_directing_case.md：示范 Codex 12-12 硬核骨架如何在大巴车厢狭小空间里拆解“抓握椅背阻抗 → 跌坐解除 → 举起杂志自证身份”，并用状态机脚本抓出“关门声已响、下镜却仍登记门打开”的隐蔽断点。",
+        points: [
+          "两轮共创骨架：回合一先定全段最想拍下的核心瞬间与容量预算，回合二才落逐镜表。",
+          "同一节拍双摄影对比：方案 A 先看手的阻抗，方案 B 跟幼女眼高保情绪阵营。",
+          "状态机硬抓错：逐手核对持物/抓握接触与门扇开关，彻底杜绝隐蔽穿帮。"
+        ],
+        sourceUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/1-zxx-director-oc/references/core/10_vow_ep01_directing_case.md",
+        codeLabel: "1-ZXX-DIRECTOR-OC · VOW EP01 两轮共创与状态机抓错（topic: vow）",
+        prompt: `【回合一｜导演核心决定】
+我想拍下 Lucy 跌坐后，第一次把杂志抬起来给在场的人看。前一刻座椅是她能抓住的支点，后一刻封面成为她想让人相信的理由。当笑声夺走这个理由，她还是把杂志抱回来。
+
+【回合二｜同一节拍，两种摄影选择】
+1. 让人先看手的阻抗：车厢侧过道关系中景拍到 Lucy 找到椅背和司机第一次动作停住，随后切司机近景，观众比司机先意识到为什么拉不动。
+2. 让观众跟 Lucy 等反应：先与她同眼高看司机遮住去路，切近景保她仰脸说完整原话，声尾压到司机发现阻力的脸，再给握点与失衡结果。
+
+【样稿回读排雷（shot_table_check.py 双向核验）】
+- S01 镜07/11：画面是上臂被抓，状态表误标右手被抓 -> 统一登记右上臂接触，镜11明确解除。
+- S02 镜05：登记“空镜”，画面却写发抖的手 -> 改为入画 Lucy（手），保住持物证据。
+- S03 镜05–06：关门声落在镜05，镜06仍记门打开 -> 统一门状态相位，录入真实出值即自动抓断。`
+      },
+      {
+        ver: "1-ZXX-DIRECTOR-OC · 动态实光",
+        name: "06｜《OMT EP10》夜至晨实光",
+        title: "用相同空间随时段变光与听觉距离代替廉价闪回特效",
+        summary: "源自开源教案 11_omt_ep10_lighting_case.md（直接对应本作品集 01 号精品成片）：拆解如何用同一沙发扶手与地毯在深夜与清晨的光照变化交代时间跨度，以及如何用“声先停、手仍按耳”塑造主观心理声景。",
+        points: [
+          "拒绝假闪光特效：以梦中回声与成年旁白的听觉空间位置区分真实与记忆。",
+          "动作动词演情绪：Nora 问完无人回应，揉眼的手停住弯身拾起薄毯，演活“从随口问到真正寻人”。",
+          "克制脸部受光：晨光沿地板提起木纹，背光侧脸仍略暗，绝不给脸加美容式亮面。"
+        ],
+        sourceUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/1-zxx-director-oc/references/core/11_omt_ep10_lighting_case.md",
+        codeLabel: "1-ZXX-DIRECTOR-OC · OMT EP10 动态实光写词示范（topic: omt）",
+        prompt: `【夜里，出画前的客厅】
+从沙发外角斜拍，扶手留在画面下沿，门洞压在后方。Evan 松开耳边的手，在沙发边停了一口气才起身；薄毯挂住扶手一瞬，随后滑进原来照着沙发边的弱光。人从门洞退出后，留一拍在地毯上已经停住的深色织褶。
+
+【早晨，Nora 发现缺席】
+借与夜里相同的扶手和地毯关系起幅。散射窗光沿地板提起木纹，薄毯依旧比地毯沉暗。Nora 问完，在沙发前等不到声音。她揉眼的手停下来，弯身拾起毯子；她直起一半就把视线越过画面中的门框送向厨房，脸背光的一侧仍略暗。观众由「她把东西捡起来」看见从随口问到真正寻找的改变。`
+      },
+      {
+        ver: "1-ZXX-DIRECTOR-OC · V3.0 旗舰",
+        name: "07｜《庄园夜湖 5-3》V3.0 直写",
+        title: "最新 V3.0 融合体：去焦距黑话 + 情绪弧线 + 动态屏光 + 同框落点锁",
+        summary: "源自最新 V3.0 核心教案 12_manor_lake_5_3_cinema_case.md（6,121 字零误杀通过 qa_check.py）：彻底废除机械焦距套话，采用极简绑定 + 独立 30 秒情绪弧线 + 随手机沉湖消失的动态冷白屏光 + 镜09 转身面向水边同框锁。",
+        points: [
+          "极简纯绑定：栏首只写 Seraphina = 【IP6】，另起段落写清 30 秒初态→转折→终态情绪弧线。",
+          "动态物理屏光：镜01–06 手机冷白光漫过下颌；镜07–08 手机沉湖后冷白光瞬间消失回归暖灯暗夜。",
+          "人与落点同框锁：镜09 将画左两人与画右下泛起涟漪的湖水收入同框，彻底根治 180° 瞎指穿帮。"
+        ],
+        sourceUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/1-zxx-director-oc/references/core/12_manor_lake_5_3_cinema_case.md",
+        codeLabel: "1-ZXX-DIRECTOR-OC V3.0 · 5-3 修正定稿节选（topic: lake）",
+        prompt: `【人设】
+Seraphina = 【IP6】 | Alistair = 【IP1】 | Julian = 【IP5】 | Camille = 【IP2】
+Seraphina｜从强忍屈辱、眸光骤黯到骤然被强势护住而心弦微动的女主。全程保持眼白清澈透亮（不靠眼红泪痕演隐忍）；暗夜光影中绝不涂亮。
+
+【逐镜电影直写（去焦距黑话 · 两段式微表演与单向水边轴线锁）】
+13.50—16.00 秒｜镜07【潇洒掷湖：看也不看向右前方湖面扬臂抛出】
+顺着 Seraphina 转头视点切至草坪高坡侧正面中景，Alistair 居画左偏中稳立，右侧远景可见较低的临水石板小径与更外侧漆黑夜湖。他握着还亮着取景屏幕的深紫色手机，连正眼都没往下方两人看，右臂极其干脆利落地朝画右前方越过小径直指开阔夜湖随手一扬，将手机向画右上方高高甩抛出框。全镜无词。
+声音｜手臂干脆挥甩破空的轻呼声，夜风里手机脱手飞出的极轻哨响。
+
+18.00—21.00 秒｜镜09【转身望水目睹沉湖：两人面向水边，Camille 指水惊叫】
+硬切至临水斜侧 3/4 中景，锁死“画左人物、画右下方水边湖面”同框方位：原本背对湖水的 Julian 与 Camille 双双猛地转身彻底面向画右水边（背对左侧草坪高坡），亲眼目睹手机砸起雪白水花沉入湖底！Camille 抢向水边半步颤抖直指画右下方涟漪处尖叫。
+Camille（同期，使用英语，面朝水边落水处失态惊呼，口型可见）{My phone!}`
+      },
+      {
+        ver: "05 局改 + 14 自由电影导演",
+        name: "08｜无损局改与自由电影写词",
+        title: "静态毫米级 TARGET/CHANGE/PROTECTED 局改 + 脱出短剧框架的 1.85:1 电影流",
+        summary: "前半对应视觉展厅 05 号交互对比（05-图像资产提示词三段式无损局改协议），后半展示 14-专业影视自由导演 V1.0 彻底摆脱七栏与竖屏束缚后，如何按 8 维摄影机/胶片/声景配方写出文艺短片与院线感自由提示词。",
+        points: [
+          "05 三段局改锁：量化“两只鞋并放宽度 / 20–40 颗 1–4mm 碎钻”，10 处背景保护区零变化。",
+          "14 自由电影流：按题材自由混搭画幅（1.85:1 / 2.39:1）、光学与胶片配方，绝不机械套壳。",
+          "多模型弹性适配：同一电影意图可按 Seedance 2.5、Veo、Kling 语法分别切换散文流或节拍流。"
+        ],
+        sourceUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/05-%E5%9B%BE%E5%83%8F%E8%B5%84%E4%BA%A7%E6%8F%90%E7%A4%BA%E8%AF%8D/SKILL.md",
+        codeLabel: "05 局改原稿（EP07 散钻）+ 14 自由影视导演（1.85:1 雨夜重逢）",
+        prompt: `━━ PART A｜05-图像资产提示词 · TARGET / CHANGE / PROTECTED 局改 ━━
+【TARGET】仅限定画面中央稍偏右、紧邻地毯近端的裸露黑色镜面石地，收束为约两只鞋并放宽度的落钻区。
+【CHANGE】重绘 20–40 颗 1–4mm 无色切面碎钻，贴地，仅个别切面接到窄高光与细短倒影；移除地毯多余塑料颗粒并复原灰米毛向。
+【PROTECTED】弧形暖金槽灯、镜边竖灯、三面金框镜倒影、试衣台、沙发、壁龛礼服及右侧深色门全透视零变化。
+
+━━ PART B｜14-专业影视自由导演 V1.0 · 1.85:1 呼吸感多镜节拍流 ━━
+【视觉与声景总调】1.85:1 院线遮幅，暗夜高速钨丝胶片实拍质感（柔和颗粒、轻度黑柔漫射，雨夜霓虹与老白炽灯边缘泛克制暖红溢光）。深翠绿阴影与暗红琥珀高光交织；无背景配乐，仅保留街边小馆雨声、玻璃水声与人声呼吸。
+[节拍 1｜生活流建立 · 5s] 隔着斜滑雨珠的临街玻璃向内平视：男人在靠窗木桌前用粗糙餐巾纸慢条斯理擦起雾的眼镜，桌角一碗清汤面已凉了一半。门廊风铃在画外轻响一声，他手指在半空骤然停死。
+[节拍 3｜潜台词轻语 · 5s] 极浅景深单人近正面特写落在门边女子：湿发贴耳，暖暗红灯仅照亮左侧颧骨，右半脸沉在冷绿雨夜暗影里。她呼出一口轻白气低语：“Still the same table.” 停在她垂目瞬间多留两秒，雨声重新吞没小馆。`
+      }
+    ];
+
+    const plibTabs = document.getElementById("prompt-lib-tabs");
+    const plibBody = document.getElementById("prompt-lib-body");
+    function renderSkillCase(i) {
+      const c = SKILL_CASES[i] || SKILL_CASES[0];
+      plibTabs.querySelectorAll(".plib-tab").forEach((b, idx) => b.classList.toggle("active", idx === i));
+      plibBody.innerHTML = `
+        <div class="plib-meta">
+          <div>
+            <div class="mono" style="color:var(--terracotta);">${c.ver}</div>
+            <h3>${c.title}</h3>
+            <p>${c.summary}</p>
+            <ul class="plib-tags" style="margin-top:14px;">
+              ${c.points.map(pt => `<li>${pt}</li>`).join("")}
+            </ul>
+          </div>
+          <a class="link-underline" style="align-self:flex-start;" href="${c.sourceUrl}" target="_blank" rel="noopener">在 GitHub 查看该 Skill 源码 ↗</a>
+        </div>
+        <div class="plib-code-pane">
+          <div class="mono" style="color:var(--terracotta-hi);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <span>${c.codeLabel}</span>
+            <span style="color:var(--stone);">AUTHENTIC ARCHIVE EXCERPT</span>
+          </div>
+          <pre class="plib-pre"></pre>
+        </div>
+      `;
+      plibBody.querySelector(".plib-pre").textContent = c.prompt;
+    }
+    plibTabs.innerHTML = SKILL_CASES.map((c, i) => `
+      <button type="button" class="plib-tab ${i === 0 ? "active" : ""}" data-plib-idx="${i}">
+        <span class="pt-ver">${c.ver}</span>
+        <span class="pt-name">${c.name}</span>
+      </button>
+    `).join("");
+    renderSkillCase(0);
+    plibTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-plib-idx]");
+      if (btn) renderSkillCase(Number(btn.dataset.plibIdx));
+    });
 
     // 1. Visual Constitutions
     const cTabs = document.getElementById("const-tabs");

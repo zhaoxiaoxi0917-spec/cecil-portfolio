@@ -3,20 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Visual Development · 4K 视觉资产、日夜改光与光影研究博物馆 — CECIL ZHAO</title>
-  <meta name="description" content="赵松杰全机精选视觉开发博物馆：4K 实产剧集场景精修、可拖动同机位日夜改光对比、05 暗棚遮脸单责人设板、核心道具、Blender 3D 夜景渲染与原创空间光影研究。">
+  <title>Visual Development · AI 自动改光、电影压光与实景视觉展厅 — CECIL ZHAO</title>
+  <meta name="description" content="赵松杰视觉开发博物馆：五组可交互 AI 压光/改光/局部修改前后对比、Hawthorne 庄园夜间改光 5 联、精品剧实景母板、Blender 3D 预演与电影光影标杆。">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/scrolly.css">
   <style>
-    /* Dark Museum Exhibition Gallery */
     .exhibit-sec { background: var(--charcoal-deep); color: var(--paper); padding: 64px 0 80px; border-bottom: 1px solid var(--rule-dark); }
 
-    /* Centerpiece Draggable 4K Day/Night Relighting Plate */
+    /* Switchable 5-Scene Interactive Before <-> After AI Relighting & Local Edit Centerpiece */
     .relight-showcase {
       margin-bottom: 56px;
       border: 1px solid var(--rule-dark-hi);
       background: #0C0E0D;
+    }
+    .relight-switcher {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--rule-dark);
+      background: #101311;
+    }
+    .relight-btn {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      padding: 8px 13px;
+      border: 1px solid var(--rule-dark-hi);
+      color: var(--ink-dark-2);
+      transition: all var(--t-fast) var(--ease-expo);
+    }
+    .relight-btn:hover,
+    .relight-btn.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--paper);
     }
     .plate-cap-bar {
       display: flex;
@@ -58,27 +80,13 @@
       color: var(--paper);
     }
 
-    /* Curated 2-Up & 3-Up Exhibition Grid */
-    .exhibit-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-    }
+    .exhibit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
     .ex-card { display: block; }
     .ex-card.hidden { display: none; }
     .ex-card figure { border: 1px solid var(--rule-dark); background: #101311; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
     .ex-img-wrap { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0A0C0B; }
     .ex-img-wrap img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: transform 520ms var(--ease-expo), opacity var(--t-fast); }
     .ex-card:hover .ex-img-wrap img { transform: scale(1.028); }
-    /* Neutral Museum Mat for White-Background Prop Plates (Rule: Never raw white stickers on charcoal!) */
-    .ex-img-wrap--mat {
-      background: #FAF8F3;
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--rule-dark);
-    }
-    .ex-img-wrap--mat img {
-      object-fit: contain;
-    }
     .ex-meta { padding: 16px 18px 18px; border-top: 1px solid var(--rule-dark); }
     .ex-meta h3 { font-family: var(--serif-zh); font-size: 19px; color: var(--paper); margin: 6px 0 6px; }
     .ex-meta p { font-size: 13px; color: var(--stone); line-height: 1.7; }
@@ -110,32 +118,38 @@
 
   <section class="page-banner page-banner--dark">
     <div class="wrap">
-      <div class="mono kicker" style="color:var(--terracotta-hi);">VISUAL DEVELOPMENT MUSEUM · 4K SETS, RELIGHTING, PROPS &amp; LIGHTING STUDIES</div>
-      <h1 class="h1-page">视觉开发、4K 实景资产与光影工程展厅</h1>
-      <p class="page-banner-lead">好资产先建立唯一真值，再谈风格质感。本展厅从全机工程档案中精选 <strong>22 幅高视觉冲击力资产大板</strong>——涵盖可交互 4K 同机位日夜改光、圣瑞吉 4K 奢华夜街、Hawthorne 庄园停机坪与超跑车库、波士顿精品实景、西部木屋炉火、<code>05</code> 暗棚单责人设板、精细道具与 Blender 3D 夜景渲染。</p>
+      <div class="mono kicker" style="color:var(--terracotta-hi);">VISUAL DEVELOPMENT MUSEUM · AI RELIGHTING &amp; CINEMA SETS</div>
+      <h1 class="h1-page">视觉开发、AI 电影压光与实景空间展厅</h1>
+      <p class="page-banner-lead">全部选用真实高美学水准的 <strong>AI 夜间改光、电影压光精修、精品剧实景母板、Blender 3D 预演与光影标杆</strong>。顶部支持切换 <strong>5 组同机位压光 / 日转夜 / 局部修改互动幕布</strong>，左右拖动即可直观核验零结构漂移的视觉控制力。</p>
     </div>
   </section>
 
   <main id="main">
-    <!-- Dark Visual Museum -->
     <section class="exhibit-sec">
       <div class="wrap">
-        <!-- Interactive 4K Day <-> Night Relighting Centerpiece -->
+        <!-- 5-Scene Switchable Interactive Before <-> After AI Relighting & Local Edit Centerpiece -->
         <div class="relight-showcase" data-reveal>
-          <div class="wipe-stage" data-wipe-slider style="--wipe: 52%;">
-            <img class="wipe-img" src="assets/visual-studies/set-midtown-apt-night.jpg" alt="4K 中城公寓真夜景改光图">
+          <div class="relight-switcher" role="tablist" aria-label="切换 5 组 AI 电影压光与日夜改光对比">
+            <button type="button" class="relight-btn active" data-relight-idx="0">01 · MORETTI 书房（吊灯原图 → 电影压光）</button>
+            <button type="button" class="relight-btn" data-relight-idx="1">02 · MORETTI 主卧（全亮原图 → 百叶冷月光）</button>
+            <button type="button" class="relight-btn" data-relight-idx="2">03 · 黑金高珠旗舰店（白昼 → 深夜改光）</button>
+            <button type="button" class="relight-btn" data-relight-idx="3">04 · 中城公寓 4K（清晨日景 → 真夜景）</button>
+            <button type="button" class="relight-btn" data-relight-idx="4">05 · 高定试衣间（无钻原图 → 黑石散钻局改）</button>
+          </div>
+          <div class="wipe-stage" data-wipe-slider id="main-relight-wipe" style="--wipe: 50%;">
+            <img class="wipe-img" id="rl-after-img" src="assets/visual-studies/scene-vow-study.jpg" alt="AI 电影暗调压光精修版">
             <div class="wipe-before-wrap">
-              <img class="wipe-img" src="assets/visual-studies/set-midtown-apt-day.jpg" alt="4K 中城公寓清晨日景原图">
+              <img class="wipe-img" id="rl-before-img" src="assets/visual-studies/set-vow-study-before.jpg" alt="原始平亮大吊灯底图">
             </div>
-            <span class="wipe-tag wipe-tag--l">◀ 4K 清晨斜阳日景（保留陈设原母图）</span>
-            <span class="wipe-tag wipe-tag--r">4K 同机位真夜景改光（家具透视零漂移） ▶</span>
+            <span class="wipe-tag wipe-tag--l" id="rl-tag-l">◀ 修改前 · 平亮大吊灯原图</span>
+            <span class="wipe-tag wipe-tag--r" id="rl-tag-r">修改后 · 暗调台灯聚光与蓝月光压暗 ▶</span>
             <div class="wipe-divider"><div class="wipe-knob">◀▶</div></div>
-            <input class="wipe-range" type="range" min="4" max="96" value="52" aria-label="拖动滑块对比中城公寓日景与真夜景">
+            <input class="wipe-range" id="rl-range" type="range" min="4" max="96" value="50" aria-label="拖动滑块对比 AI 改光与局改前后效果">
           </div>
           <div class="plate-cap-bar">
             <div>
-              <div class="mono" style="color:var(--terracotta-hi);margin-bottom:4px;">INTERACTIVE CENTERPIECE · 4K RELIGHTING STUDY（左右拖动画面滑块体验）</div>
-              <h2>中城公寓 4K 同机位日夜改光 — 陈设几何 100% 锁定，光色动机彻底转换</h2>
+              <div class="mono" style="color:var(--terracotta-hi);margin-bottom:4px;" id="rl-kicker">INTERACTIVE PAIR 01 / 05 · AI 电影级压光重构（左右拖动画面滑块体验）</div>
+              <h2 id="rl-title">《A Vow Under Fire》Moretti 庄园书房 — 去除平亮吊灯，压出实光台灯池与窗外冷月</h2>
             </div>
             <span class="mono" style="color:var(--stone);">DRAG SHUTTER ◀▶ TO COMPARE</span>
           </div>
@@ -144,12 +158,12 @@
         <!-- Category Filter Bar -->
         <div class="gal-filter-bar">
           <div class="gal-tabs" role="tablist" aria-label="展品分类筛选">
-            <button type="button" class="gal-tab active" data-cat="all">全部精选展品 (20)</button>
-            <button type="button" class="gal-tab" data-cat="sets-4k">4K 实产剧集场景与光影 (11)</button>
-            <button type="button" class="gal-tab" data-cat="props-chars">人设单责卡、道具与 3D 渲染 (4)</button>
-            <button type="button" class="gal-tab" data-cat="studies">原创空间与电影光影标杆 (5)</button>
+            <button type="button" class="gal-tab active" data-cat="all">全部精选场景与研究 (24)</button>
+            <button type="button" class="gal-tab" data-cat="relight-night">Hawthorne 夜间改光与高奢暗调 (7)</button>
+            <button type="button" class="gal-tab" data-cat="drama-sets">精品剧实景母板与 3D 预演 (9)</button>
+            <button type="button" class="gal-tab" data-cat="studies">电影光影标杆与概念大板 (8)</button>
           </div>
-          <span class="mono" style="color:var(--stone);" id="gal-count">SHOWING 20 PLATES · CLICK TO ZOOM ↗</span>
+          <span class="mono" style="color:var(--stone);" id="gal-count">SHOWING 24 PLATES · CLICK TO ZOOM ↗</span>
         </div>
 
         <div class="exhibit-grid" id="visual-gallery-mount"></div>
@@ -168,22 +182,22 @@
         </div>
 
         <div class="truth-grid" data-reveal>
-          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 01 · 不可变资产</div><h3>身份与建筑硬锚点</h3><p>角色脸型与体型、固定服装版本、门窗方位、核心道具形制一经锁定跨集不变。</p></div>
-          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 02 · 场次临时态</div><h3>绝不污染基础底板</h3><p>表情、泪痕、血迹、蓝冰沙污渍、湿雪与门扇开关归属单场状态，严禁写死进人设标准板。</p></div>
-          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 03 · 单责隔离</div><h3>反向废除参考图污染</h3><p>暗棚纯白椭圆遮脸卡物理隔离单脸源，场景图禁广角套构图，带人脸资产严禁入普通图片槽。</p></div>
-          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 04 · 多视角连续</div><h3>180° 反打与日夜改光</h3><p>共享同一空间母版坐标，按镜头需要补齐反打墙面或日夜改光，确保转身与换时段背景不穿帮。</p></div>
+          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 01 · 不可变资产</div><h3>建筑与空间硬锚点</h3><p>门窗方位、楼梯扶手、家具相对坐标与关键反光材质一经锁定跨集不变，杜绝跨段跳景。</p></div>
+          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 02 · 场次临时态</div><h3>绝不污染基础底板</h3><p>雨渍、散落碎钻、门扇开合与临时光变归属单场状态，严禁写死进跨集通用母板。</p></div>
+          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 03 · 零重抽局改</div><h3>定向压光与反光连带</h3><p>需要日转夜压光或毫米级散钻局改时，基于原母图精确声明保护区与修改区，拒绝整图重抽穿帮。</p></div>
+          <div class="truth-col"><div class="mono" style="color:var(--terracotta);">LAYER 04 · 同空间连续</div><h3>跨集动线与 3D 校准</h3><p>共享同一空间母版坐标并结合本机 Blender 3D 预演实测，确保外景、车内与内景同一夜色时钟。</p></div>
         </div>
 
         <div class="repair-anatomy" data-reveal>
           <div>
-            <div class="mono kicker">LOCAL IMAGE EDIT CASE · 局部精确返修范式</div>
+            <div class="mono kicker">LOCAL IMAGE EDIT CASE · 局部精确返修范式（对应上方 05 号交互对比）</div>
             <h3 class="serif-zh" style="font-size:26px;line-height:1.3;margin:10px 0 14px;">TARGET / CHANGE / PROTECTED 三段式局改</h3>
-            <p style="font-size:15px;line-height:1.82;color:var(--ink-2);margin-bottom:20px;">当已有场景图整体成立、仅单处材质或道具比例失真时，严禁整图重抽破坏全集连续性。以《He Tested My Love》EP07 试衣间散钻返修为例：</p>
-            <a class="link-underline" href="project.html?id=he-tested-my-love-ashes">查看 EP07 完整原稿与返修案例 →</a>
+            <p style="font-size:15px;line-height:1.82;color:var(--ink-2);margin-bottom:20px;">当已有场景图整体成立、仅单处材质或落钻比例失真时，严禁整图重抽破坏全集连续性。以《He Tested My Love》EP07 高定试衣间散钻返修为例：</p>
+            <a class="link-underline" href="directing.html#skill-prompt-cases">查看 05 局改完整提示词原稿 →</a>
           </div>
           <div>
             <div class="tcp-row"><strong>01 · TARGET（唯一授权修改区）</strong><p>仅限定画面中央稍偏右、紧邻地毯近端裸露黑色镜面石地约“两只鞋并放宽度”的落钻区域，其余区域零改动。</p></div>
-            <div class="tcp-row"><strong>02 · CHANGE（量化物理修正）</strong><p>移除地毯与四周夸大透明塑料颗粒，复原灰米地毯毛向与黑石浅金细纹，重绘 20–40 颗 1–4mm 贴地无色切面碎钻与细短倒影。</p></div>
+            <div class="tcp-row"><strong>02 · CHANGE（量化物理修正）</strong><p>移除地毯与四周夸大透明颗粒，复原灰米地毯毛向与黑石浅金细纹，重绘 20–40 颗 1–4mm 贴地无色切面碎钻与细短倒影。</p></div>
             <div class="tcp-row"><strong>03 · PROTECTED（强制零变化保护区）</strong><p>完整锁死弧形暖金槽灯、镜边竖灯、三面金框镜倒影、浅米圆试衣台、左侧沙发、壁龛礼服及右侧深色门与金把手，保持原 16:9 透视与白平衡。</p></div>
           </div>
         </div>
@@ -200,32 +214,107 @@
     CecilUI.renderNav("visual", "solid-dark");
     CecilUI.renderFooter();
 
+    // 5 Interactive Before <-> After AI Relighting & Precision Local Edit Pairs
+    const RELIGHT_PAIRS = [
+      {
+        before: "assets/visual-studies/set-vow-study-before.jpg",
+        after: "assets/visual-studies/scene-vow-study.jpg",
+        tagL: "◀ 修改前 · 平亮大吊灯原图",
+        tagR: "修改后 · 暗调台灯聚光与蓝月光压暗 ▶",
+        kicker: "INTERACTIVE PAIR 01 / 05 · AI 电影级压光重构（左右拖动画面滑块体验）",
+        title: "《A Vow Under Fire》Moretti 庄园书房 — 去除平亮吊灯，压出实光台灯池与窗外冷月"
+      },
+      {
+        before: "assets/visual-studies/set-vow-masterbed-before.jpg",
+        after: "assets/visual-studies/scene-vow-masterbed.jpg",
+        tagL: "◀ 修改前 · 全亮顶灯原图",
+        tagR: "修改后 · 窗外冷月斜切与暖床头灯压差 ▶",
+        kicker: "INTERACTIVE PAIR 02 / 05 · AI 夜间氛围压暗精修（左右拖动画面滑块体验）",
+        title: "《A Vow Under Fire》Moretti 庄园主卧 — 全亮原图重塑为高反差月光暗夜室内"
+      },
+      {
+        before: "assets/visual-studies/set-ashes-flagship-day.jpg",
+        after: "assets/visual-studies/set-ashes-flagship-night.jpg",
+        tagL: "◀ 修改前 · 白天落地窗原图",
+        tagR: "修改后 · 深夜黑金改光与窗外夜街 ▶",
+        kicker: "INTERACTIVE PAIR 03 / 05 · 商业空间日转夜改光（左右拖动画面滑块体验）",
+        title: "《爱与灰烬》Laurent Finch 高珠旗舰店 — 柜台大理石透视零漂移，白昼平滑转深夜"
+      },
+      {
+        before: "assets/visual-studies/set-midtown-apt-day.jpg",
+        after: "assets/visual-studies/set-midtown-apt-night.jpg",
+        tagL: "◀ 修改前 · 4K 清晨斜阳日景",
+        tagR: "修改后 · 4K 同机位真夜景改光 ▶",
+        kicker: "INTERACTIVE PAIR 04 / 05 · 4K 室内日夜改光实战（左右拖动画面滑块体验）",
+        title: "中城公寓 4K 同机位日夜改光 — 陈设几何 100% 锁定，光色动机彻底转换"
+      },
+      {
+        before: "assets/visual-studies/set-ashes-fitting-before.jpg",
+        after: "assets/visual-studies/set-ashes-fitting-after.jpg",
+        tagL: "◀ 修改前 · 无碎钻试衣间母图",
+        tagR: "修改后 · 黑石面精准散钻局改（TARGET/CHANGE/PROTECTED） ▶",
+        kicker: "INTERACTIVE PAIR 05 / 05 · 毫米级局部无损修改（左右拖动画面滑块体验）",
+        title: "《爱与灰烬》EP07 高定婚纱试衣间 — 10 处陈设全保护，定向叠加黑石米粒碎钻"
+      }
+    ];
+
+    const rlBtns = Array.from(document.querySelectorAll("[data-relight-idx]"));
+    const rlBefore = document.getElementById("rl-before-img");
+    const rlAfter = document.getElementById("rl-after-img");
+    const rlTagL = document.getElementById("rl-tag-l");
+    const rlTagR = document.getElementById("rl-tag-r");
+    const rlKicker = document.getElementById("rl-kicker");
+    const rlTitle = document.getElementById("rl-title");
+    const rlRange = document.getElementById("rl-range");
+    const rlStage = document.getElementById("main-relight-wipe");
+
+    rlBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.relightIdx);
+        const item = RELIGHT_PAIRS[idx];
+        if (!item) return;
+        rlBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+        rlBefore.src = item.before;
+        rlAfter.src = item.after;
+        rlTagL.textContent = item.tagL;
+        rlTagR.textContent = item.tagR;
+        rlKicker.textContent = item.kicker;
+        rlTitle.textContent = item.title;
+        rlRange.value = 50;
+        rlStage.style.setProperty("--wipe", "50%");
+      });
+    });
+
     const PLATES = [
-      // 4K Production Sets & Lighting (11)
-      { cat: "sets-4k", code: "SET 01 · 4K ST. REGIS RAIN", src: "assets/visual-studies/set-stregis-rain-street.jpg", title: "圣瑞吉正门外街 · 4K 雨夜陈设精修", desc: "雨湿石板路面、金色门廊暖光与黑色劳斯莱斯车身实景镜面倒影，建立高奢都市雨夜外景母板。" },
-      { cat: "sets-4k", code: "SET 02 · 4K ST. REGIS AUCTION", src: "assets/visual-studies/set-stregis-auction-hall.jpg", title: "圣瑞吉拍卖会主厅 · 4K 开帘豪华精修", desc: "高挑水晶吊灯、红毯花艺拱门与二层夹层构图，服务大型多人群像晚宴的上下楼纵深接戏。" },
-      { cat: "sets-4k", code: "SET 03 · 4K ST. REGIS VIP", src: "assets/visual-studies/set-stregis-vip-balcony.jpg", title: "圣瑞吉二楼 VIP 露台 · 4K 俯瞰视角", desc: "与主厅母板共享同一建筑坐标系，提供二楼俯瞰与偷听的精准反打视角，确保上下空间严丝合缝。" },
-      { cat: "sets-4k", code: "SET 04 · 4K PHANTOM & VESPA", src: "assets/visual-studies/set-stregis-phantom-vespa.jpg", title: "圣瑞吉侧后门 · 粉 Vespa 与黑幻影雨夜对照", desc: "在湿润夜街里将小巧粉色摩托与劳斯莱斯幻影并置，直接用陈设反差建立人物阶级冲突。" },
-      { cat: "sets-4k", code: "SET 05 · HAWTHORNE HELIPAD", src: "assets/visual-studies/set-hawthorne-helipad.jpg", title: "Hawthorne 庄园私人停机坪 · 蓝调时刻夜景", desc: "直接支撑《团宠小妹》EP05 私人直升机降落与四男主护送进宅大场面的 16:9 手搓空间锚点。" },
-      { cat: "sets-4k", code: "SET 06 · SUPERCAR PAVILION", src: "assets/visual-studies/set-hawthorne-garage.jpg", title: "Hawthorne 庄园玻璃超跑车库夜间", desc: "明亮冷白玻璃展厅与暗夜蓝天形成强烈视觉穿透，服务 EP05 超跑展厅动势转场。" },
-      { cat: "sets-4k", code: "SET 07 · GRAND DOUBLE STAIRCASE", src: "assets/visual-studies/set-hawthorne-hall.jpg", title: "Hawthorne 庄园双梯挑高会客大厅", desc: "挑高落地拱窗、水晶吊灯与对称旋梯建立大宅空间礼序，支撑多人群像错层站位。" },
-      { cat: "sets-4k", code: "SET 08 · BOSTON RAIN SUITE", src: "assets/visual-studies/scene-omt-rain-hotel.jpg", title: "One More Tomorrow · 波士顿雨夜酒店客房", desc: "雨夜蓝灰天际线冷光与床头低位暖灯双色温压差，支撑精品现实主义剪影情感戏零塑料感落地。" },
-      { cat: "sets-4k", code: "SET 09 · WESTERN HEARTH CABIN", src: "assets/visual-studies/set-western-cabin-night.jpg", title: "西部堡垒木屋客厅 · 暖壁炉高反差夜光", desc: "厚重石砌壁炉暖火、做旧真皮沙发与深暗原木梁柱，打造美式西部暗夜室内电影质感。" },
-      { cat: "sets-4k", code: "SET 10 · WESTERN CANYON RANCH", src: "assets/visual-studies/set-western-ranch-day.jpg", title: "西部峡谷木屋堡垒外院日景", desc: "红岩峡谷地貌与宏大原木建筑尺度，验证高饱和自然日光下的大外景空气透视控制。" },
-      { cat: "sets-4k", code: "SET 11 · MORETTI MIDNIGHT STUDY", src: "assets/visual-studies/scene-vow-study.jpg", title: "A Vow Under Fire · Moretti 庄园书房暗夜", desc: "大面积真实深木暗部与孤立台灯暖光，凸显黑帮家族压迫谈判的冷峻影调。" },
+      // Hawthorne AI Night Relighting 5-Pack & Luxury Dark Sets (7)
+      { cat: "relight-night", code: "NIGHT 01 · HAWTHORNE ENTRANCE", src: "assets/visual-studies/set-hawthorne-entrance-night.jpg", title: "Hawthorne 庄园主宅入口 · AI 夜间改光版", desc: "科林斯巨柱底部上射暖光、雕塑喷泉水雾反光与远景好莱坞山地天际线，零结构漂移改光成品。" },
+      { cat: "relight-night", code: "NIGHT 02 · HAWTHORNE HELIPAD", src: "assets/visual-studies/set-hawthorne-helipad.jpg", title: "Hawthorne 庄园私人停机坪 · AI 蓝调夜景版", desc: "直接驱动《团宠小妹》EP05 私人直升机夜航降落与四男主护送戏的蓝调实景夜色锚点。" },
+      { cat: "relight-night", code: "NIGHT 03 · SUPERCAR PAVILION", src: "assets/visual-studies/set-hawthorne-garage.jpg", title: "Hawthorne 玻璃超跑车库 · AI 夜间改光版", desc: "精准重塑玻璃展厅暖白光带、超跑车身镜面反光与冷蓝夜幕对比，服务 EP05 超跑转场戏。" },
+      { cat: "relight-night", code: "NIGHT 04 · GRAND HALL", src: "assets/visual-studies/set-hawthorne-hall.jpg", title: "Hawthorne 庄园双梯挑高大厅 · AI 夜间改光版", desc: "水晶主吊灯、暖桌灯与高大拱窗外的夜间发光喷泉联动，完整承接外景与内景同一夜色时钟。" },
+      { cat: "relight-night", code: "NIGHT 05 · LAMBORGHINI COCKPIT", src: "assets/visual-studies/set-lamborghini-cockpit-night.jpg", title: "黑色兰博基尼驾驶舱 · AI 夜间改光版", desc: "碳纤维中控、琥珀色氛围灯带与挡风玻璃外洛杉矶高速流光，精准支撑 EP05 车内情绪对手戏。" },
+      { cat: "relight-night", code: "NIGHT 06 · HIGHLAND VIP CLUB", src: "assets/visual-studies/set-ashes-club-vip-night.jpg", title: "Highland Park 私人俱乐部 · 高空落地窗夜景", desc: "胡桃木暗调酒廊与冷蓝高空城市天际线形成沉稳电影压差，打造豪门商战谈判主阵地。" },
+      { cat: "relight-night", code: "NIGHT 07 · ST. REGIS VIP BALCONY", src: "assets/visual-studies/set-stregis-vip-balcony.jpg", title: "圣瑞吉二层 VIP 露台 · 4K 暖金暗调精修", desc: "暗蓝绒帘、大理石雕栏与垂落水晶灯纵深层次清晰，为高奢晚宴二层俯瞰视角提供实景基准。" },
 
-      // Props, Anti-Pollution Char Sheets & Blender 3D Renders (4)
-      { cat: "props-chars", code: "ASSET 12 · 05 ANTI-POLLUTION SHEET", src: "assets/visual-studies/ref05-dark-oval-char-sheet.jpg", title: "05 资产规范核心 · 暗棚纯白椭圆遮脸两栏人设卡", desc: "左栏暗青灰棚全身站姿 + 纯白椭圆物理遮脸（只锁身材与服装垂坠），右栏紧裁切近景锁唯一脸源，彻底消除多脸打架与白棚抠图溢边。" },
-      { cat: "props-chars", code: "ASSET 13 · BLENDER 3D CYCLES RENDER", src: "assets/visual-studies/set-blender-ep19-night.jpg", title: "Blender 3D 预演 · EP19 客厅窗景与夜景布光实测", desc: "基于本机 Blender MCP 搭建的真实三维建筑灰模与夜景布光验证，用于实拍级空间动线与窗景透视预演。" },
-      { cat: "props-chars", mat: true, code: "ASSET 14 · MACRO PROP SPECIMEN", src: "assets/visual-studies/prop-amber-phoenix.jpg", title: "高精度叙事道具 · 琥珀拉糖展翼凤凰雕塑", desc: "中性博物馆暖白卡纸装裱展示：严控透明琥珀糖折射七彩高光、羽翼纤毫与圆形糖晶基座，消除普通商品白底贴纸感。" },
-      { cat: "props-chars", mat: true, code: "ASSET 15 · ARCHITECTURAL PROP", src: "assets/visual-studies/prop-chocolate-clocktower.jpg", title: "高精度叙事道具 · 哥特式镂空巧克力钟楼", desc: "中性暖白卡纸装裱展示：锁定尖顶、层叠拱窗与哑光可可质感，供跨镜雕刻状态连续参照。" },
+      // Prestige Drama Production Sets & 3D Previs (9)
+      { cat: "drama-sets", code: "SET 08 · OMT BOSTON RAIN SUITE", src: "assets/visual-studies/scene-omt-rain-hotel.jpg", title: "One More Tomorrow · 波士顿雨夜酒店客房", desc: "雨夜落地窗冷蓝夜景与床头低位暖灯压差，支撑精品现实主义情感剪影零 AI 塑料感落地。" },
+      { cat: "drama-sets", code: "SET 09 · OMT BOSTON TIMBER BAR", src: "assets/visual-studies/scene-omt-boston-bar.jpg", title: "One More Tomorrow · 波士顿深木酒吧夜间", desc: "复古木吧台、瓶身琥珀反光与低位实景壁灯，承接剧集压抑克制的夜间独白与对话戏。" },
+      { cat: "drama-sets", code: "SET 10 · OMT CHARLES RIVER BRIDGE", src: "assets/visual-studies/scene-omt-charles-bridge.jpg", title: "One More Tomorrow · 查尔斯河樱花步行桥", desc: "自然清透日景斜阳与纵深透视栏杆，赋予写实精品剧开阔柔和的呼吸空间。" },
+      { cat: "drama-sets", code: "SET 11 · OMT DUSK BENCH", src: "assets/visual-studies/scene-omt-dusk-bench.jpg", title: "One More Tomorrow · 傍晚街边长椅暖金路灯", desc: "黄昏低角度长影与初亮街灯暖辉，细腻托起现实主义家庭伦理的余韵时刻。" },
+      { cat: "drama-sets", code: "SET 12 · VOW MANHATTAN DINING", src: "assets/visual-studies/scene-vow-restaurant.jpg", title: "A Vow Under Fire · 曼哈顿顶级餐厅大堂", desc: "大理石柱廊与日光门廊纵深基准，直接支撑 EP22-1 凌厉扇脸硬切名场面的空间连续性。" },
+      { cat: "drama-sets", code: "SET 13 · WESTERN HEARTH CABIN", src: "assets/visual-studies/set-western-cabin-night.jpg", title: "西部堡垒木屋客厅 · 暖壁炉高反差夜光（空场美术）", desc: "厚重石砌壁炉暖火、做旧皮沙发与深暗原木梁柱，打造美式西部暗夜室内电影质感。" },
+      { cat: "drama-sets", code: "SET 14 · WESTERN CANYON RANCH", src: "assets/visual-studies/set-western-ranch-day.jpg", title: "西部峡谷堡垒大景 · 实景手搓日景（空场美术）", desc: "粗粝石木堡垒建筑与红岩峡谷大景纵深，呈现高密度年代建筑细节与自然空气透视。" },
+      { cat: "drama-sets", code: "SET 15 · WESTERN SALOON NIGHT", src: "assets/visual-studies/set-western-saloon-night.jpg", title: "狂野公牛酒吧外街 · 暖灯实景夜景（空场美术）", desc: "风化木门廊、门内低位暖光溢射与荒原夜色暗部控制，建立西部外景实光母板。" },
+      { cat: "drama-sets", code: "3D PREVIS 16 · BLENDER CYCLES NIGHT", src: "assets/visual-studies/set-blender-ep19-night.jpg", title: "Blender 3D 夜景渲染 · EP19 客厅窗景与实光验证", desc: "基于本机 Blender MCP 搭建的真实三维建筑空间与夜间落地窗布光验证，打通 3D 预演与 AI 视觉开发。" },
 
-      // Original Visual Studies & Cinema Lighting Benchmarks (5)
-      { cat: "studies", code: "STUDY 16 · SNOW MANOR", src: "assets/visual-studies/scene-snow-manor.jpg", title: "冬日雪岭庄园 — 冷蓝雪境与室内暖窗动机光", desc: "原创 16:9 空间与氛围视觉研究大板，探索极寒蓝灰外景与建筑内部微弱暖窗光的心理冷暖对比。" },
-      { cat: "studies", code: "STUDY 17 · SNOW LANTERN TEMPLE", src: "assets/visual-studies/ref05-snow-lantern-temple.jpg", title: "雪夜石阶古刹 — 蓝调积雪与低位暖石灯", desc: "收录于 05-图像资产提示词 视觉标杆库，示范大雪蓝调环境中的实景弱暖光源层次控制。" },
-      { cat: "studies", code: "STUDY 18 · EMERALD NOIR OFFICE", src: "assets/visual-studies/ref05-emerald-noir-office.jpg", title: "青绿黑片深夜办公室 — 玻璃隔断与荧光管冷光", desc: "高反差冷青荧光动机光标杆研究，示范悬疑/都市职场暗夜空间的玻璃反射克制与暗部通透度。" },
-      { cat: "studies", code: "STUDY 19 · CRIMSON LOUNGE NOIR", src: "assets/visual-studies/ref05-crimson-lounge-noir.jpg", title: "酒红青蓝暗夜酒廊 — 极弱实用光与色彩分离", desc: "验证极暗室内环境下酒红顶灯与青蓝窗光的色彩平衡，拒绝无动机提亮人脸或破坏暗部密度。" },
-      { cat: "studies", code: "STUDY 20 · INDIGO RETRO STAGE", src: "assets/visual-studies/scene-indigo-stage.jpg", title: "靛蓝星幕复古音乐舞台 — 三层舞台光色分离", desc: "顶束聚光、贝壳脚灯暖辉与深靛蓝星幕三层光色分离，服务音综舞台纵深美学与情绪调度推演。" }
+      // Cinema Lighting Benchmarks & Original Visual Studies (8)
+      { cat: "studies", code: "BENCHMARK 17 · SNOW LANTERN TEMPLE", src: "assets/visual-studies/ref05-snow-lantern-temple.jpg", title: "雪夜石阶古刹 · 蓝调积雪与低位暖石灯标杆", desc: "收录于 05-图像资产提示词 视觉标杆库，示范大雪蓝调环境中的实景弱暖光源层次控制。" },
+      { cat: "studies", code: "BENCHMARK 18 · EMERALD NOIR OFFICE", src: "assets/visual-studies/ref05-emerald-noir-office.jpg", title: "青绿黑片深夜办公室 · 玻璃隔断荧光冷光标杆", desc: "高反差冷青荧光动机光标杆研究，示范悬疑/都市职场暗夜空间的玻璃反射克制与暗部通透度。" },
+      { cat: "studies", code: "BENCHMARK 19 · CRIMSON LOUNGE NOIR", src: "assets/visual-studies/ref05-crimson-lounge-noir.jpg", title: "酒红青蓝暗夜酒廊 · 极弱实用光色彩分离标杆", desc: "验证极暗室内环境下酒红顶灯与青蓝窗光的色彩平衡，拒绝无动机提亮人脸或破坏暗部密度。" },
+      { cat: "studies", code: "STUDY 20 · MANOR DAYLIGHT FACADE", src: "assets/visual-studies/scene-castle.jpg", title: "原创空间研究 · 法式庄园古堡晴日主立面", desc: "古典对称立面与自然云天漫射日光母板，用作跨季节建筑空间一致性对照基准。" },
+      { cat: "studies", code: "STUDY 21 · SNOW MANOR VARIANT", src: "assets/visual-studies/scene-snow-manor.jpg", title: "原创气候变体 · 冬日雪岭庄园冷暖动机光", desc: "同建筑体量转为大雪覆顶与室内微弱暖窗光，探索极寒蓝灰外景的心理冷暖张力。" },
+      { cat: "studies", code: "STUDY 22 · STAGE BASELINE OFF", src: "assets/visual-studies/scene-tv-stage.jpg", title: "音综空间基准 · 熄灯待演音乐舞台结构", desc: "全关灯状态下的真实舞美结构与暗部留白母板，为后续光效点亮提供严格几何锚点。" },
+      { cat: "studies", code: "STUDY 23 · INDIGO RETRO STAGE", src: "assets/visual-studies/scene-indigo-stage.jpg", title: "舞台光色研究 · 靛蓝星幕全亮三层光色分离", desc: "顶束聚光、贝壳脚灯暖辉与深靛蓝星幕三层光色分离，服务音综舞台纵深美学与情绪调度推演。" },
+      { cat: "studies", code: "STUDY 24 · CANDLELIT STAR STAGE", src: "assets/visual-studies/scene-star-stage.jpg", title: "舞台氛围实演 · 烛光星幕满场纵深构图", desc: "在锁定舞台基准上叠加满场观众剪影与低位暖烛光海，测试复杂群像景深与氛围承接。" }
     ];
 
     const mount = document.getElementById("visual-gallery-mount");
@@ -233,7 +322,7 @@
     mount.innerHTML = PLATES.map(p => `
       <article class="ex-card" data-plate-cat="${p.cat}">
         <figure>
-          <div class="ex-img-wrap ${p.mat ? "ex-img-wrap--mat" : ""} vf-frame">
+          <div class="ex-img-wrap vf-frame">
             <img src="${p.src}" alt="${p.title}" loading="lazy" data-lightbox-img="${p.src}" data-lightbox-title="${p.code} · ${p.title}">
           </div>
           <figcaption class="ex-meta">
