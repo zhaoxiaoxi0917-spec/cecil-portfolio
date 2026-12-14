@@ -6,6 +6,7 @@
   <title>Director Case Study — CECIL ZHAO</title>
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/scrolly.css">
   <style>
     /* 10-Section Director Monograph Case Study */
     .case-hero { background: var(--charcoal-deep); color: var(--paper); padding: 56px 0 64px; border-bottom: 1px solid var(--rule-dark); }
@@ -99,18 +100,21 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文</a>
+  <div class="reel-progress" aria-hidden="true"><div class="reel-progress-bar" id="reel-progress-bar"></div></div>
   <div id="site-nav"></div>
   <main id="main"></main>
   <div id="site-footer"></div>
 
   <script src="data/site-data.js"></script>
   <script src="scripts/common.js"></script>
+  <script src="scripts/scrolly.js"></script>
   <script>
     CecilUI.renderNav("films", "solid-dark");
     CecilUI.renderFooter();
+    CecilScrolly.initAll();
 
     const params = new URLSearchParams(window.location.search);
-    const id = params.get("id") || "bow-down-real-heiress";
+    const id = params.get("id") || "one-more-tomorrow";
     const projects = CECIL_SITE.projects;
     const idx = Math.max(0, projects.findIndex(x => x.id === id));
     const p = projects[idx] || projects[0];

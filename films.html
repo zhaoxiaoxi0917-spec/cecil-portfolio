@@ -7,6 +7,7 @@
   <meta name="description" content="赵松杰（Cecil Zhao）影视作品库：海外竖屏 AI 真人短剧实测成片、导演返修档案、实拍制片与 2025 综艺商业内容实证。">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/scrolly.css">
   <style>
     .filter-bar { background: var(--paper-elev); border-bottom: 1px solid var(--rule); padding: 20px 0; }
     .filter-wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -72,6 +73,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文</a>
+  <div class="reel-progress" aria-hidden="true"><div class="reel-progress-bar" id="reel-progress-bar"></div></div>
   <div id="site-nav"></div>
 
   <section class="page-banner page-banner--dark">
@@ -174,11 +176,11 @@
           </article>
           <article class="ledger-item">
             <div>
-              <div class="mono" style="color:var(--stone);">台账在案 · 素材待补充</div>
-              <h3>The Little Sugar Crown &amp; The Penguins Said You're My Grandpa</h3>
-              <p>本地 提交台账.sqlite3 实测记录 2026-12-01 分别完成 11 条与 2 条任务提交；分镜与成片待从云端补充。</p>
+              <div class="mono" style="color:var(--stone);">实测归档 · 37 段成片 · 70 资产</div>
+              <h3>The Girl Who Couldn't Lie</h3>
+              <p>EP11–19 现实都市伦理剧目，本地完整归档 37 段实测成片、70 张场景与人设实图及多轮读本复盘文档。</p>
             </div>
-            <span class="mono" style="color:var(--stone);">状态：台账核实 · 待补充素材</span>
+            <span class="mono" style="color:var(--stone);">状态：本地完整归档 · 按需抽调展映</span>
           </article>
         </div>
       </div>
@@ -189,9 +191,11 @@
 
   <script src="data/site-data.js"></script>
   <script src="scripts/common.js"></script>
+  <script src="scripts/scrolly.js"></script>
   <script>
     CecilUI.renderNav("films", "solid-dark");
     CecilUI.renderFooter();
+    CecilScrolly.initAll();
 
     let state = { type: "all", role: "all", view: "stills" };
     const stillsEl = document.getElementById("films-stills-grid");

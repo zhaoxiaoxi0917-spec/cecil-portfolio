@@ -7,6 +7,7 @@
   <meta name="description" content="赵松杰视觉开发画廊：原创电影空间与光影氛围研究、四层真值资产体系、参考图单责防污染与 TARGET/CHANGE/PROTECTED 局部返修。">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/scrolly.css">
   <style>
     /* Dark Museum Exhibition Gallery Layout (Distinct from Writing & AI Studio) */
     .exhibit-sec { background: var(--charcoal-deep); color: var(--paper); padding: 72px 0; border-bottom: 1px solid var(--rule-dark); }
@@ -46,6 +47,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文</a>
+  <div class="reel-progress" aria-hidden="true"><div class="reel-progress-bar" id="reel-progress-bar"></div></div>
   <div id="site-nav"></div>
 
   <section class="page-banner page-banner--dark">
@@ -115,6 +117,80 @@
             </figure>
           </article>
         </div>
+
+        <!-- NEW Exhibition Wing: Production 16:9 Hand-Crafted Sets from Proven Dramas -->
+        <div style="border-top:1px solid var(--rule-dark-hi);padding-top:56px;margin-top:24px;">
+          <div class="sec-head" style="border-bottom-color:var(--rule-dark);">
+            <div>
+              <div class="mono kicker" style="color:var(--terracotta-hi);">WING II · PRODUCTION SET ARCHIVE（来自实产精品剧目手搓母图）</div>
+              <h2 class="h2-sec" style="color:var(--paper);">跨题材实产剧目 16:9 空间与动机光母图展厅</h2>
+            </div>
+            <span class="mono" style="color:var(--stone);">CLICK ANY PLATE TO ZOOM ↗</span>
+          </div>
+
+          <div class="exhibit-two">
+            <article class="ex-card">
+              <figure>
+                <img src="assets/visual-studies/scene-omt-rain-hotel.jpg" alt="One More Tomorrow 波士顿雨夜酒店客房" loading="lazy" data-lightbox-img="assets/visual-studies/scene-omt-rain-hotel.jpg" data-lightbox-title="SET 01 · 《One More Tomorrow》波士顿雨夜酒店客房（16:9 手搓母图）">
+                <figcaption class="ex-meta">
+                  <div class="mono" style="color:var(--terracotta-hi);">SET 01 · ONE MORE TOMORROW · PRESTIGE REALISM</div>
+                  <h3>波士顿雨夜酒店客房（冷蓝雨窗 × 床头暖灯）</h3>
+                  <p>落地雨窗城市夜景冷光与床头低位暖灯构成双色温压差，支撑 EP02 剪影情感戏零塑料感落地。</p>
+                </figcaption>
+              </figure>
+            </article>
+            <article class="ex-card">
+              <figure>
+                <img src="assets/visual-studies/scene-omt-dusk-bench.jpg" alt="One More Tomorrow 街边长椅区傍晚" loading="lazy" data-lightbox-img="assets/visual-studies/scene-omt-dusk-bench.jpg" data-lightbox-title="SET 02 · 《One More Tomorrow》波士顿街边长椅区傍晚（16:9 手搓母图）">
+                <figcaption class="ex-meta">
+                  <div class="mono" style="color:var(--terracotta-hi);">SET 02 · ONE MORE TOMORROW · DUSK EXTERIOR</div>
+                  <h3>波士顿红砖街角长椅（湿润路面与暖金路灯）</h3>
+                  <p>控制蓝调时刻天光与复古街灯的真实衰减，严格锁定长椅朝向与街口纵深供 EP08 日落转夜连续接戏。</p>
+                </figcaption>
+              </figure>
+            </article>
+            <article class="ex-card">
+              <figure>
+                <img src="assets/visual-studies/scene-wolf-palace.jpg" alt="My Wolf King 黑石王宫狼王书房" loading="lazy" data-lightbox-img="assets/visual-studies/scene-wolf-palace.jpg" data-lightbox-title="SET 03 · 《My Wolf King》黑石王宫狼王书房（16:9 手搓母图）">
+                <figcaption class="ex-meta">
+                  <div class="mono" style="color:var(--terracotta-hi);">SET 03 · MY WOLF KING · GOTHIC FANTASY</div>
+                  <h3>黑石王宫狼王书房（哥特拱窗体积光）</h3>
+                  <p>粗砺黑石砌墙、深橡木书案与高拱铅格窗侧逆日光，锚定 EP11–14 跨集权力书房空间坐标系。</p>
+                </figcaption>
+              </figure>
+            </article>
+            <article class="ex-card">
+              <figure>
+                <img src="assets/visual-studies/scene-wolf-tailor.jpg" alt="My Wolf King 宫廷裁缝工坊" loading="lazy" data-lightbox-img="assets/visual-studies/scene-wolf-tailor.jpg" data-lightbox-title="SET 04 · 《My Wolf King》宫廷裁缝工坊白天（16:9 手搓母图）">
+                <figcaption class="ex-meta">
+                  <div class="mono" style="color:var(--terracotta-hi);">SET 04 · MY WOLF KING · PERIOD WORKSHOP</div>
+                  <h3>宫廷裁缝工坊长纵深室内（实景侧窗光带）</h3>
+                  <p>通过长木案、人台与拱廊门洞建立三层前景/中景/远景纵深，支撑 EP15 多人走位不穿帮。</p>
+                </figcaption>
+              </figure>
+            </article>
+            <article class="ex-card">
+              <figure>
+                <img src="assets/visual-studies/scene-vow-study.jpg" alt="A Vow Under Fire Moretti 庄园书房夜间" loading="lazy" data-lightbox-img="assets/visual-studies/scene-vow-study.jpg" data-lightbox-title="SET 05 · 《A Vow Under Fire》Moretti 庄园书房夜间（16:9 手搓母图）">
+                <figcaption class="ex-meta">
+                  <div class="mono" style="color:var(--terracotta-hi);">SET 05 · A VOW UNDER FIRE · NOIR DRAMA</div>
+                  <h3>Moretti 庄园书房暗夜（高反差局部台灯）</h3>
+                  <p>大面积真实暗部护墙板与孤立暖光桌灯形成冷峻压迫感，服务悬疑黑帮家族谈判戏。</p>
+                </figcaption>
+              </figure>
+            </article>
+            <article class="ex-card">
+              <figure>
+                <img src="assets/visual-studies/scene-vow-masterbed.jpg" alt="A Vow Under Fire Moretti 庄园主卧夜间" loading="lazy" data-lightbox-img="assets/visual-studies/scene-vow-masterbed.jpg" data-lightbox-title="SET 06 · 《A Vow Under Fire》Moretti 庄园主卧夜间百叶月光（16:9 手搓母图）">
+                <figcaption class="ex-meta">
+                  <div class="mono" style="color:var(--terracotta-hi);">SET 06 · A VOW UNDER FIRE · MOONLIGHT STUDY</div>
+                  <h3>Moretti 庄园主卧（百叶深蓝月光投影）</h3>
+                  <p>冷蓝月光穿过百叶在深木地板与床沿切出几何暗影，直接支撑 EP24 母女夜谈 1080p 实片影调。</p>
+                </figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -157,9 +233,11 @@
 
   <script src="data/site-data.js"></script>
   <script src="scripts/common.js"></script>
+  <script src="scripts/scrolly.js"></script>
   <script>
     CecilUI.renderNav("visual", "solid-dark");
     CecilUI.renderFooter();
+    CecilScrolly.initAll();
   </script>
 </body>
 </html>

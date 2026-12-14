@@ -3,292 +3,747 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CECIL ZHAO · 赵松杰 — AI Film Director &amp; Creative Producer</title>
-  <meta name="description" content="赵松杰（Cecil Zhao）个人品牌与电影导演作品集 V2.0：故事先于技术。海外真人 AI 短剧全流程导演、剧作与场面调度、视觉资产管理与 AI 影视工作流研发。">
+  <title>CECIL ZHAO · 赵松杰 — AI 影视导演、剧本医生与多 Agent 制片架构师</title>
+  <meta name="description" content="赵松杰（Cecil Zhao / 赵小惜）：AI 影视导演与 AIGC 制片工作流架构师。滚动叙事作品集，收录跨题材精品 AI 短剧成片、0-zxx-script-doctor V1.1 与 1-zxx-director-oc V3.0 双旗舰开源体系及 9-Agent 可视化协同工作流。">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/scrolly.css">
   <style>
-    /* Home — Proposal B: Independent Film Studio / A24 Screening Room */
-    .hero-stage {
+    /* ACT 01 · FULL-BLEED CINEMA OPENING (100svh) */
+    .hero {
       position: relative;
+      min-height: 100svh;
       background: var(--charcoal-deep);
       color: var(--paper);
-      min-height: min(92vh, 860px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
     }
-    .hero-bg { position: absolute; inset: 0; z-index: 0; }
-    .hero-bg img {
-      width: 100%; height: 100%; object-fit: cover;
-      opacity: 0.72; filter: contrast(1.04) saturate(0.88);
-      transition: opacity 380ms var(--ease-expo);
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      will-change: transform;
+    }
+    .hero-plate {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 700ms var(--ease-expo);
+    }
+    .hero-plate.active { opacity: 1; }
+    .hero-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
     }
     .hero-vignette {
-      position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(180deg, rgba(18,21,19,0.74) 0%, rgba(18,21,19,0.20) 38%, rgba(18,21,19,0.56) 72%, rgba(28,32,30,0.96) 100%);
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(18,21,19,0.72) 0%, rgba(18,21,19,0.28) 38%, rgba(18,21,19,0.86) 86%, rgba(18,21,19,0.97) 100%),
+        linear-gradient(90deg, rgba(18,21,19,0.82) 0%, rgba(18,21,19,0.34) 56%, rgba(18,21,19,0.24) 100%);
     }
-    .hero-body { position: relative; z-index: 2; padding: 180px 0 64px; }
-    .hero-left { grid-column: 1 / 8; }
-    .hero-right { grid-column: 9 / 13; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; text-align: right; }
-    .hero-kicker { color: var(--terracotta-hi); margin-bottom: 16px; }
-    .hero-h1 { font-family: var(--serif-zh); font-size: clamp(38px, 4.4vw, 60px); line-height: 1.14; letter-spacing: 0.04em; color: var(--paper); font-weight: 600; margin-bottom: 12px; }
-    .hero-sub { font-family: var(--serif-en); font-style: italic; font-size: clamp(19px, 1.8vw, 24px); color: rgba(243,240,233,0.86); margin-bottom: 22px; }
-    .hero-p { font-size: 16px; line-height: 1.8; color: rgba(243,240,233,0.80); max-width: 540px; margin-bottom: 32px; }
-    .hero-cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-top, .hero-center, .hero-rail { position: relative; z-index: 2; }
+    .hero-center { padding: 48px 0 40px; }
+    .hero-eyebrow { color: var(--terracotta-hi); margin-bottom: 20px; letter-spacing: 0.16em; }
+    .hero-h1 {
+      font-family: var(--serif-zh);
+      font-size: clamp(42px, 6vw, 84px);
+      line-height: 1.08;
+      letter-spacing: 0.025em;
+      font-weight: 600;
+      color: var(--paper);
+      margin-bottom: 16px;
+    }
+    .hero-sub-en {
+      font-family: var(--serif-en);
+      font-size: clamp(19px, 2.2vw, 28px);
+      line-height: 1.3;
+      color: rgba(243, 240, 233, 0.88);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--ink-dark-2);
+      max-width: 560px;
+      margin-bottom: 34px;
+    }
+    .hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
-    .plate-switcher { border-top: 1px solid var(--rule-dark); padding-top: 14px; width: 100%; max-width: 300px; }
-    .plate-tabs { display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 10px; }
-    .plate-tab { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--stone); padding-bottom: 3px; border-bottom: 1px solid transparent; }
-    .plate-tab.active, .plate-tab:hover { color: var(--paper); border-bottom-color: var(--terracotta-hi); }
-    .plate-desc { font-size: 12px; color: var(--stone); line-height: 1.6; }
-    .plate-desc strong { display: block; color: var(--paper); font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; margin-bottom: 3px; }
+    /* Hero Plate Switcher */
+    .hero-switcher {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .plate-chip {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      padding: 6px 12px;
+      border: 1px solid rgba(243, 240, 233, 0.24);
+      color: rgba(243, 240, 233, 0.68);
+      background: rgba(18, 21, 19, 0.54);
+      transition: all var(--t-fast) var(--ease-expo);
+    }
+    .plate-chip:hover,
+    .plate-chip.active {
+      border-color: var(--terracotta-hi);
+      color: var(--paper);
+      background: rgba(139, 77, 59, 0.32);
+    }
 
-    /* Section 03: Selected Works (4-Up 2:3 Slate + Wide Feature) */
-    .poster-col { grid-column: span 3; display: flex; flex-direction: column; }
-    .poster-link { display: block; }
-    .poster-box { aspect-ratio: 2 / 3; background: var(--charcoal); overflow: hidden; margin-bottom: 14px; }
-    .poster-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 420ms var(--ease-expo); }
-    .poster-link:hover .poster-box img { transform: scale(1.028); }
-    .poster-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--stone); margin-bottom: 6px; }
-    .poster-meta .tag { color: var(--terracotta); }
-    .poster-title { font-family: var(--serif-en); font-size: 20px; line-height: 1.24; color: var(--ink); transition: color var(--t-fast) var(--ease-expo); }
-    .poster-link:hover .poster-title { color: var(--terracotta); }
-    .poster-zh { font-size: 13px; color: var(--ink-2); margin-top: 5px; }
-    .poster-actions { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; }
-    .play-text-btn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--ink); }
-    .play-text-btn:hover { color: var(--terracotta); }
+    .hero-rail {
+      border-top: 1px solid var(--rule-dark);
+      background: rgba(18, 21, 19, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    .hero-rail-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      color: var(--stone);
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      flex-wrap: wrap;
+    }
+    .hero-rail-inner strong { color: var(--paper); font-weight: 500; }
 
-    .feature-wide { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--rule); align-items: center; }
-    .fw-img { grid-column: 1 / 8; aspect-ratio: 16 / 9; background: var(--charcoal); overflow: hidden; }
-    .fw-img img { width: 100%; height: 100%; object-fit: cover; }
-    .fw-copy { grid-column: 9 / 13; }
-    .fw-copy h3 { font-family: var(--serif-zh); font-size: 26px; line-height: 1.32; margin: 10px 0 14px; }
-    .fw-copy p { font-size: 15px; line-height: 1.8; color: var(--ink-2); margin-bottom: 22px; }
+    /* ACT 03 · CURATED CROSS-GENRE AI DRAMA SCREENING REEL */
+    .lead-duo {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gutter);
+      margin-bottom: 52px;
+    }
+    .lead-a { grid-column: 1 / 7; }
+    .lead-b { grid-column: 7 / 13; }
+    .cinema-card-pair {
+      display: grid;
+      grid-template-columns: minmax(170px, 0.44fr) minmax(0, 0.56fr);
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-elev);
+      height: 100%;
+    }
+    .cinema-card-poster {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: var(--charcoal-deep);
+      overflow: hidden;
+    }
+    .cinema-card-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 520ms var(--ease-expo);
+    }
+    .cinema-card-pair:hover .cinema-card-poster img { transform: scale(1.035); }
+    .cinema-card-badge {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(18, 21, 19, 0.86);
+      color: var(--paper);
+      border: 1px solid rgba(243, 240, 233, 0.25);
+      padding: 4px 8px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.11em;
+    }
+    .cinema-card-body {
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cinema-card-title {
+      font-family: var(--serif-en);
+      font-size: clamp(22px, 2vw, 28px);
+      line-height: 1.18;
+      color: var(--ink);
+      margin: 6px 0 4px;
+    }
+    .cinema-card-zh {
+      font-family: var(--serif-zh);
+      font-size: 15px;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+    .cinema-card-desc {
+      font-size: 13.5px;
+      line-height: 1.78;
+      color: var(--ink-2);
+    }
+    .cinema-card-actions {
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-    /* Section 04: Screening Room Profile */
-    .dark-bio-l { grid-column: 1 / 7; padding-right: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .dark-bio-r { grid-column: 8 / 13; }
-    .dark-quote { font-family: var(--serif-zh); font-size: clamp(24px, 2.5vw, 32px); line-height: 1.44; color: var(--paper); margin: 16px 0 24px; }
-    .dark-p { font-size: 16px; line-height: 1.82; color: var(--ink-dark-2); margin-bottom: 18px; }
-    .credit-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; border-top: 1px solid var(--rule-dark); padding-top: 24px; margin-top: 24px; }
-    .credit-strip .val { font-family: var(--serif-en); font-size: 28px; color: var(--paper); line-height: 1.1; }
-    .credit-strip .lbl { font-size: 13px; color: var(--stone); margin-top: 6px; line-height: 1.5; }
+    /* Secondary 4-Up Screening Strip */
+    .reel-quad {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gutter);
+    }
+    .quad-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 1px solid var(--rule-strong);
+      padding-top: 16px;
+    }
+    .quad-frame {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: var(--charcoal-deep);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .quad-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 480ms var(--ease-expo);
+    }
+    .quad-card:hover .quad-frame img { transform: scale(1.032); }
+    .quad-title {
+      font-family: var(--serif-en);
+      font-size: 19px;
+      line-height: 1.24;
+      color: var(--ink);
+      margin: 6px 0 4px;
+    }
+    .quad-zh {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .quad-foot {
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
 
-    /* Section 05 & 06: Split Architecture */
-    .cap-col { grid-column: 1 / 7; padding-right: 28px; }
-    .sys-col { grid-column: 7 / 13; padding-left: 28px; border-left: 1px solid var(--rule); }
-    .list-item { display: block; padding: 20px 0; border-top: 1px solid var(--rule); transition: border-color var(--t-fast) var(--ease-expo); }
-    .list-item:last-of-type { border-bottom: 1px solid var(--rule); }
-    .list-item:hover .li-title { color: var(--terracotta); }
-    .li-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
-    .li-title { font-family: var(--serif-zh); font-size: 19px; color: var(--ink); transition: color var(--t-fast) var(--ease-expo); }
-    .li-desc { font-size: 14px; line-height: 1.76; color: var(--ink-2); }
+    /* ACT 05 · DUAL FLAGSHIP SKILLS + DIRECTOR PROFILE */
+    .flagship-duo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-bottom: 72px;
+    }
+    .skill-monolith {
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-elev);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .skill-monolith-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+    .skill-monolith h3 {
+      font-family: var(--serif-en);
+      font-size: clamp(22px, 2.2vw, 30px);
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .skill-monolith .sub-zh {
+      font-family: var(--serif-zh);
+      font-size: 17px;
+      color: var(--terracotta);
+      margin-top: 4px;
+    }
+    .skill-bullets {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.76;
+      color: var(--ink-2);
+    }
+    .skill-bullets li {
+      position: relative;
+      padding-left: 18px;
+      display: block;
+    }
+    .skill-bullets li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--terracotta);
+      font-family: var(--mono);
+    }
 
-    /* Section 07: Condensed Career Trajectory */
-    .tl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-    .tl-block { border-top: 1px solid var(--rule-strong); padding-top: 18px; }
-    .tl-block .yr { color: var(--terracotta); margin-bottom: 8px; }
-    .tl-block .org { font-family: var(--serif-zh); font-size: 18px; margin-bottom: 8px; }
-    .tl-block .txt { font-size: 14px; line-height: 1.74; color: var(--ink-2); }
+    /* Director Profile Band */
+    .profile-l { grid-column: 1 / 6; }
+    .profile-r { grid-column: 7 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+    .director-quote {
+      font-family: var(--serif-zh);
+      font-size: clamp(24px, 2.5vw, 34px);
+      line-height: 1.4;
+      color: var(--ink);
+      border-left: 2px solid var(--terracotta);
+      padding-left: 22px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      border-top: 1px solid var(--rule-strong);
+      padding-top: 24px;
+    }
+    .stat-val {
+      font-family: var(--serif-en);
+      font-size: clamp(28px, 2.8vw, 40px);
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    .stat-lbl { font-size: 13px; color: var(--ink-2); margin-top: 8px; font-weight: 500; }
+    .stat-src { font-size: 11px; color: var(--stone); margin-top: 4px; line-height: 1.5; }
 
-    @media (max-width: 1080px) {
-      .poster-col { grid-column: span 4; }
-      .fw-img { grid-column: 1 / 6; }
-      .fw-copy { grid-column: 6 / 9; }
-      .dark-bio-l { grid-column: 1 / 5; padding-right: 12px; }
-      .dark-bio-r { grid-column: 5 / 9; }
-      .cap-col, .sys-col { grid-column: 1 / -1; padding: 0; border-left: none; }
-      .sys-col { margin-top: 48px; }
-      .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* ACT 06 · CAREER TRAJECTORY */
+    .career-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .career-col { border-top: 1px solid var(--rule-strong); padding-top: 18px; }
+    .career-col .period { color: var(--terracotta); margin-bottom: 10px; }
+    .career-col h3 { font-family: var(--serif-zh); font-size: 18px; line-height: 1.32; margin-bottom: 6px; }
+    .career-col .org { font-size: 13px; color: var(--ink-2); margin-bottom: 10px; font-weight: 500; }
+    .career-col p { font-size: 13px; color: var(--ink-2); line-height: 1.72; }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .lead-a, .lead-b { grid-column: 1 / -1; }
+      .reel-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flagship-duo { grid-template-columns: 1fr; }
+      .profile-l { grid-column: 1 / 4; }
+      .profile-r { grid-column: 4 / 9; }
+      .stat-row, .career-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 760px) {
-      .hero-stage { min-height: 620px; }
-      .hero-body { padding: 112px 0 40px; }
-      .hero-left, .hero-right, .fw-img, .fw-copy, .dark-bio-l, .dark-bio-r { grid-column: 1 / -1; }
-      .hero-right { align-items: flex-start; text-align: left; margin-top: 28px; }
-      .plate-tabs { justify-content: flex-start; }
-      .poster-col { grid-column: span 2; }
-      .poster-title { font-size: 16px; }
-      .poster-actions { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .dark-bio-l { padding-right: 0; }
-      .tl-grid { grid-template-columns: 1fr; }
+      .cinema-card-pair { grid-template-columns: 1fr; }
+      .cinema-card-poster { aspect-ratio: 16 / 10; }
+      .reel-quad { grid-template-columns: 1fr; }
+      .profile-l, .profile-r { grid-column: 1 / -1; }
+      .stat-row, .career-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文</a>
 
-  <!-- SECTION 01 + 02: TOP NAV + FULL-BLEED CINEMA HERO (NO AI PORTRAIT) -->
-  <section class="hero-stage" aria-label="电影视觉开篇">
-    <div class="hero-bg"><img id="hero-plate-img" src="assets/visual-studies/scene-indigo-stage.jpg" alt="靛蓝星幕复古音乐舞台视觉研究"></div>
-    <div class="hero-vignette"></div>
-    <div id="site-nav"></div>
+  <!-- Film-Reel Top Scroll Progress Hairline -->
+  <div class="reel-progress" aria-hidden="true">
+    <div class="reel-progress-bar" id="reel-progress-bar"></div>
+  </div>
 
-    <div class="hero-body">
-      <div class="wrap grid">
-        <div class="hero-left">
-          <div class="mono hero-kicker">赵松杰 / CECIL ZHAO · AI FILM DIRECTOR &amp; CREATIVE PRODUCER</div>
-          <h1 class="hero-h1">故事先于技术。</h1>
-          <div class="hero-sub">Narrative Craft, Mise-en-Scène &amp; AI Film Production.</div>
-          <p class="hero-p">兼具头部综艺研发、实拍短剧剧组制片与海外 AI 真人短剧全流程导演实践。以剧作因果、三维场面调度与电影级视听控制为核心，构建可验证、可返修的 AI 影视生产工作流。</p>
-          <div class="hero-cta-row">
-            <a class="btn-paper" href="films.html">观看作品集 →</a>
-            <a class="btn-ghost-dark" href="resume.html">查看个人简历</a>
-          </div>
+  <!-- Desktop Scroll-Narrative Vertical Chapter Rail -->
+  <nav class="chapter-rail" aria-label="滚动叙事章节导航">
+    <a href="#act-opening" class="active"><span>ACT 01 · OPENING</span><span class="rail-tick"></span></a>
+    <a href="#act-craft"><span>ACT 02 · METHOD</span><span class="rail-tick"></span></a>
+    <a href="#act-reel"><span>ACT 03 · SCREENING</span><span class="rail-tick"></span></a>
+    <a href="#act-workflow"><span>ACT 04 · AGENTS</span><span class="rail-tick"></span></a>
+    <a href="#act-director"><span>ACT 05 · SKILLS</span><span class="rail-tick"></span></a>
+    <a href="#act-career"><span>ACT 06 · TIMELINE</span><span class="rail-tick"></span></a>
+  </nav>
+
+  <!-- ACT 01 · FULL-BLEED CINEMA OPENING -->
+  <section class="hero" id="act-opening">
+    <div class="hero-bg-layer" data-hero-parallax aria-hidden="true">
+      <div class="hero-plate active" data-hero-plate="0">
+        <img src="assets/visual-studies/scene-omt-rain-hotel.jpg" alt="One More Tomorrow 波士顿雨夜酒店实景视觉">
+      </div>
+      <div class="hero-plate" data-hero-plate="1">
+        <img src="assets/visual-studies/scene-wolf-palace.jpg" alt="黑石王宫古典油画光影实景视觉">
+      </div>
+      <div class="hero-plate" data-hero-plate="2">
+        <img src="assets/visual-studies/scene-vow-study.jpg" alt="A Vow Under Fire 庄园书房暗夜视觉">
+      </div>
+      <div class="hero-plate" data-hero-plate="3">
+        <img src="assets/visual-studies/scene-indigo-stage.jpg" alt="靛蓝星幕复古音乐舞台视觉研究">
+      </div>
+    </div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-top" id="site-nav"></div>
+
+    <div class="hero-center">
+      <div class="wrap">
+        <div class="mono hero-eyebrow">CECIL ZHAO · 赵松杰 · AI FILM DIRECTOR &amp; MULTI-AGENT WORKFLOW ARCHITECT</div>
+        <h1 class="hero-h1">故事先于技术。</h1>
+        <div class="hero-sub-en">Narrative Craft, Motivated Light &amp; Industrial AI Directing.</div>
+        <p class="hero-lead">
+          把传统电影的场面调度、物理实光与表演呼吸，编译为面向生成式视频模型的可执行导演体系。从 <strong>0-zxx-script-doctor V1.1</strong> 剧本排雷，到 <strong>1-zxx-director-oc V3.0</strong> 状态机分镜与 <strong>9-Agent 协同管线</strong>——让每一帧 AI 影像都经得起银幕推敲。
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn-paper" href="#act-craft">开启滚动叙事 · 走进导演台 ↓</a>
+          <a class="btn-ghost-dark" href="#act-reel">精选跨题材成片放映</a>
+          <a class="btn-ghost-dark" href="#act-workflow">查看 Agent 可视化工作流</a>
         </div>
-        <div class="hero-right">
-          <div class="plate-switcher" aria-label="首屏原创视觉研究切换">
-            <div class="plate-tabs" role="tablist">
-              <button type="button" class="plate-tab active" data-plate="0">01 舞台</button>
-              <button type="button" class="plate-tab" data-plate="1">02 庄园</button>
-              <button type="button" class="plate-tab" data-plate="2">03 城堡</button>
-            </div>
-            <div class="plate-desc" id="hero-plate-caption">
-              <strong>VISUAL STUDY · PLATE 01 · 16:9</strong>
-              靛蓝星幕复古舞台 · 原创视觉研究（非商业成片）
-            </div>
-          </div>
+        <div class="hero-switcher" role="tablist" aria-label="切换片头剧场实景">
+          <button type="button" class="plate-chip active" data-switch-hero="0">01 · ONE MORE TOMORROW（精品现实）</button>
+          <button type="button" class="plate-chip" data-switch-hero="1">02 · BLACK-STONE PALACE（古典奇幻）</button>
+          <button type="button" class="plate-chip" data-switch-hero="2">03 · A VOW UNDER FIRE（暗夜悬疑）</button>
+          <button type="button" class="plate-chip" data-switch-hero="3">04 · INDIGO STAGE（舞台研究）</button>
         </div>
+      </div>
+    </div>
+
+    <div class="hero-rail">
+      <div class="wrap hero-rail-inner mono">
+        <div><strong>ACT 01 / 06</strong> · SCROLL-NARRATIVE MONOGRAPH</div>
+        <div><strong>SCRIPT DOCTOR V1.1</strong> × <strong>DIRECTOR OC V3.0</strong> · <strong>105/105 TESTS PASS</strong></div>
+        <div>SCROLL TO ENTER ↓</div>
       </div>
     </div>
   </section>
 
   <main id="main">
-    <!-- SECTION 03: SELECTED WORKS -->
-    <section class="sec-paper">
+    <!-- ACT 02 · STICKY SCROLL-NARRATIVE: HOW AN AI FILM DIRECTOR WORKS -->
+    <section class="scrolly-band" id="act-craft" data-scrolly-root>
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head" style="border-bottom-color:var(--rule-dark);">
           <div>
-            <div class="mono kicker">01 / SELECTED FILMS &amp; DIRECTING ARCHIVE</div>
-            <h2 class="h2-sec">精选作品展映</h2>
+            <div class="mono kicker" style="color:var(--terracotta-hi);">ACT 02 / SCROLL-NARRATIVE · AI 导演四阶工业闭环</div>
+            <h2 class="h2-sec" style="color:var(--paper);">向下滚动：拆解一部精品 AI 短剧如何诞生</h2>
           </div>
-          <a class="link-underline" href="films.html">ALL FILMS &amp; STUDIES (12) →</a>
+          <a class="link-underline" style="color:var(--paper);" href="directing.html">进入完整导演方法论实验室 →</a>
         </div>
 
-        <div class="grid" id="home-poster-grid"></div>
+        <div class="scrolly-layout">
+          <!-- Sticky Left Cinema Viewport -->
+          <div class="scrolly-stage-col">
+            <div class="scrolly-viewport">
+              <!-- Plate 0: Script Doctor V1.1 -->
+              <div class="scrolly-plate active" data-scrolly-plate="0">
+                <div class="scrolly-code-card">
+                  <div>
+                    <div class="mono" style="color:var(--terracotta-hi);margin-bottom:6px;">STAGE 01 · 0-ZXX-SCRIPT-DOCTOR V1.1</div>
+                    <h4 class="serif-zh" style="font-size:22px;color:var(--paper);line-height:1.3;">原始剧本 0-Token 排雷与整剧风格圣经</h4>
+                    <div class="scrolly-code-grid">
+                      <div class="scrolly-code-box">
+                        <div class="t">01 / ZERO-REWRITE LOCK</div>
+                        <p>零改核心剧情、零改一字英文原声台词，经 audit_script.py 自动统计单段词数与语速超载。</p>
+                      </div>
+                      <div class="scrolly-code-box">
+                        <div class="t">02 / SPATIAL CONTINUITY</div>
+                        <p>台词超长自动向后顺延段落，显式补全原稿跳步动作，锁死跨段站位与视点承接。</p>
+                      </div>
+                      <div class="scrolly-code-box">
+                        <div class="t">03 / ASSET DEFECT AUDIT</div>
+                        <p>动笔前核查场景缺反打、脏底图与道具造型失配，前置交 05 资产工坊修完善。</p>
+                      </div>
+                      <div class="scrolly-code-box">
+                        <div class="t">04 / SERIES BIBLE</div>
+                        <p>先确立整剧实光规则、色温情绪与人物状态弧线，为下游导演台提供饱满母本。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mono" style="color:var(--stone);border-top:1px solid var(--rule-dark);padding-top:12px;">
+                    $ python3 -B skills/0-zxx-script-doctor/scripts/audit_script.py --script EP.docx --out-dir ./audit
+                  </div>
+                </div>
+              </div>
 
-        <div class="grid feature-wide">
-          <div class="fw-img">
-            <img src="assets/visual-studies/scene-castle.jpg" alt="奇幻建筑空间视觉研究" data-lightbox-img="assets/visual-studies/scene-castle.jpg" data-lightbox-title="VISUAL STUDY · 中世纪欧洲城堡空间建立图（原创视觉研究）" style="cursor:zoom-in;">
-          </div>
-          <div class="fw-copy">
-            <div class="mono kicker">05 / VISUAL DEVELOPMENT &amp; VARIETY ARCHIVE</div>
-            <h3>从舞台与奇幻空间研究，到 2025 商业内容一手实证</h3>
-            <p>整合《女巫的委托人》20 段 221 镜空场站位返修、《Hitched to the Secret Mogul》48 张场景精修，以及 2023–2025 年《无名歌手-SingAgain》研发、PEL 4952W 话题与腾讯巴黎奥运《中国星耀》真实原件归档。</p>
-            <div style="display:flex;gap:20px;flex-wrap:wrap;">
-              <a class="link-underline" href="project.html?id=variety-singagain-olympics">查看 2025 商业与综艺实证 →</a>
-              <a class="link-underline" href="visual.html">进入视觉开发画廊 →</a>
+              <!-- Plate 1: Art Direction & Motivated Lighting -->
+              <div class="scrolly-plate" data-scrolly-plate="1">
+                <img src="assets/visual-studies/scene-wolf-palace.jpg" alt="黑石王宫手搓 16:9 空间与真实动机光母图">
+              </div>
+
+              <!-- Plate 2: Director OC V3.0 Live Cinema Preview (My Wolf King) -->
+              <div class="scrolly-plate" data-scrolly-plate="2">
+                <div class="scrolly-dual-vertical">
+                  <div class="scrolly-dual-video-box">
+                    <video muted loop playsinline preload="metadata" poster="assets/stills/wolf-ep11-s01-poster.jpg">
+                      <source src="assets/videos/wolf-ep11-s01.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <div class="scrolly-dual-meta">
+                    <div>
+                      <div class="mono" style="color:var(--terracotta-hi);">STAGE 03 · 1-ZXX-DIRECTOR-OC V3.0</div>
+                      <h4>极简纯绑定 × 状态机防跳变 × 古典油画实光</h4>
+                      <p>砍掉僵化的千剧一律胶片参数壳，改以 A/B/C/D 四级规则治理；用 <code>shot_table_check.py</code> 核验逐镜 <code>入状态→动作→出状态</code>，严格靠壁炉油灯与石门深蓝夜色分出权力距离。</p>
+                    </div>
+                    <div class="mono" style="color:var(--stone);border-top:1px solid var(--rule-dark);padding-top:10px;">
+                      REAL CLIP · MY WOLF KING EP11-S01 (1080P) · 19/19 OC TESTS PASS
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Plate 3: Prestige Cinema Delivery (One More Tomorrow) -->
+              <div class="scrolly-plate" data-scrolly-plate="3">
+                <div class="scrolly-dual-vertical">
+                  <div class="scrolly-dual-video-box">
+                    <video muted loop playsinline preload="metadata" poster="assets/stills/omt-ep10-dist-poster.jpg">
+                      <source src="assets/videos/omt-ep10-dist.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <div class="scrolly-dual-meta">
+                    <div>
+                      <div class="mono" style="color:var(--terracotta-hi);">STAGE 04 · 1080P SCREENING &amp; FRAME AUDIT</div>
+                      <h4>从门缝光差到完整精剪成片</h4>
+                      <p>《One More Tomorrow》EP10 完整精剪成片（Distribution.mp4）：前 8 秒死守门外低视点与 3200K 门缝暖橙光，情绪靠光线边界而非夸张动作成立，同步沉淀为 V3.0 动态实光教案。</p>
+                    </div>
+                    <div class="mono" style="color:var(--stone);border-top:1px solid var(--rule-dark);padding-top:10px;">
+                      REAL CLIP · ONE MORE TOMORROW EP10 DISTRIBUTION (80S)
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            <div class="scrolly-stage-hud">
+              <div><strong data-hud-code>STAGE 01 / 04</strong> · <span data-hud-label>0-zxx-script-doctor V1.1 — 剧本排雷与风格圣经</span></div>
+              <div class="scrolly-stage-dots" aria-label="阶段切换">
+                <button type="button" class="scrolly-stage-dot active" data-scrolly-dot="0" aria-label="阶段 1"></button>
+                <button type="button" class="scrolly-stage-dot" data-scrolly-dot="1" aria-label="阶段 2"></button>
+                <button type="button" class="scrolly-stage-dot" data-scrolly-dot="2" aria-label="阶段 3"></button>
+                <button type="button" class="scrolly-stage-dot" data-scrolly-dot="3" aria-label="阶段 4"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrolling Right Narrative Beats -->
+          <div class="scrolly-steps-col">
+            <article class="scrolly-step active" data-scrolly-step="0" data-code="STAGE 01 / 04" data-label="0-zxx-script-doctor V1.1 — 剧本排雷与风格圣经">
+              <div class="mono scrolly-step-num">01 / SCRIPT DOCTOR · 0-ZXX-SCRIPT-DOCTOR V1.1</div>
+              <h3>开机前先给剧本做“外科排雷”</h3>
+              <p>90% 的 AI 成片穿帮不是模型笨，而是原始粗放剧本里的动作跳步、超载对白与残缺资产图直接灌进了提示词。我研发了独立的剧本医生 Skill，先用 0-Token Python 脚本扫雷，再人工深度补全故事逻辑。</p>
+              <ul class="scrolly-step-list">
+                <li><strong>零改剧情、零改一字英文原声</strong>：严格保护编剧台词与商业核心爽点。</li>
+                <li><strong>前置资产实图核查</strong>：在写第一镜之前，就把缺反打视角、脏底图与错道具全部拦截。</li>
+                <li><strong>确立整剧风格圣经</strong>：统一全剧色温、实光逻辑与表演质感基准。</li>
+              </ul>
+            </article>
+
+            <article class="scrolly-step" data-scrolly-step="1" data-code="STAGE 02 / 04" data-label="04/05 实景手搓锚点 — 空间真值与动机光">
+              <div class="mono scrolly-step-num">02 / ART DIRECTION · 视觉资产与世界坐标</div>
+              <h3>先建物理世界，再谈镜头与风格</h3>
+              <p>拒绝让视频模型在镜头切换时“临场瞎编背景”。通过手搓 16:9 高精度场景母图与 180° 反打机位扩展，在黑石王宫、波士顿雨夜酒店与曼哈顿餐厅里锁死门窗、桌椅与唯一主光源。</p>
+              <ul class="scrolly-step-list">
+                <li><strong>四层真值隔离</strong>：人设只锁五官身形，场景只锁空间光照，场次临时态绝不污染母板。</li>
+                <li><strong>TARGET / CHANGE / PROTECTED 局改</strong>：单处穿帮只动授权像素，零破坏全集连续性。</li>
+                <li><strong>跨题材真实质感</strong>：从古典油画烛火到冷白希腊神殿，每部剧独立选光。</li>
+              </ul>
+            </article>
+
+            <article class="scrolly-step" data-scrolly-step="2" data-code="STAGE 03 / 04" data-label="1-zxx-director-oc V3.0 — 状态机分镜与电影直写">
+              <div class="mono scrolly-step-num">03 / MASTER WORKBENCH · 1-ZXX-DIRECTOR-OC V3.0</div>
+              <h3>大师级导演工作台：释放创作自由，锁死物理底线</h3>
+              <p>全面重构至 V3.0：废除千剧一律的胶片参数套壳与误杀字数上限，建立 A/B/C/D 四级规则治理。以状态机逐镜分镜表（<code>入状态 → 动作 → 出状态</code>）配 <code>shot_table_check.py</code> 双向回核，彻底消灭换镜瞬移与 180° 轴线错位。</p>
+              <ul class="scrolly-step-list">
+                <li><strong>电影级直写表达</strong>：极简纯绑定 + 独立人物情绪弧线 + 去焦距黑话两段式微表演。</li>
+                <li><strong>15 个精准专题库</strong>：<code>read_reference.py</code> 按需调取实光、空间、剪接与三大完整实案。</li>
+                <li><strong>19/19 自动化单测全绿</strong>：所有状态机与原声冻结门禁本地毫秒级零成本校验。</li>
+              </ul>
+            </article>
+
+            <article class="scrolly-step" data-scrolly-step="3" data-code="STAGE 04 / 04" data-label="1080p 超分成片交付 — 独立质检与抽帧闭环">
+              <div class="mono scrolly-step-num">04 / SCREENING &amp; QA · 1080p 成片交付闭环</div>
+              <h3>独立裁判隔离质检，只拿经得起审视的实片说话</h3>
+              <p>坚持“导演与质检隔离”与“成片抽帧回溯”：独立 QA Agent 按 100 分制复审签发 SHA-256 凭据，再经批量自动化引擎以 1080p 超分无损归档并完成 <code>ffprobe</code> 验收与定向单镜精修。</p>
+              <ul class="scrolly-step-list">
+                <li><strong>真实多题材实片验证</strong>：精品现实主义、暗黑宫廷奇幻、古希腊神话、都市悬疑全面落地。</li>
+                <li><strong>成片抽帧反哺规范</strong>：每次实拍穿帮诊断都沉淀为下一版 Skill 的确定性脚本门禁。</li>
+                <li><strong>严守作品集诚实红线</strong>：仅展映高完成度实证片段，拒绝堆砌穿帮素材充数。</li>
+              </ul>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 04: PERSONAL CREATIVE PROFILE (OFFICIAL ORIGINAL PORTRAIT ONLY) -->
-    <section class="sec-dark">
-      <div class="wrap grid">
-        <div class="dark-bio-l">
-          <div>
-            <div class="mono kicker">02 / DIRECTOR'S PROFILE</div>
-            <h2 class="dark-quote">“看一部好剧、听一首好歌，期待有一天我也可以创作出来，享受它。”</h2>
-            <p class="dark-p">赵松杰（Cecil Zhao），毕业于四川传媒学院。从湖南小梦马综艺台本、英雄电竞 PEL 赛事 UGC、腾讯体育巴黎奥运商业化视频号、湖南七维动力海外版权综艺研发，到点众科技实拍短剧《长恨长勿念》现场制片与河南大象融媒体编导，现于北京红棉小冰科技专注海外 AI 真人短剧全流程导演制作。</p>
-            <p class="dark-p">传统影视与商业内容的长期积累，让我面对生成式视频时始终先问三个导演问题：这场戏人物要什么？摄影机站在哪一侧最残酷也最准确？剪辑切点落在哪半秒情绪才成立？</p>
-            <div style="margin-top:20px;">
-              <a class="link-underline" style="color:var(--paper);" href="about.html">阅读完整个人自述 →</a>
-            </div>
-          </div>
-          <div class="credit-strip">
-            <div>
-              <div class="val">1,500+</div>
-              <div class="lbl">剧集、电影与综艺阅片档案（2025 作品集实证）</div>
-            </div>
-            <div>
-              <div class="val">~100 部</div>
-              <div class="lbl">海外 AI 短剧参与 · 主力前 10 集「一卡」定调（本地实证 18+ 部抽样与 218 条台账）</div>
-            </div>
-          </div>
-        </div>
-        <div class="dark-bio-r">
-          <div class="portrait-mat">
-            <div class="portrait-mat-frame">
-              <img src="assets/portraits/cecil-official-portrait.jpg" alt="赵松杰官方真实原始肖像">
-            </div>
-            <div class="mono portrait-mat-cap">
-              <span>ZHAO SONGJIE · CECIL</span>
-              <span>ORIGINAL PORTRAIT</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 05 & 06: CORE CAPABILITIES + METHODOLOGY & AI STUDIO -->
-    <section class="sec-paper">
-      <div class="wrap grid">
-        <div class="cap-col">
-          <div class="mono kicker">03 / CORE CAPABILITIES</div>
-          <h2 class="h2-sec" style="margin-bottom:28px;">核心创作能力</h2>
-          <div id="home-capabilities"></div>
-        </div>
-        <div class="sys-col">
-          <div class="mono kicker">04 / METHODOLOGY &amp; AI STUDIO</div>
-          <h2 class="h2-sec" style="margin-bottom:28px;">导演方法论与开源技术</h2>
-          <a class="list-item" href="directing.html">
-            <div class="li-top"><span class="li-title">七栏导演 V5.0</span><span class="status-mark status-mark--live">已实现并测试</span></div>
-            <div class="li-desc">6 大视觉成像宪法、L1–L5 视觉张力、R01–R24 质检门禁与 86/86 单元测试通过（ai-drama-director-skills）。</div>
-          </a>
-          <a class="list-item" href="directing.html#storyboard-lab">
-            <div class="li-top"><span class="li-title">赵小惜导演台 2.5</span><span class="status-mark status-mark--live">开源维护</span></div>
-            <div class="li-desc">20 份导演参考模块、164 项电影视听技法、19 类场景调度案例与九栏分镜编译标准（zhao-xiaoxi-director-25）。</div>
-          </a>
-          <a class="list-item" href="ai-studio.html">
-            <div class="li-top"><span class="li-title">9-Agent 协同与双引擎自动化</span><span class="status-mark status-mark--live">实战落地</span></div>
-            <div class="li-desc">A00–A07 + Expert 角色分工、L0–L3 算力分层、0-Token P0/P1 防错审查与 6–12 秒/段双引擎投产机制。</div>
-          </a>
-          <a class="list-item" href="ai-studio.html#studio-workbench">
-            <div class="li-top"><span class="li-title">ZXX Drama Studio</span><span class="status-mark">本地原型</span></div>
-            <div class="li-desc">FastAPI 19 服务 + React 前端 + Chrome MV3 扩展 + 17 工具 MCP Server 构成的自研本地制片工作台原型。</div>
-          </a>
-          <div style="margin-top:26px;">
-            <a class="link-underline" href="ai-studio.html">进入 AI STUDIO 查看 3 大 GITHUB 仓库详情 →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 07: CONDENSED CAREER TRAJECTORY -->
-    <section class="sec-paper" style="padding:72px 0;">
+    <!-- ACT 03 · CURATED CROSS-GENRE AI DRAMA SCREENING REEL -->
+    <section class="sec-paper" id="act-reel">
       <div class="wrap">
-        <div class="sec-head" style="margin-bottom:32px;">
+        <div class="sec-head" data-reveal>
           <div>
-            <div class="mono kicker">05 / CAREER TRAJECTORY</div>
-            <h2 class="h2-sec">精简职业路径</h2>
+            <div class="mono kicker">ACT 03 / CURATED SCREENING REEL · 跨题材高完成度 AI 导演代表作</div>
+            <h2 class="h2-sec">六种截然不同的电影美学，全部可在线真实放映</h2>
           </div>
-          <a class="link-underline" href="resume.html">完整履历与双版 PDF 简历 →</a>
+          <a class="link-underline" href="films.html">浏览全部 16 项作品与归档 →</a>
         </div>
-        <div class="tl-grid">
-          <div class="tl-block">
-            <div class="mono yr">2026.06 – NOW</div>
-            <div class="org">北京红棉小冰科技</div>
-            <div class="txt">AIGC 短剧制作（AI 影视导演方向）· 海外真人短剧全流程导演、前 10 集一卡攻坚与流程标准化。</div>
+
+        <!-- Lead Asymmetric Duo (One More Tomorrow + My Wolf King) -->
+        <div class="lead-duo" id="lead-duo-mount" data-reveal></div>
+
+        <!-- Secondary 4-Up Screening Strip (Typhon + Stone Husband + A Vow Under Fire + Bow Down) -->
+        <div class="reel-quad" id="reel-quad-mount" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ACT 04 · INTERACTIVE MULTI-AGENT & DUAL-SKILL WORKFLOW VISUALIZER -->
+    <section class="sec-dark" id="act-workflow">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <div>
+            <div class="mono kicker">ACT 04 / MULTI-AGENT WORKFLOW VISUALIZER · 工作流与 Agent 协同可视化</div>
+            <h2 class="h2-sec" style="color:var(--paper);">9-Agent × L0–L3 算力分层与双旗舰 Skill 协同架构</h2>
           </div>
-          <div class="tl-block">
-            <div class="mono yr">2025.07 – 2026.06</div>
-            <div class="org">大象融媒体 · 加米 · 点众</div>
-            <div class="txt">河南卫视 AI 短剧编导、“京华豫韵”百场策划、游戏大型直播 SOP 及实拍短剧《长恨长勿念》现场制片。</div>
+          <a class="link-underline" style="color:var(--paper);" href="ai-studio.html">查看完整 AI 工作室与单测账本 →</a>
+        </div>
+        <p style="font-size:15px;line-height:1.82;color:var(--ink-dark-2);max-width:740px;margin-bottom:32px;" data-reveal>
+          长剧工业化不能靠单个对话框死磕上下文。我将前期剧本排雷、视觉资产审图、导演分镜创作、0-Token 确定性脚本校验、独立上下文 QA 与 1080p 投产归档拆解为四层算力协作图谱——支持切换视图并点击任意节点查看真实契约与源码。
+        </p>
+
+        <div id="home-agent-viz" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- ACT 05 · FLAGSHIP OPEN-SOURCE SKILLS + DIRECTOR PROFILE -->
+    <section class="sec-paper" id="act-director">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <div>
+            <div class="mono kicker">ACT 05 / OPEN-SOURCE DIRECTOR STACK · 双旗舰 Skill 现已同步至 GITHUB</div>
+            <h2 class="h2-sec">最新脱敏发布的双核心开源导演系统</h2>
           </div>
-          <div class="tl-block">
-            <div class="mono yr">2023.07 – 2025.04</div>
-            <div class="org">七维 · 腾讯 · VSPO · 小梦马</div>
-            <div class="txt">《无名歌手-SingAgain》本土化研发、腾讯巴黎奥运视频号 VV +800%、PEL 4952W 话题与千万级综艺台本。</div>
+          <a class="link-underline" href="https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills" target="_blank" rel="noopener">前往 GitHub 仓库主页 ↗</a>
+        </div>
+
+        <div class="flagship-duo" data-reveal>
+          <article class="skill-monolith">
+            <div>
+              <div class="skill-monolith-head">
+                <span class="mono" style="color:var(--terracotta);">UPSTREAM FLAGSHIP · V1.1</span>
+                <span class="status-mark status-mark--live">GITHUB LIVE</span>
+              </div>
+              <h3 style="margin-top:16px;">0-zxx-script-doctor</h3>
+              <div class="sub-zh">AI 短剧剧本医生、故事完善与风格圣经工坊</div>
+              <p style="font-size:14px;line-height:1.78;color:var(--ink-2);margin:14px 0 16px;">拿到原始粗放剧本后，先跑本地 0-Token 自动统计排雷脚本（<code>audit_script.py</code>），在不改核心剧情、不改一字英文原声的前提下，补全跳步细节并前置核查场景/道具实图缺陷。</p>
+              <ul class="skill-bullets">
+                <li>一站交付《剧本审计排雷单》+《整剧风格圣经 Series Bible》+《专业故事剧本》</li>
+                <li>超长台词自然向后顺延段落，并显式锁死跨段空间站位连续性</li>
+                <li>前置拦截脏底图、缺反打视角与核心道具缺口，无缝衔接 05 资产工坊</li>
+              </ul>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:16px;gap:12px;flex-wrap:wrap;">
+              <span class="mono" style="color:var(--stone);">scripts/audit_script.py · 3 份标准模板</span>
+              <a class="link-underline" href="https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/0-zxx-script-doctor/SKILL.md" target="_blank" rel="noopener">阅读 SKILL.md 源码 ↗</a>
+            </div>
+          </article>
+
+          <article class="skill-monolith">
+            <div>
+              <div class="skill-monolith-head">
+                <span class="mono" style="color:var(--terracotta);">DIRECTOR CORE · V3.0</span>
+                <span class="status-mark status-mark--live">19/19 TESTS PASS</span>
+              </div>
+              <h3 style="margin-top:16px;">1-zxx-director-oc</h3>
+              <div class="sub-zh">大师级短剧与影视导演工作台（融合重构版）</div>
+              <p style="font-size:14px;line-height:1.78;color:var(--ink-2);margin:14px 0 16px;">融合状态机分镜表回核骨架、A/B/C/D 四级规则治理与 5-3 电影直写表达；支持两轮共创与一键直出，A 轨标准七栏与 B 轨自由电影格式双轨并行。</p>
+              <ul class="skill-bullets">
+                <li><strong>破除模板套壳</strong>：砍掉千剧一律胶片壳与误杀字数上限，回归题材独立实光美学</li>
+                <li><strong>状态机双向回核</strong>：<code>shot_table_check.py</code> 锁死跨镜入/出状态与原声逐字零漂移</li>
+                <li><strong>15 专题按需查章</strong>：<code>read_reference.py</code> 精准索引实光、空间、<code>vow</code>/<code>omt</code>/<code>lake</code> 三大实案</li>
+              </ul>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:16px;gap:12px;flex-wrap:wrap;">
+              <span class="mono" style="color:var(--stone);">5 确定性脚本 · 12 核心教案 · 19/19 单测全绿</span>
+              <a class="link-underline" href="https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/1-zxx-director-oc/SKILL.md" target="_blank" rel="noopener">阅读 SKILL.md 源码 ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Director Portrait & Verified Metrics -->
+        <div class="grid" style="align-items:start;" data-reveal>
+          <div class="profile-l">
+            <div class="portrait-mat">
+              <div class="portrait-mat-frame">
+                <img src="assets/portraits/cecil-official-portrait.jpg" alt="赵松杰 Cecil Zhao 个人官方肖像">
+              </div>
+              <div class="portrait-mat-cap mono">
+                <span>CECIL ZHAO · 赵松杰</span>
+                <span>BEIJING · AI FILM DIRECTOR</span>
+              </div>
+            </div>
           </div>
-          <div class="tl-block">
-            <div class="mono yr">2021.09 – 2025.06</div>
-            <div class="org">四川传媒学院</div>
-            <div class="txt">播音与主持艺术（综艺主持人方向）本科 · 多次担任校园近千人级音乐会、纪录片与剧情短片主创导演。</div>
+
+          <div class="profile-r">
+            <div>
+              <div class="mono kicker">DIRECTOR'S STATEMENT · 创作立场</div>
+              <blockquote class="director-quote">
+                “看一部好剧、听一首好歌，期待有一天我也可以创作出来，享受它。”
+              </blockquote>
+              <p style="font-size:15px;line-height:1.85;color:var(--ink-2);margin-top:20px;">
+                从湖南小梦马、英雄电竞 VSPO、腾讯体育巴黎奥运到七维动力综艺研发、点众实拍剧组与河南卫视融媒体，再到海外真人 AI 短剧一线与自研开源导演工程系统——我始终相信技术只是画笔，真正决定成片高下的是导演对空间、光线、节奏与人心潜台词的掌控。
+              </p>
+              <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;">
+                <a class="btn-ink" href="about.html">了解个人背景与创作观 →</a>
+                <a class="btn-ghost-paper" href="resume.html">在线简历与双版 PDF 下载</a>
+              </div>
+            </div>
+
+            <div class="stat-row" id="home-stats-mount"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 06 · CAREER TRAJECTORY -->
+    <section class="sec-paper-inset" id="act-career">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:36px;" data-reveal>
+          <div>
+            <div class="mono kicker">ACT 06 / CAREER TRAJECTORY · 2021–2026</div>
+            <h2 class="h2-sec">从大众商业内容、实拍片场到 AI 导演系统化工程</h2>
+          </div>
+          <a class="link-underline" href="resume.html">查看完整时间轴与履历 →</a>
+        </div>
+        <div class="career-grid" data-reveal>
+          <article class="career-col">
+            <div class="mono period">2026.06 – PRESENT</div>
+            <h3>AI 影视导演 &amp; 工作流架构</h3>
+            <div class="org">北京红棉小冰科技有限公司</div>
+            <p>负责海外真人 AI 短剧全流程导演与前 10 集一卡定调；沉淀 10 套核心 Skill、9-Agent 协同体系与 105 项自动化单测并脱敏开源。</p>
+          </article>
+          <article class="career-col">
+            <div class="mono period">2025.07 – 2026.06</div>
+            <h3>实拍片场 × 广电 AI 短剧</h3>
+            <div class="org">点众科技 / 河南大象融媒体</div>
+            <p>深入实拍商业短剧《长恨长勿念》现场制片建立片场连戏基准；操盘河南卫视融媒体 AI 短剧分镜评估与“京华豫韵”文旅项目。</p>
+          </article>
+          <article class="career-col">
+            <div class="mono period">2024.02 – 2025.04</div>
+            <h3>综艺研发 × 腾讯奥运 × 英雄电竞</h3>
+            <div class="org">七维动力 / 腾讯 PCG / VSPO</div>
+            <p>《SingAgain》本土化全案、腾讯巴黎奥运视频号 VV +800%、PEL #pel随手拍 4,952.1W 播放与 54.6W 获赞账号 0 到 1 孵化。</p>
+          </article>
+          <article class="career-col">
+            <div class="mono period">2021.09 – 2024.02</div>
+            <h3>台本编剧 × 科班影像启蒙</h3>
+            <div class="org">湖南小梦马 / 四川传媒学院</div>
+            <p>独立策划《新氧诊所》EP01–07 千万级台本；统筹天猫彩妆 22 位艺人；本科主修播音主持与综艺方向并主导多部校园短片。</p>
+          </article>
         </div>
       </div>
     </section>
@@ -298,86 +753,116 @@
 
   <script src="data/site-data.js"></script>
   <script src="scripts/common.js"></script>
+  <script src="scripts/scrolly.js"></script>
+  <script src="scripts/agent-viz.js"></script>
   <script>
     CecilUI.renderNav("home", "dark");
     CecilUI.renderFooter();
+    CecilScrolly.initAll();
+    CecilAgentViz.mount("home-agent-viz", { preset: "all" });
 
-    // Hero visual study switcher (strictly original non-commercial studies)
-    const heroPlates = [
-      { src: "assets/visual-studies/scene-indigo-stage.jpg", code: "VISUAL STUDY · PLATE 01 · 16:9", text: "靛蓝星幕复古舞台 · 原创视觉研究（非商业成片）" },
-      { src: "assets/visual-studies/scene-snow-manor.jpg", code: "VISUAL STUDY · PLATE 02 · 16:9", text: "冬日雪岭庄园空场建立图 · 原创视觉研究（非商业成片）" },
-      { src: "assets/visual-studies/scene-castle.jpg", code: "VISUAL STUDY · PLATE 03 · 16:9", text: "中世纪欧洲城堡空间建立图 · 原创视觉研究（非商业成片）" }
-    ];
-    const plateImg = document.getElementById("hero-plate-img");
-    const plateCap = document.getElementById("hero-plate-caption");
-    document.querySelectorAll(".plate-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.plate);
-        const item = heroPlates[idx];
-        document.querySelectorAll(".plate-tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        plateImg.style.opacity = "0.25";
-        setTimeout(() => {
-          plateImg.src = item.src;
-          plateImg.alt = item.text;
-          plateCap.innerHTML = `<strong>${item.code}</strong>${item.text}`;
-          plateImg.style.opacity = "0.72";
-        }, 120);
-      });
+    // Hero Plate Switcher
+    const heroPlates = Array.from(document.querySelectorAll("[data-hero-plate]"));
+    const plateChips = Array.from(document.querySelectorAll("[data-switch-hero]"));
+    let activeHero = 0;
+    function setHeroPlate(idx) {
+      activeHero = idx;
+      heroPlates.forEach((p, i) => p.classList.toggle("active", i === idx));
+      plateChips.forEach((c, i) => c.classList.toggle("active", i === idx));
+    }
+    plateChips.forEach(c => {
+      c.addEventListener("click", () => setHeroPlate(Number(c.dataset.switchHero)));
     });
 
-    // Render 4 featured vertical short drama posters dynamically from site-data.js
-    const featuredIds = ["backstage-standoff-9267", "bow-down-real-heiress", "he-tested-my-love-ashes", "evidence-confrontation-1221"];
-    const posterGrid = document.getElementById("home-poster-grid");
-    featuredIds.forEach((id, i) => {
-      const p = CECIL_SITE.projects.find(x => x.id === id);
-      if (!p) return;
-      const el = document.createElement("article");
-      el.className = "poster-col";
-      el.innerHTML = `
-        <a class="poster-link" href="project.html?id=${p.id}">
-          <div class="poster-box"><img src="${p.poster}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}"></div>
-          <div class="mono poster-meta"><span>0${i + 1} / ${p.aspect}</span><span class="tag">${p.nature.split(" + ")[0]}</span></div>
-          <h3 class="poster-title">${p.title}</h3>
-          <div class="poster-zh">${p.role}</div>
-        </a>
-        <div class="poster-actions">
-          ${p.videos.length ? `<button type="button" class="play-text-btn" data-screen-id="${p.id}">▶ 放映预览</button>` : `<span class="mono" style="color:var(--stone);">档案案例</span>`}
-          <a class="mono" style="color:var(--stone);" href="project.html?id=${p.id}">案例详情 →</a>
-        </div>
+    // Render Curated AI Drama Screening Reel (6 Proven High-Craft Cases strictly from verified archive)
+    const projects = CECIL_SITE.projects;
+    const byId = id => projects.find(x => x.id === id);
+
+    const leadIds = ["one-more-tomorrow", "my-wolf-king"];
+    const quadIds = ["typhon-unleashed", "destined-stone-husband", "bow-down-real-heiress", "a-vow-under-fire"];
+
+    const leadMount = document.getElementById("lead-duo-mount");
+    leadMount.innerHTML = leadIds.map((id, idx) => {
+      const p = byId(id);
+      if (!p) return "";
+      return `
+        <article class="${idx === 0 ? "lead-a" : "lead-b"}">
+          <div class="cinema-card-pair">
+            <a class="cinema-card-poster" href="project.html?id=${p.id}">
+              <img src="${p.poster}" alt="${p.title}" loading="lazy">
+              <span class="cinema-card-badge">${p.num} · ${p.videos.length} PLAYABLE CLIPS</span>
+            </a>
+            <div class="cinema-card-body">
+              <div>
+                <div class="mono" style="color:var(--stone);">${p.year} · ${p.aspect} · ${p.nature.split("（")[0]}</div>
+                <a href="project.html?id=${p.id}">
+                  <h3 class="cinema-card-title">${p.title}</h3>
+                  <div class="cinema-card-zh">${p.titleZh}</div>
+                </a>
+                <p class="cinema-card-desc">${p.summary}</p>
+              </div>
+              <div class="cinema-card-actions">
+                <button type="button" class="btn-ink" style="padding:10px 18px;font-size:12px;" data-play-id="${p.id}">▶ 放映厅播放</button>
+                <a class="link-underline" href="project.html?id=${p.id}">10 段完整拆解 →</a>
+              </div>
+            </div>
+          </div>
+        </article>
       `;
-      posterGrid.appendChild(el);
-    });
+    }).join("");
 
-    posterGrid.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-screen-id]");
+    const quadMount = document.getElementById("reel-quad-mount");
+    quadMount.innerHTML = quadIds.map((id, qIdx) => {
+      const p = byId(id);
+      if (!p) return "";
+      return `
+        <article class="quad-card">
+          <div>
+            <a href="project.html?id=${p.id}">
+              <div class="quad-frame">
+                <img src="${p.poster}" alt="${p.title}" loading="lazy">
+                <span class="cinema-card-badge">0${qIdx + 3} · ${p.aspect}</span>
+              </div>
+              <div class="mono" style="color:var(--terracotta);">${p.nature.split("（")[0]}</div>
+              <h3 class="quad-title">${p.title}</h3>
+              <div class="quad-zh">${p.titleZh}</div>
+            </a>
+          </div>
+          <div class="quad-foot">
+            <button type="button" class="link-underline" data-play-id="${p.id}">▶ 放映预览</button>
+            <a class="mono" style="color:var(--ink-2);" href="project.html?id=${p.id}">拆解 →</a>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    // Render Profile Stats
+    const statsMount = document.getElementById("home-stats-mount");
+    statsMount.innerHTML = CECIL_SITE.profile.stats.map(s => `
+      <div>
+        <div class="stat-val">${s.value}</div>
+        <div class="stat-lbl">${s.label}</div>
+        <div class="stat-src">${s.source}</div>
+      </div>
+    `).join("");
+
+    // Bind Screening Lightbox for all play buttons
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-play-id]");
       if (!btn) return;
-      const p = CECIL_SITE.projects.find(x => x.id === btn.dataset.screenId);
+      const p = byId(btn.dataset.playId);
       if (!p || !p.videos.length) return;
       CecilUI.openScreeningLightbox({
-        kicker: `SCREENING ROOM · ${p.aspect} · ${p.year}`,
+        kicker: `SCREENING ROOM · ${p.num} · ${p.format}`,
         title: p.title,
-        meta: `${p.format} · ${p.nature}`,
+        meta: `${p.year} · ${p.role}`,
         summary: p.summary,
-        role: `ROLE: ${p.role}`,
+        role: `素材性质：${p.nature}`,
+        aspect: p.aspect,
         video: p.videos[0].src,
         poster: p.videos[0].poster,
-        aspect: p.aspect,
         detailHref: `project.html?id=${p.id}`
       });
-    });
-
-    // Render 5 editorial capabilities
-    const capWrap = document.getElementById("home-capabilities");
-    CECIL_SITE.capabilities.forEach(c => {
-      const a = document.createElement("a");
-      a.className = "list-item";
-      a.href = c.href;
-      a.innerHTML = `
-        <div class="li-top"><span class="li-title">${c.title}</span><span class="mono" style="color:var(--stone);">${c.num} · ${c.key} →</span></div>
-        <div class="li-desc">${c.summary}</div>
-      `;
-      capWrap.appendChild(a);
     });
   </script>
 </body>
