@@ -234,17 +234,18 @@ window.CECIL_SITE = {
       id: "campus-kings-ep05",
       num: "02",
       title: "After He Cheated, Spoiled by Four Campus Kings",
-      titleZh: "团宠小妹 · EP05 私人直升机航拍与超跑展厅创意转场",
+      titleZh: "团宠小妹 · EP05 完整精剪成片（私人直升机航拍与超跑转场）",
       year: "2026",
       type: "海外 AI 短剧",
-      format: "9:16 竖屏 · EP05 3 段 1080p 超分转场与直升机高燃名场面",
+      format: "9:16 竖屏 · EP05 完整精剪成片（97s · 1080p 含字幕混音）+ 3 段关键分镜实片",
       aspect: "9:16",
-      role: "独立 AI 导演 / 高概念转场调度 / 1080p 超分交付",
+      role: "独立 AI 导演 / 高概念转场调度 / 1080p 超分与精剪交付",
       roleFilter: "AI 导演",
-      nature: "3 段 1080p 超分成片（直升机与创意转场代表作）",
+      nature: "EP05 完整精剪成片 + 3 段 1080p 超分分镜（直升机与创意转场代表作）",
       featured: true,
-      poster: "assets/stills/ck-ep05-heli-manor.jpg",
+      poster: "assets/stills/ck-ep05-full-poster.jpg",
       gallery: [
+        { src: "assets/stills/ck-ep05-full-poster.jpg", caption: "EP05 完整成片抽帧 · 哑光黑兰博基尼与私人直升机停机坪蓝调时刻接驳" },
         { src: "assets/stills/ck-ep05-heli-skyline.jpg", caption: "EP05-S02A 1080p 成片抽帧 · 黑色私人直升机掠过璀璨城市夜空航拍转场" },
         { src: "assets/stills/ck-ep05-heli-manor.jpg", caption: "EP05-S02B 1080p 成片抽帧 · 私人直升机稳降 Hawthorne 庄园夜间停机坪" },
         { src: "assets/stills/ck-ep05-four-kings.jpg", caption: "EP05-S02B 1080p 成片抽帧 · 四位校草护送淋雨女主步入庄园群像调度" },
@@ -254,11 +255,12 @@ window.CECIL_SITE = {
         { src: "assets/visual-studies/set-hawthorne-hall.jpg", caption: "手搓场景锚点 · EP06–08 Hawthorne 庄园双梯挑高会客大厅（16:9 母图）" }
       ],
       videos: [
+        { label: "EP05 完整精剪成片（1分37秒 · 1080p 含英文字幕与配乐混音）", src: "assets/videos/ck-ep05-full.mp4", poster: "assets/stills/ck-ep05-full-poster.jpg" },
         { label: "EP05-S02A 车厢→登机→夜空城市直升机航拍转场（30s · 1080p）", src: "assets/videos/ck-ep05-s02a.mp4", poster: "assets/stills/ck-ep05-s02a-poster.jpg" },
         { label: "EP05-S02B 直升机降落庄园停机坪与四男主护送（30s · 1080p）", src: "assets/videos/ck-ep05-s02b.mp4", poster: "assets/stills/ck-ep05-s02b-poster.jpg" },
         { label: "EP05-S03 玻璃超跑车库创意转场与群像交锋（30s · 1080p）", src: "assets/videos/ck-ep05-s03.mp4", poster: "assets/stills/ck-ep05-s03-poster.jpg" }
       ],
-      summary: "高燃商业爽感与电影级大场面转场的典范：EP05 连续完成“超跑车内情绪 → 登机关舱 → 夜空城市万家灯火直升机航拍 → 稳降庄园私人停机坪 → 四位校草 V 字队列护送进豪宅 → 玻璃超跑展厅转场”，全线 1080p 超分丝滑落地。",
+      summary: "高燃商业爽感与电影级大场面转场的典范：现已上线 1 分 37 秒 EP05 完整精剪成片，丝滑串联“DNA 鉴定揭示 → 兰博基尼停机坪接驳 → 夜空城市万家灯火直升机航拍 → 稳降庄园私人停机坪 → 四位校草护送进豪宅 → 玻璃超跑展厅转场”。",
       sections: {
         opening: "《After He Cheated, Spoiled by Four Campus Kings》（团宠小妹）EP05–09 全集 1080p 超分制作归档（26 段 1080p 视频、57 张手搓豪宅/停机坪/超跑车库与人设母图），核心展映 EP05 创意转场与私人直升机大场面调度。",
         scriptNarrative: "遭背叛淋雨的女主被四位风格迥异的豪门哥哥/校草连夜接回 Hawthorne 庄园，从狭窄跑车一路升维至私人直升机夜航与整排超跑玻璃车库，在 60 秒内把商业短剧的“爽感反差”推到视觉巅峰。",
