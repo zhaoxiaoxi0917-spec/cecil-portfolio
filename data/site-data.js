@@ -71,11 +71,11 @@ window.CECIL_SITE = {
       category: "CORE",
       short: "独立负责海外真人 AI 短剧全流程导演、前 10 集一卡攻坚、资产一致性与流程标准化。",
       highlights: [
-        "承担多部海外商业短剧（Seedance 2.5 · 9:16 竖屏 · 30 秒/段）从英文读本、三维调度、七栏分镜编译、视觉资产审核到视频投产与成片返修的完整链路（用户口述累计参与近 100 部、主力负责前 10 集「一卡」核心定调；本地归档 18+ 部实证抽样与 218 条提交台账）。",
-        "建立可追溯至原稿与实图锚点的独立质检和抽帧返修闭环（如《Bow Down》EP15 45 镜 97–98 分闭环、《女巫的委托人》20 段 221 镜站位返修、《A Tab Too Far》20 帧样片复盘）。",
-        "沉淀标准化导演规范、0-Token 投前防错脚本与批量投产流程，大幅压缩重复资产检索与手工填单耗时。"
+        "承担多部海外商业短剧（Seedance 2.5 · 9:16 竖屏 · 30 秒/段）从英文读本、三维调度、七栏分镜编译、视觉资产与 AI 改光精修到 1080p 超分精剪成片交付的完整链路（累计参与近百部，重点把控前 10 集「一卡」视觉定调与核心钩子，交付 97s 团宠 EP05 与 80s OMT EP10 等完整单集成片）。",
+        "建立可追溯至原稿与实图锚点的独立质检和抽帧返修闭环（涵盖《One More Tomorrow》EP10 动态实光、《Four Campus Kings》EP05 直升机与超跑转场、《A Vow Under Fire》EP22 动作硬切与压光精修及《Bow Down》EP15 3D 预演 97/100 闭环）。",
+        "跨 Codex × Antigravity 双平台开源沉淀 0-zxx-script-doctor V1.1 与 1-zxx-director-oc V3.0（105/105 单测全绿），结合 12 路并发 1080p 超分投产与达芬奇 FCPXML 1.8 自动精剪，全面推进 AI 短剧工业标准化。"
       ],
-      relatedProjects: ["bow-down-real-heiress", "he-tested-my-love-ashes", "a-witch-on-retainer", "a-tab-too-far"]
+      relatedProjects: ["one-more-tomorrow", "campus-kings-ep05", "typhon-unleashed", "a-vow-under-fire", "bow-down-real-heiress"]
     },
     {
       period: "2025.12 – 2026.06",
