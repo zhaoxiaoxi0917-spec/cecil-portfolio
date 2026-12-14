@@ -1,16 +1,16 @@
-/* CECIL ZHAO V3.0 — Scroll-Narrative (滚动叙事) & Interactive Multi-Agent Workflow Styles
+/* CECIL ZHAO V3.2 — Playful Cinema Scroll-Narrative, 35mm Contact Strip, Day/Night Wipe & Multi-Agent Deck
  * Strictly honors DESIGN_SYSTEM tokens: #F3F0E9 Paper | #1C201E Charcoal | #8B4D3B Terracotta (<=3%)
- * Zero rounded SaaS cards, 0px cinema plates, 1px hairlines, GPU-only transform/opacity transitions.
+ * Zero rounded SaaS slop, 0px cinema plates, 1px hairlines, GPU-only transform/opacity transitions.
  */
 
-/* 1. Film-Reel Top Reading Progress Hairline */
+/* 1. Film-Reel Top Reading Progress Hairline + Live 24fps SMPTE Timecode Pill */
 .reel-progress {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 2px;
-  z-index: 90;
+  z-index: 95;
   background: rgba(243, 240, 233, 0.08);
   pointer-events: none;
 }
@@ -22,6 +22,44 @@
   transform: scaleX(0);
   will-change: transform;
 }
+.tc-hud {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 65;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: rgba(18, 21, 19, 0.88);
+  border: 1px solid rgba(243, 240, 233, 0.18);
+  backdrop-filter: blur(8px);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--paper);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 280ms var(--ease-expo), transform 280ms var(--ease-expo);
+}
+.tc-hud.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.tc-rec-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--terracotta-hi);
+  animation: tcPulse 1.8s ease-in-out infinite;
+}
+@keyframes tcPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.tc-hud .tc-act { color: var(--terracotta-hi); }
+.tc-hud .tc-sep { color: rgba(243, 240, 233, 0.26); }
 
 /* 2. Desktop Vertical Act Chapter Rail (Compact Hairline Ticks — Zero Content Overlap at 1440px) */
 .chapter-rail {
@@ -34,7 +72,7 @@
   flex-direction: column;
   gap: 14px;
   padding: 12px 8px;
-  background: rgba(18, 21, 19, 0.72);
+  background: rgba(18, 21, 19, 0.74);
   border: 1px solid rgba(243, 240, 233, 0.14);
   backdrop-filter: blur(8px);
 }
@@ -89,7 +127,42 @@ code {
   word-break: break-word;
 }
 
-/* 3. Scroll-Reveal Choreography (Restrained Cinema Dissolve — ONLY for explicit narrative beats) */
+/* Tactile Cinema Viewfinder Crop Corners on Hover */
+.vf-frame {
+  position: relative;
+}
+.vf-frame::before,
+.vf-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-expo), transform 280ms var(--ease-expo);
+}
+.vf-frame::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1.5px solid var(--paper);
+  border-left: 1.5px solid var(--paper);
+  transform: translate(-4px, -4px);
+}
+.vf-frame::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1.5px solid var(--terracotta-hi);
+  border-right: 1.5px solid var(--terracotta-hi);
+  transform: translate(4px, 4px);
+}
+.vf-frame:hover::before,
+.vf-frame:hover::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* 3. Scroll-Reveal Choreography */
 [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
@@ -100,7 +173,165 @@ code {
   transform: translateY(0);
 }
 
-/* 4. Sticky Scrollytelling Cinema Stage (ACT 02: How an AI Film Director Works) */
+/* 4. Interactive Draggable Before/After Curtain Wipe (4K Day <-> Night Relighting) */
+.wipe-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0A0C0B;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+.wipe-stage--fill {
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+.wipe-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.wipe-before-wrap {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--wipe, 52%)) 0 0);
+  will-change: clip-path;
+}
+.wipe-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--wipe, 52%);
+  width: 2px;
+  background: var(--terracotta-hi);
+  transform: translateX(-1px);
+  pointer-events: none;
+  z-index: 5;
+}
+.wipe-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  background: rgba(18, 21, 19, 0.92);
+  border: 1.5px solid var(--terracotta-hi);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: -0.05em;
+}
+.wipe-tag {
+  position: absolute;
+  top: 12px;
+  z-index: 4;
+  padding: 5px 10px;
+  background: rgba(18, 21, 19, 0.84);
+  border: 1px solid rgba(243, 240, 233, 0.2);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+.wipe-tag--l { left: 12px; }
+.wipe-tag--r { right: 12px; border-color: rgba(200, 127, 103, 0.45); color: var(--terracotta-hi); }
+.wipe-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 6;
+  margin: 0;
+}
+
+/* 5. Scroll-Driven Horizontal 35mm Cinema Contact Strip */
+.filmstrip-band {
+  background: #0D0F0E;
+  border-top: 1px solid var(--rule-dark);
+  border-bottom: 1px solid var(--rule-dark);
+  padding: 36px 0 42px;
+  overflow: hidden;
+  color: var(--paper);
+}
+.filmstrip-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.sprockets {
+  height: 14px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 12px,
+    rgba(243, 240, 233, 0.16) 12px,
+    rgba(243, 240, 233, 0.16) 24px,
+    transparent 24px,
+    transparent 38px
+  );
+  border-top: 1px solid rgba(243, 240, 233, 0.08);
+  border-bottom: 1px solid rgba(243, 240, 233, 0.08);
+}
+.filmstrip-viewport {
+  overflow: hidden;
+  padding: 14px 0;
+}
+.filmstrip-track {
+  display: flex;
+  gap: 16px;
+  padding: 0 24px;
+  will-change: transform;
+  width: max-content;
+}
+.strip-cell {
+  width: 280px;
+  flex-shrink: 0;
+  border: 1px solid rgba(243, 240, 233, 0.16);
+  background: #141816;
+  cursor: zoom-in;
+  transition: border-color var(--t-fast) var(--ease-expo), transform 320ms var(--ease-expo);
+}
+.strip-cell:hover {
+  border-color: var(--terracotta-hi);
+  transform: translateY(-3px);
+}
+.strip-cell img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.strip-cell-cap {
+  padding: 9px 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--stone);
+}
+.strip-cell-cap strong { color: var(--paper); font-weight: 500; }
+
+/* 6. Sticky Scrollytelling Cinema Stage (ACT 02: How an AI Film Director Works) */
 .scrolly-band {
   background: var(--charcoal-deep);
   color: var(--paper);
@@ -128,8 +359,8 @@ code {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.035);
-  transition: opacity 560ms var(--ease-expo), transform 760ms var(--ease-expo);
+  transform: scale(1.03);
+  transition: opacity 520ms var(--ease-expo), transform 720ms var(--ease-expo);
   pointer-events: none;
 }
 .scrolly-plate.active {
@@ -137,12 +368,11 @@ code {
   transform: scale(1);
   pointer-events: auto;
 }
-.scrolly-plate img {
+.scrolly-plate > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-/* Dual 9:16 Cinema Frame inside 16:10.5 Sticky Stage (Honors vertical aspect without distortion) */
 .scrolly-dual-vertical {
   width: 100%;
   height: 100%;
@@ -163,7 +393,7 @@ code {
   object-fit: cover;
 }
 .scrolly-dual-meta {
-  padding: 26px 24px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -184,7 +414,7 @@ code {
 .scrolly-code-card {
   width: 100%;
   height: 100%;
-  padding: 28px;
+  padding: 26px;
   background: #0D100E;
   display: flex;
   flex-direction: column;
@@ -193,24 +423,24 @@ code {
 .scrolly-code-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 14px;
+  gap: 12px;
+  margin-top: 12px;
 }
 .scrolly-code-box {
   border: 1px solid var(--rule-dark);
   background: rgba(28, 32, 30, 0.55);
-  padding: 14px;
+  padding: 13px;
 }
 .scrolly-code-box .t {
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.11em;
   color: var(--terracotta-hi);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 .scrolly-code-box p {
   font-size: 12px;
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--ink-dark-2);
 }
 .scrolly-stage-hud {
@@ -312,19 +542,45 @@ code {
   font-family: var(--mono);
 }
 
-/* 5. Interactive Multi-Agent & Dual-Skill Workflow Visualizer */
+/* 7. Interactive Multi-Agent Command Deck (3 Tabs: Live Graph | Codex x Antigravity | V1->V2->V3 Evolution) */
 .agent-viz-wrap {
   background: var(--charcoal-deep);
   border: 1px solid var(--rule-dark-hi);
   color: var(--paper);
 }
+.deck-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--rule-dark);
+  background: #101311;
+  overflow-x: auto;
+}
+.deck-tab {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 15px 22px;
+  color: var(--stone);
+  border-right: 1px solid var(--rule-dark);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast);
+}
+.deck-tab:hover { color: var(--paper); background: rgba(243, 240, 233, 0.03); }
+.deck-tab.active {
+  color: var(--paper);
+  background: #161A18;
+  border-bottom-color: var(--terracotta-hi);
+}
+.deck-pane { display: none; }
+.deck-pane.active { display: block; }
+
 .agent-viz-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-  padding: 18px 24px;
+  padding: 16px 24px;
   border-bottom: 1px solid var(--rule-dark);
   background: #141816;
 }
@@ -336,9 +592,9 @@ code {
 .viz-filter-btn {
   font-family: var(--mono);
   font-size: 10px;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 8px 14px;
+  padding: 8px 13px;
   border: 1px solid var(--rule-dark-hi);
   color: var(--ink-dark-2);
   transition: background var(--t-fast) var(--ease-expo), color var(--t-fast) var(--ease-expo), border-color var(--t-fast) var(--ease-expo);
@@ -396,9 +652,7 @@ code {
   stroke-width: 2;
   opacity: 1;
 }
-.viz-edge.is-dimmed {
-  opacity: 0.16;
-}
+.viz-edge.is-dimmed { opacity: 0.16; }
 .viz-pulse {
   fill: none;
   stroke: #F3F0E9;
@@ -415,109 +669,56 @@ code {
   from { stroke-dashoffset: 116; }
   to { stroke-dashoffset: 0; }
 }
-.viz-node {
-  cursor: pointer;
-  transition: opacity 240ms var(--ease-expo);
-}
-.viz-node.is-dimmed {
-  opacity: 0.24;
-}
+.viz-node { cursor: pointer; transition: opacity 240ms var(--ease-expo); }
+.viz-node.is-dimmed { opacity: 0.24; }
 .viz-node-rect {
   fill: #181C1A;
   stroke: rgba(243, 240, 233, 0.28);
   stroke-width: 1;
   transition: fill 200ms var(--ease-expo), stroke 200ms var(--ease-expo);
 }
-.viz-node--flagship .viz-node-rect {
-  fill: #211917;
-  stroke: #C87F67;
-  stroke-width: 1.4;
-}
-.viz-node--l0 .viz-node-rect {
-  fill: #131817;
-  stroke: rgba(243, 240, 233, 0.42);
-  stroke-dasharray: 3 2;
-}
+.viz-node--flagship .viz-node-rect { fill: #211917; stroke: #C87F67; stroke-width: 1.4; }
+.viz-node--l0 .viz-node-rect { fill: #131817; stroke: rgba(243, 240, 233, 0.42); stroke-dasharray: 3 2; }
 .viz-node:hover .viz-node-rect,
-.viz-node.is-selected .viz-node-rect {
-  fill: #2A201D;
-  stroke: #F3F0E9;
-  stroke-width: 1.8;
-}
-.viz-node-badge {
-  font-family: var(--mono);
-  font-size: 9px;
-  fill: #C87F67;
-  letter-spacing: 0.1em;
-}
-.viz-node-title {
-  font-family: var(--serif-zh);
-  font-size: 12.5px;
-  font-weight: 600;
-  fill: #F3F0E9;
-}
-.viz-node-sub {
-  font-family: var(--mono);
-  font-size: 8.5px;
-  fill: #99958C;
-}
+.viz-node.is-selected .viz-node-rect { fill: #2A201D; stroke: #F3F0E9; stroke-width: 1.8; }
+.viz-node-badge { font-family: var(--mono); font-size: 9px; fill: #C87F67; letter-spacing: 0.1em; }
+.viz-node-title { font-family: var(--serif-zh); font-size: 12.5px; font-weight: 600; fill: #F3F0E9; }
+.viz-node-sub { font-family: var(--mono); font-size: 8.5px; fill: #99958C; }
 
-/* Right Node Inspector Drawer */
+/* Right Node Inspector */
 .agent-viz-inspector {
   padding: 24px;
   background: #161A18;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
 }
+.inspector-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .inspector-tier {
   display: inline-block;
   font-family: var(--mono);
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   color: var(--terracotta-hi);
   border: 1px solid var(--terracotta-hi);
   padding: 3px 8px;
-  margin-bottom: 12px;
 }
-.inspector-name {
-  font-family: var(--serif-zh);
-  font-size: 24px;
-  line-height: 1.25;
-  color: var(--paper);
-  margin-bottom: 4px;
-}
-.inspector-code {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--stone);
-  margin-bottom: 14px;
-}
-.inspector-desc {
-  font-size: 14px;
-  line-height: 1.78;
-  color: var(--ink-dark-2);
-  margin-bottom: 16px;
-}
-.inspector-io {
-  border-top: 1px solid var(--rule-dark);
-}
-.inspector-row {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--rule-dark);
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--ink-dark-2);
-}
-.inspector-row strong {
-  display: block;
+.inspector-engine {
+  display: inline-block;
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.11em;
-  color: var(--stone);
-  margin-bottom: 3px;
+  color: var(--paper);
+  border: 1px solid rgba(243, 240, 233, 0.34);
+  padding: 3px 8px;
 }
+.inspector-name { font-family: var(--serif-zh); font-size: 24px; line-height: 1.25; color: var(--paper); margin-bottom: 4px; }
+.inspector-code { font-family: var(--mono); font-size: 11px; color: var(--stone); margin-bottom: 12px; }
+.inspector-desc { font-size: 14px; line-height: 1.78; color: var(--ink-dark-2); margin-bottom: 14px; }
+.inspector-io { border-top: 1px solid var(--rule-dark); }
+.inspector-row { padding: 10px 0; border-bottom: 1px solid var(--rule-dark); font-size: 13px; line-height: 1.65; color: var(--ink-dark-2); }
+.inspector-row strong { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.11em; color: var(--stone); margin-bottom: 3px; }
 .inspector-cmd {
   font-family: var(--mono);
   font-size: 11px;
@@ -530,6 +731,119 @@ code {
   white-space: pre-wrap;
   word-break: break-all;
 }
+
+/* Tab 02: Codex x Antigravity Platform Output Board */
+.platform-board {
+  padding: 28px 24px;
+  background: #111412;
+}
+.platform-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.plat-col {
+  border: 1px solid var(--rule-dark-hi);
+  background: #171B19;
+  padding: 24px;
+}
+.plat-col--ag { border-top: 2px solid var(--terracotta-hi); }
+.plat-col--cx { border-top: 2px solid var(--paper); }
+.plat-col h3 { font-family: var(--serif-zh); font-size: 22px; color: var(--paper); margin: 8px 0 6px; }
+.plat-list { list-style: none; margin-top: 16px; border-top: 1px solid var(--rule-dark); }
+.plat-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-dark);
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--ink-dark-2);
+}
+.plat-list li strong { color: var(--paper); display: block; margin-bottom: 3px; font-weight: 600; }
+.fusion-banner {
+  border: 1px solid var(--terracotta-hi);
+  background: rgba(139, 77, 59, 0.12);
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.5fr;
+  gap: 24px;
+  align-items: center;
+}
+
+/* Tab 03: Agent Evolution V1 -> V2 -> V3 Latest + Real Optimization Cases */
+.evo-board {
+  padding: 28px 24px;
+  background: #111412;
+}
+.evo-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.evo-step-btn {
+  text-align: left;
+  padding: 18px 18px;
+  border: 1px solid var(--rule-dark-hi);
+  background: #161A18;
+  color: var(--ink-dark-2);
+  transition: all var(--t-fast) var(--ease-expo);
+}
+.evo-step-btn:hover,
+.evo-step-btn.active {
+  background: #221B19;
+  border-color: var(--terracotta-hi);
+  color: var(--paper);
+}
+.evo-step-btn .ver { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--terracotta-hi); display: block; margin-bottom: 6px; }
+.evo-step-btn .nm { font-family: var(--serif-zh); font-size: 17px; color: var(--paper); display: block; margin-bottom: 4px; }
+.evo-step-btn .tag { font-size: 12px; color: var(--stone); }
+
+.evo-detail-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  border: 1px solid var(--rule-dark-hi);
+  background: #161A18;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.evo-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.evo-metric-box {
+  border: 1px solid var(--rule-dark);
+  background: #101311;
+  padding: 12px;
+}
+.evo-metric-box .mv { font-family: var(--serif-en); font-size: 22px; color: var(--terracotta-hi); line-height: 1.1; }
+.evo-metric-box .mk { font-family: var(--mono); font-size: 9.5px; color: var(--stone); margin-top: 4px; }
+
+.evo-cases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.evo-case-card {
+  border: 1px solid var(--rule-dark);
+  border-top: 2px solid var(--terracotta-hi);
+  background: #151917;
+  padding: 18px;
+}
+.evo-case-card h4 { font-family: var(--serif-zh); font-size: 16px; color: var(--paper); margin: 6px 0 8px; }
+.evo-case-card p { font-size: 13px; line-height: 1.72; color: var(--ink-dark-2); }
+.evo-case-delta {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-dark);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--terracotta-hi);
+}
+
 .agent-viz-legend {
   display: flex;
   justify-content: space-between;
@@ -545,56 +859,32 @@ code {
   color: var(--stone);
 }
 
-/* 6. Responsive Adjustments */
+/* 8. Responsive Adjustments */
 @media (max-width: 1260px) {
   .chapter-rail { display: none; }
 }
 @media (max-width: 980px) {
-  .scrolly-layout {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .scrolly-stage-col {
-    position: relative;
-    top: 0;
-  }
-  .scrolly-step {
-    min-height: auto;
-    opacity: 1;
-  }
-  .agent-viz-body {
-    grid-template-columns: 1fr;
-  }
-  .agent-viz-canvas-pane {
-    border-right: none;
-    border-bottom: 1px solid var(--rule-dark);
-  }
+  .scrolly-layout,
+  .agent-viz-body,
+  .platform-cols,
+  .fusion-banner,
+  .evo-detail-grid { grid-template-columns: 1fr; }
+  .scrolly-stage-col { position: relative; top: 0; }
+  .scrolly-step { min-height: auto; opacity: 1; }
+  .agent-viz-canvas-pane { border-right: none; border-bottom: 1px solid var(--rule-dark); }
+  .evo-stepper, .evo-cases-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
-  .scrolly-dual-vertical {
-    grid-template-columns: 1fr;
-  }
-  .scrolly-dual-video-box {
-    border-right: none;
-    border-bottom: 1px solid var(--rule-dark);
-    aspect-ratio: 16 / 10;
-  }
-  .scrolly-viewport {
-    aspect-ratio: auto;
-    min-height: 260px;
-  }
-  .scrolly-plate {
-    position: relative;
-    display: none;
-  }
-  .scrolly-plate.active {
-    display: block;
-  }
-  .scrolly-code-grid {
-    grid-template-columns: 1fr;
-  }
+  .tc-hud { display: none; }
+  .scrolly-dual-vertical { grid-template-columns: 1fr; }
+  .scrolly-dual-video-box { border-right: none; border-bottom: 1px solid var(--rule-dark); aspect-ratio: 16 / 10; }
+  .scrolly-viewport { aspect-ratio: auto; min-height: 260px; }
+  .scrolly-plate { position: relative; display: none; }
+  .scrolly-plate.active { display: block; }
+  .scrolly-code-grid, .evo-metrics { grid-template-columns: 1fr; }
+  .strip-cell { width: 220px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .viz-pulse { animation: none; }
+  .viz-pulse, .tc-rec-dot { animation: none; }
   [data-reveal] { opacity: 1; transform: none; }
 }

@@ -1,17 +1,35 @@
-/* CECIL ZHAO V3.0 — Scroll-Narrative Controller (Progress Rail, Chapter Spy, Sticky Stage & Auto-Pause Video) */
+/* CECIL ZHAO V3.2 — Playful Cinema Scroll-Narrative Controller
+ * Features: 24fps SMPTE Timecode HUD, Top Film-Reel Progress, Compact Chapter Rail,
+ * Sticky Scrollytelling Stage, Horizontal Scroll-Linked 35mm Contact Strip & Draggable Wipe Sliders.
+ */
 (function () {
   const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function initScrollProgress() {
+  function formatSMPTE(ratio) {
+    // Map full page scroll (0..1) to a crisp 03:24:00 (204s @ 24fps) cinema reel timecode
+    const totalFrames = Math.round(ratio * 204 * 24);
+    const ff = totalFrames % 24;
+    const totalSec = Math.floor(totalFrames / 24);
+    const ss = totalSec % 60;
+    const mm = Math.floor(totalSec / 60) % 60;
+    const pad = n => String(n).padStart(2, "0");
+    return `00:${pad(mm)}:${pad(ss)}:${pad(ff)}`;
+  }
+
+  function initScrollProgressAndTimecode() {
     const bar = document.getElementById("reel-progress-bar");
-    if (!bar) return;
+    const tcVal = document.getElementById("tc-smpte-val");
+    const tcHud = document.querySelector(".tc-hud");
+    if (!bar && !tcVal) return;
     let ticking = false;
     function update() {
       ticking = false;
       const doc = document.documentElement;
       const max = Math.max(1, doc.scrollHeight - window.innerHeight);
       const ratio = Math.min(1, Math.max(0, window.scrollY / max));
-      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      if (bar) bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      if (tcVal) tcVal.textContent = formatSMPTE(ratio);
+      if (tcHud) tcHud.classList.toggle("is-visible", window.scrollY > 180);
     }
     window.addEventListener("scroll", () => {
       if (!ticking) {
@@ -24,9 +42,10 @@
 
   function initChapterRail() {
     const railLinks = Array.from(document.querySelectorAll(".chapter-rail a[href^='#']"));
+    const tcAct = document.getElementById("tc-act-label");
     if (!railLinks.length) return;
     const sections = railLinks
-      .map(a => ({ a, el: document.querySelector(a.getAttribute("href")) }))
+      .map(a => ({ a, el: document.querySelector(a.getAttribute("href")), label: a.textContent.trim() }))
       .filter(x => x.el);
 
     if (!("IntersectionObserver" in window)) return;
@@ -35,6 +54,8 @@
         if (entry.isIntersecting) {
           const id = "#" + entry.target.id;
           railLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+          const hit = sections.find(s => s.a.getAttribute("href") === id);
+          if (tcAct && hit) tcAct.textContent = hit.label;
         }
       });
     }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
@@ -56,7 +77,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
     els.forEach(el => io.observe(el));
   }
 
@@ -92,14 +113,12 @@
         if (hudLabel && st.dataset.label) hudLabel.textContent = st.dataset.label;
       }
 
-      // Click support on steps & HUD dots
       steps.forEach((s, i) => s.addEventListener("click", () => activate(i)));
       dots.forEach((d, i) => d.addEventListener("click", () => {
         activate(i);
         steps[i].scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "center" });
       }));
 
-      // Scroll-driven activation via IntersectionObserver
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
@@ -111,7 +130,6 @@
         }, { rootMargin: "-38% 0px -42% 0px", threshold: 0 });
         steps.forEach(s => io.observe(s));
 
-        // Auto-pause sticky stage video whenever entire scrolly section leaves viewport
         const secIO = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (!entry.isIntersecting) {
@@ -128,21 +146,49 @@
     });
   }
 
-  function initAmbientVideos() {
-    // Pause any autoplaying ambient video when offscreen (Rule: strict media performance budget)
-    const vids = Array.from(document.querySelectorAll("video[data-ambient-video]"));
-    if (!vids.length || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const v = entry.target;
-        if (entry.isIntersecting && !prefersReduced) {
-          v.play().catch(() => {});
-        } else {
-          v.pause();
-        }
+  function initHorizontalFilmstrip() {
+    if (prefersReduced) return;
+    const bands = Array.from(document.querySelectorAll("[data-filmstrip-band]"));
+    if (!bands.length) return;
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const vh = window.innerHeight;
+      bands.forEach(band => {
+        const track = band.querySelector("[data-filmstrip-track]");
+        const vp = band.querySelector(".filmstrip-viewport");
+        if (!track || !vp) return;
+        const rect = band.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > vh + 120) return;
+        const startY = vh * 0.82;
+        const span = Math.max(1, startY + rect.height * 0.65);
+        const progress = Math.min(1, Math.max(0, (startY - rect.top) / span));
+        const maxShift = Math.max(0, track.scrollWidth - vp.clientWidth);
+        const shift = -progress * maxShift;
+        track.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
       });
-    }, { threshold: 0.15 });
-    vids.forEach(v => io.observe(v));
+    }
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
+
+  function initCompareSliders() {
+    document.querySelectorAll("[data-wipe-slider]").forEach(stage => {
+      const range = stage.querySelector(".wipe-range");
+      if (!range) return;
+      function setVal(v) {
+        const clamped = Math.min(96, Math.max(4, Number(v)));
+        stage.style.setProperty("--wipe", clamped + "%");
+      }
+      range.addEventListener("input", () => setVal(range.value));
+      setVal(range.value || 52);
+    });
   }
 
   function initHeroParallax() {
@@ -168,11 +214,12 @@
 
   window.CecilScrolly = {
     initAll() {
-      initScrollProgress();
+      initScrollProgressAndTimecode();
       initChapterRail();
       initReveals();
       initStickyScrolly();
-      initAmbientVideos();
+      initHorizontalFilmstrip();
+      initCompareSliders();
       initHeroParallax();
     }
   };

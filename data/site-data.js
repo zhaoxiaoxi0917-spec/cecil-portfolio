@@ -179,39 +179,46 @@ window.CECIL_SITE = {
       id: "one-more-tomorrow",
       num: "01",
       title: "One More Tomorrow",
-      titleZh: "再多一个明天 · 精品现实主义电影级短剧（EP02–10）",
+      titleZh: "再多一个明天 · 精品现实主义电影级短剧（6 段高光成片全收）",
       year: "2026",
       type: "海外 AI 短剧",
-      format: "9:16 竖屏 · EP10 完整成片 80s + EP02 雨夜实测",
+      format: "9:16 竖屏 · EP10 完整成片 80s + 5 段精选经典片段",
       aspect: "9:16",
       role: "独立 AI 导演 / 动机布光设计 / 全流程剪辑交付",
       roleFilter: "AI 导演",
-      nature: "精品成片（完整剪辑版 + 动机光影标杆）",
+      nature: "精品全片 + 6 段高光实片（动机光影标杆）",
       featured: true,
-      poster: "assets/stills/omt-ep02-s01-poster.jpg",
+      poster: "assets/stills/omt-ep10-s01-poster.jpg",
       gallery: [
-        { src: "assets/stills/omt-ep02-window.jpg", caption: "EP02-S01 成片抽帧 · 波士顿雨夜落地窗剪影双人侧脸张力" },
-        { src: "assets/stills/omt-ep10-dist-poster.jpg", caption: "EP10 精剪成片抽帧 · 童年深木走廊窄缝暖橙光与儿童低视点" },
-        { src: "assets/stills/omt-ep10-dawn.jpg", caption: "EP10 精剪成片抽帧 · 清晨冷白逆光窗畔情绪宣泄" },
-        { src: "assets/visual-studies/scene-omt-rain-hotel.jpg", caption: "手搓场景锚点 · EP02 波士顿酒店客房夜间雨天（16:9 母图）" },
-        { src: "assets/visual-studies/scene-omt-dusk-bench.jpg", caption: "手搓场景锚点 · EP08 街边长椅区傍晚湿润街灯（16:9 母图）" },
+        { src: "assets/stills/omt-ep10-s01-poster.jpg", caption: "EP10-S01 小男孩走廊戏 · 门缝 3200K 暖橙光与克制泪光表演" },
+        { src: "assets/stills/omt-ep10-boy-corridor.jpg", caption: "EP10-S01 儿童低视点 · 抱膝缩于深木旧走廊暗部" },
+        { src: "assets/stills/omt-ep10-dawn.jpg", caption: "EP10 精剪成片 · 清晨冷白逆光窗畔情绪宣泄" },
+        { src: "assets/stills/omt-ep02-window.jpg", caption: "EP02-S01 波士顿雨夜落地窗剪影双人侧脸张力" },
+        { src: "assets/stills/omt-ep04-bridge.jpg", caption: "EP04-S01 查尔斯河步行桥全景 · 城市水岸纵深调度" },
+        { src: "assets/visual-studies/scene-omt-rain-hotel.jpg", caption: "手搓场景锚点 · EP02 波士顿雨夜酒店客房（16:9 母图）" },
+        { src: "assets/visual-studies/scene-omt-dusk-bench.jpg", caption: "手搓场景锚点 · EP08 街边长椅傍晚暖金路灯（16:9 母图）" },
         { src: "assets/visual-studies/scene-omt-boston-bar.jpg", caption: "手搓场景锚点 · EP05 波士顿深木酒吧夜间暖光源（16:9 母图）" }
       ],
       videos: [
-        { label: "EP10 完整精剪版 Distribution（80s · 英文字幕）", src: "assets/videos/omt-ep10-dist.mp4", poster: "assets/stills/omt-ep10-dist-poster.jpg" },
-        { label: "EP02-S01 雨夜酒店情感戏实片（30s）", src: "assets/videos/omt-ep02-s01.mp4", poster: "assets/stills/omt-ep02-s01-poster.jpg" }
+        { label: "EP10 完整精剪成片 Distribution（80s · 英文字幕）", src: "assets/videos/omt-ep10-dist.mp4", poster: "assets/stills/omt-ep10-dist-poster.jpg" },
+        { label: "EP10-S01 小男孩深木走廊单段（30s · 门缝暖光）", src: "assets/videos/omt-ep10-s01.mp4", poster: "assets/stills/omt-ep10-s01-poster.jpg" },
+        { label: "EP10-S02 夜转晨旧公寓单段（30s · 定版）", src: "assets/videos/omt-ep10-s02.mp4", poster: "assets/stills/omt-ep10-s02-poster.jpg" },
+        { label: "EP06-S03 暗门藏身与楼梯悬疑（30s · 1080p 超分）", src: "assets/videos/omt-ep06-s03.mp4", poster: "assets/stills/omt-ep06-s03-poster.jpg" },
+        { label: "EP04-S01 查尔斯河步行桥日景重逢（30s）", src: "assets/videos/omt-ep04-s01.mp4", poster: "assets/stills/omt-ep04-s01-poster.jpg" },
+        { label: "EP02-S01 波士顿雨夜酒店剪影戏（30s）", src: "assets/videos/omt-ep02-s01.mp4", poster: "assets/stills/omt-ep02-s01-poster.jpg" }
       ],
-      summary: "被沉淀为《1-zxx-director-oc V3.0》核心动态布光教学案例的精品现实主义短剧：以波士顿雨夜剪影、窄门缝 3200K 暖橙光差与清晨逆光窗景，彻底破除 AI 短剧“均匀惨白平光”，并交付完整 80 秒精剪配音成片。",
+      summary: "代表作级精品现实主义短剧：完整收录 EP10 80 秒精剪配音成片、EP10-S01 小男孩深木走廊、EP10-S02 夜转晨旧公寓、EP06-S03 暗门藏身超分版、EP04-S01 查尔斯河桥与 EP02-S01 雨夜剪影共 6 段高光实片，同步沉淀为 1-zxx-director-oc V3.0 动态实光教案。",
       sections: {
-        opening: "《One More Tomorrow》第 2–10 集精品现实主义制作归档（本地沉淀 61 段实测视频、73 张手搓场景与人设母图及 EP10 完整 80 秒精剪成片 Distribution.mp4）。本剧同步作为《1-zxx-director-oc V3.0》核心专题 omt（夜至晨、主观回声与实景光差）的实战原型。",
-        scriptNarrative: "跨越伦敦与波士顿的家庭伤痛与克制重逢。第 10 集以成年 Evan 的梦境回溯切入：深木旧走廊尽头半掩的卧室门后传来压抑争吵，7 岁男孩站在门外承接整段无形创伤，随后转入清晨冷白旧公寓里的真实情绪释怀。",
-        directorStatement: "情绪不是靠“演员用力哭喊”演出来的，而是靠光线边界和视点克制压出来的：前 8 秒机位死守门外低视点，只让 3200K 暖橙光从门底窄缝渗进 2700K 暗走廊，争执全部留给画外音；门打开的那一刻，真实光影分界就是心理防线崩塌的瞬间。",
-        visualAesthetics: "A24 独立现实主义电影质感。严格执行物理实光动机——雨夜落地窗蓝灰冷逆光、旧宅老式吸顶灯 2700K 低照度、卧室门缝 3200K 暖光溢出、清晨逆光冷白窗边。全员保留自然哑光肌理与真实暗部密度，绝不自动提亮人脸。",
-        visualAssets: "全剧统筹 29 张手搓 16:9 场景母图（波士顿雨夜酒店、查尔斯河步行桥、纪念厅、街边傍晚长椅、老木走廊与旧公寓日夜状态），建立人物跨年龄段（童年 Young Evan 与成年 Evan）与湿润衣领、枯叶等微细节状态锚点。",
+        opening: "《One More Tomorrow》第 2–10 集精品现实主义全流程代表作（本地沉淀 61 段视频、73 张手搓场景与人设母图及 EP10 完整 80 秒精剪成片 Distribution.mp4）。本页精选 6 段最具代表性的高光片段供在线连续放映。",
+        scriptNarrative: "横跨伦敦与波士顿的家庭创伤与克制重逢。EP10 开篇以 7 岁男孩 Young Evan 缩在旧木走廊门外听见父母争吵切入，门缝漏出的 3200K 暖橙光与门内压抑哭喊构成极强情感穿透力，随后自然切入夜转晨的成年救赎。",
+        directorStatement: "情绪不是靠“演员用力哭喊”演出来的，而是靠光线边界和儿童低视点压出来的：EP10-S01 前 8 秒死守门外低机位，争执全交画外同期声；门扇开启、暖光扫过地板的那一瞬，心理防线随之崩塌。",
+        visualAesthetics: "A24 独立现实主义电影质感。严格执行物理实光动机——雨夜落地窗冷蓝逆光、老宅走廊 2700K 低照度、卧室门缝 3200K 暖光溢出、查尔斯河自然日景天光与清晨冷白窗畔逆光；全员哑光自然肤质，零 AI 塑料感。",
+        visualAssets: "统筹 29 张手搓 16:9 场景母图（波士顿雨夜酒店、查尔斯河步行桥、纪念厅、街边傍晚长椅、老木走廊与旧公寓日夜状态），精准锁定童年与成年跨年龄人设连续性。",
         shots: [
-          { no: "EP10-开场", tc: "0.00–8.00s", size: "儿童低视点纵深", focal: "35mm", motion: "门外克制静止", action: "Young Evan 独立深木旧走廊中段，尽头暗门门缝漏出细窄暖橙室内光；门内争执纯以画外声铺陈。", sound: "卧室门后压抑争执画外声 + 老木走廊低沉室温" },
-          { no: "EP10-爆发", tc: "18.00–26.00s", size: "单人情绪近景", focal: "75mm", motion: "稳态直面微颤", action: "门扇敞开后暖光扫入走廊，男孩含泪紧咬唇线压抑颤抖，不靠大动作抢戏。", sound: "同期英语台词 + 克制呼吸停顿" },
-          { no: "EP10-晨光", tc: "52.00–65.00s", size: "逆光窗畔双人", focal: "50mm", motion: "缓息收束", action: "旧公寓晨光从高窗切入，在肩背与发丝拉出冷白轮廓，暗部保留真实低反差层次。", sound: "柔和室内环境声与轻声安抚" }
+          { no: "EP10-S01", tc: "0.00–30.00s", size: "儿童低视点 + 门缝光差", focal: "35mm → 75mm", motion: "门外克制静止", action: "Young Evan 缩在深木旧走廊门外听见争执，卧室门开启后暖橙光扫入，男孩含泪紧咬唇线压抑颤抖。", sound: "门后压抑争执画外声 + 同期英语哭腔台词" },
+          { no: "EP10-S02", tc: "0.00–30.00s", size: "夜转晨光色过渡", focal: "50mm", motion: "暗调门廊接晨光厨房", action: "从深夜蓝黑走廊无缝过渡至清晨自然日光格子砖旧厨房，完成时间流逝与情绪落定。", sound: "寂静夜色室温切换清晨柔和环境音" },
+          { no: "EP06-S03", tc: "0.00–30.00s", size: "门缝夹角藏身特写", focal: "65mm", motion: "1080p 暗部层次控光", action: "母女屏息藏身狭窄漆黑门缝后，脚步声沿木楼梯逼近，压迫感拉满。", sound: "压低呼吸 + 沉重木梯脚步声" },
+          { no: "EP04-S01", tc: "0.00–30.00s", size: "查尔斯河桥大纵深日景", focal: "35mm → 85mm", motion: "自然日光人景合一", action: "波士顿河岸天际线大远景建立，衔接奔跑追逐与蓝天下极清澈单人特写。", sound: "微风河岸环境声 + 急促脚步" }
         ],
         promptTitle: "真实分镜原稿节选 · EP10-S01（动态实光与儿童视点控制）",
         promptRaw: `EP10-S01｜《One More Tomorrow》第10集第1段
@@ -219,137 +226,141 @@ window.CECIL_SITE = {
 狭长的深木旧走廊，墙面具有自然老化痕迹，深棕木地板保留长期使用形成的细微磨损。走廊正尽头为深色镶板卧室门，开场保持关闭，门底及右侧门缝透出细窄的暖橙色室内光。
 走廊顶部2700K老式吸顶灯提供低亮度照明，尽头卧室内部3200K暖橙色灯光与走廊形成自然亮度差。
 开场前8秒，摄影始终停留在卧室外侧，以Young Evan为视觉中心。卧室内部的家庭争执通过画外同期声音表现，不直接展示门内发生的肢体冲突。卧室门打开后，真实室内暖光自然进入走廊，在地板与墙面形成清楚的光影分界。`,
-        repairRecord: "针对早期参考测试中过强的橙色逆光、冗长走廊空镜与儿童人设漂移，独立重写全套镜头节奏与实体光路，并将复盘经验沉淀入 1-zxx-director-oc V3.0 的 11_omt_ep10_lighting_case.md。",
-        results: "成功交付 EP10 完整 80 秒英文字幕成片（Distribution.mp4）与 61 段跨集视频，确立了精品现实主义 AI 短剧的实光标杆。"
+        repairRecord: "历经多版人设与光影比选（锁定 10/2 要这一版 与 6/3 1080p 超分版），将全部夜转晨实光经验写入 1-zxx-director-oc V3.0 的 11_omt_ep10_lighting_case.md。",
+        results: "完整交付 80 秒 EP10 精剪成片（Distribution.mp4）与 61 段跨集高完成度视频，树立 AI 现实主义短剧电影感标杆。"
       }
     },
     {
-      id: "my-wolf-king",
+      id: "campus-kings-ep05",
       num: "02",
-      title: "My Wolf King Has Morning Sickness",
-      titleZh: "黑石王宫奇幻篇 · 古典油画实光与五段式电影直写（EP11–16）",
+      title: "After He Cheated, Spoiled by Four Campus Kings",
+      titleZh: "团宠小妹 · EP05 私人直升机航拍与超跑展厅创意转场",
       year: "2026",
       type: "海外 AI 短剧",
-      format: "9:16 竖屏 · EP11–16 · 32 段 1080p 超分成片",
+      format: "9:16 竖屏 · EP05 3 段 1080p 超分转场与直升机高燃名场面",
       aspect: "9:16",
-      role: "独立 AI 导演 / 电影直写试验 / 1080p 成片交付",
+      role: "独立 AI 导演 / 高概念转场调度 / 1080p 超分交付",
       roleFilter: "AI 导演",
-      nature: "32 段 1080p 超分成片 + 油画实光美学",
+      nature: "3 段 1080p 超分成片（直升机与创意转场代表作）",
       featured: true,
-      poster: "assets/stills/wolf-ep11-s01-poster.jpg",
+      poster: "assets/stills/ck-ep05-heli-manor.jpg",
       gallery: [
-        { src: "assets/stills/wolf-ep11-s01-poster.jpg", caption: "EP11-S01 1080p 成片抽帧 · 维米尔式桌面油灯暖光与石门冷蓝夜色对照" },
-        { src: "assets/stills/wolf-ep15-s02-poster.jpg", caption: "EP15-S02 1080p 成片抽帧 · 宫廷裁缝工坊高拱铅窗侧逆自然天光" },
-        { src: "assets/stills/wolf-ep12-hall.jpg", caption: "EP12-S01 1080p 成片抽帧 · 黑石走廊冷峻逆光人物特写" },
-        { src: "assets/visual-studies/scene-wolf-palace.jpg", caption: "手搓场景锚点 · 黑石王宫狼王书房（16:9 哥特石砌建筑光影）" },
-        { src: "assets/visual-studies/scene-wolf-tailor.jpg", caption: "手搓场景锚点 · 宫廷裁缝工坊白天（16:9 长纵深木案与拱门）" },
-        { src: "assets/visual-studies/scene-wolf-council.jpg", caption: "手搓场景锚点 · 黑石王宫议事厅（16:9 宏大石柱与长桌透视）" }
+        { src: "assets/stills/ck-ep05-heli-skyline.jpg", caption: "EP05-S02A 1080p 成片抽帧 · 黑色私人直升机掠过璀璨城市夜空航拍转场" },
+        { src: "assets/stills/ck-ep05-heli-manor.jpg", caption: "EP05-S02B 1080p 成片抽帧 · 私人直升机稳降 Hawthorne 庄园夜间停机坪" },
+        { src: "assets/stills/ck-ep05-four-kings.jpg", caption: "EP05-S02B 1080p 成片抽帧 · 四位校草护送淋雨女主步入庄园群像调度" },
+        { src: "assets/stills/ck-ep05-supercar.jpg", caption: "EP05-S03 1080p 成片抽帧 · 玻璃超跑展厅无缝动势转场" },
+        { src: "assets/visual-studies/set-hawthorne-helipad.jpg", caption: "手搓场景锚点 · EP05 Hawthorne 庄园私人停机坪夜间（16:9 母图）" },
+        { src: "assets/visual-studies/set-hawthorne-garage.jpg", caption: "手搓场景锚点 · EP05 Hawthorne 庄园玻璃超跑车库夜间（16:9 母图）" },
+        { src: "assets/visual-studies/set-hawthorne-hall.jpg", caption: "手搓场景锚点 · EP06–08 Hawthorne 庄园双梯挑高会客大厅（16:9 母图）" }
       ],
       videos: [
-        { label: "EP11-S01 签字之前 · 烛火门框对峙（30s · 1080p）", src: "assets/videos/wolf-ep11-s01.mp4", poster: "assets/stills/wolf-ep11-s01-poster.jpg" },
-        { label: "EP15-S02 宫廷裁缝工坊 · 高窗纵深调度（30s · 1080p）", src: "assets/videos/wolf-ep15-s02.mp4", poster: "assets/stills/wolf-ep15-s02-poster.jpg" }
+        { label: "EP05-S02A 车厢→登机→夜空城市直升机航拍转场（30s · 1080p）", src: "assets/videos/ck-ep05-s02a.mp4", poster: "assets/stills/ck-ep05-s02a-poster.jpg" },
+        { label: "EP05-S02B 直升机降落庄园停机坪与四男主护送（30s · 1080p）", src: "assets/videos/ck-ep05-s02b.mp4", poster: "assets/stills/ck-ep05-s02b-poster.jpg" },
+        { label: "EP05-S03 玻璃超跑车库创意转场与群像交锋（30s · 1080p）", src: "assets/videos/ck-ep05-s03.mp4", poster: "assets/stills/ck-ep05-s03-poster.jpg" }
       ],
-      summary: "32 段 1080p 超分成片验证欧洲古典油画质感：通过壁炉低位暖烛火、深蓝石砌夜窗与高拱铅格天光，精准驾驭暗黑宫廷奇幻题材的服装肌理、建筑尺度与门槛空间权力距离。",
+      summary: "高燃商业爽感与电影级大场面转场的典范：EP05 连续完成“超跑车内情绪 → 登机关舱 → 夜空城市万家灯火直升机航拍 → 稳降庄园私人停机坪 → 四位校草 V 字队列护送进豪宅 → 玻璃超跑展厅转场”，全线 1080p 超分丝滑落地。",
       sections: {
-        opening: "《My Wolf King Has Morning Sickness》第 11–16 集全套 1080p 超分成片归档（32 段高清视频、50 张手搓黑石王宫与工坊视觉资产、127 份读本与分镜文件）。本剧率先实战验证了精炼高密度电影直写风格。",
-        scriptNarrative: "暴雨夜初入王宫的裁缝 Erin 与守在门槛外的侍卫长 Noah 隔门试探，在签下入住契约的瞬间埋下身份与尊严的暗涌；随后在宫廷裁缝工坊展开高密度的阶层博弈与礼服设计暗战。",
-        directorStatement: "用建筑门槛定义人物阶级和心理防线：整场 EP11 开篇严格让 Noah 始终留在门框之外，仅靠桌边一盏油灯照亮 Erin 签字的手与半侧脸庞，另一侧石门外保持深蓝冷夜色——克制、沉稳、不靠过度运镜抢走人物眼神戏。",
-        visualAesthetics: "17 世纪北方古典油画写实光影（Vermeer / Chiaroscuro 启发）。暗部清晰保留黑石墙纹、粗纺亚麻与暗纹刺绣层次，高光严格来自实景油灯、壁炉火光或高拱窗侧逆天光，彻底告别“亮闪闪的 AI 奇幻塑料感”。",
-        visualAssets: "统一黑石王宫议事厅、狼王书房、宫廷裁缝工坊与仆役夜宿房 11 张手搓 16:9 空间母图，并精确区分《入住说明》空白态与签名态双道具版本，防止落笔穿帮。",
+        opening: "《After He Cheated, Spoiled by Four Campus Kings》（团宠小妹）EP05–09 全集 1080p 超分制作归档（26 段 1080p 视频、57 张手搓豪宅/停机坪/超跑车库与人设母图），核心展映 EP05 创意转场与私人直升机大场面调度。",
+        scriptNarrative: "遭背叛淋雨的女主被四位风格迥异的豪门哥哥/校草连夜接回 Hawthorne 庄园，从狭窄跑车一路升维至私人直升机夜航与整排超跑玻璃车库，在 60 秒内把商业短剧的“爽感反差”推到视觉巅峰。",
+        directorStatement: "大场面爽戏最怕拍成廉价特效拼贴：我用“人物视线与载具物理动势”串联每一次转场——车内仪表暖光切机舱登梯，再以夜空俯拍直升机剪影衔接庄园停机坪地灯与喷泉，让奢华世界观真实可信。",
+        visualAesthetics: "深蓝小时（Blue Hour）天幕叠加庄园暖金建筑泛光灯、地面冷白停机坪 H 标光环与车厢红橙氛围灯，打造美剧级青春豪门夜戏质感；雨水沾湿的金发与冷暖肤色层次分明。",
+        visualAssets: "基于 5 张 EP05–08 手搓 16:9 夜间豪宅场景母图（主宅入口、私人停机坪、玻璃超跑车库、兰博基尼内饰、挑高双梯大厅）统一全集建筑地理与夜间色温，保障直升机外景与室内的空间自洽。",
         shots: [
-          { no: "镜01", tc: "0.00–6.70s", size: "桌角门框纵深中景", focal: "40mm", motion: "稳态空间锚定", action: "Erin 立于画左桌角手捏入住纸，Noah 始终留在画右门槛之外，自然垂手保持礼数距离。", sound: "炉火轻响 + Noah 同期英语" },
-          { no: "镜02", tc: "6.70–10.10s", size: "2/3 正面近景", focal: "75mm", motion: "定镜抓微停顿", action: "Erin 视线落到空白签字线，右手差一点去拿羽毛笔却停在桌面，抬眼反问。", sound: "Erin 同期英语 + 纸张微响" },
-          { no: "镜03", tc: "10.10–13.90s", size: "平门框中近景", focal: "65mm", motion: "明暗侧光雕琢", action: "暖油灯光仅擦亮 Noah 朝屋内的一颊，其余身形沉入石门冷暗阴影。", sound: "Noah 平静英语回应" }
+          { no: "EP05-登机", tc: "S02A · 0.00–24.00s", size: "车厢近景切登机中景", focal: "50mm → 35mm", motion: "节奏递进转场", action: "跑车内紧张眼神交互衔接推门登机跨上黑色直升机踏板，动作衔接利落。", sound: "引擎低鸣渐变为螺旋桨低频轰鸣" },
+          { no: "EP05-夜航", tc: "S02A · 24.00–30.00s", size: "城市夜空大远景航拍", focal: "28mm", motion: "宏大视角拉升", action: "黑色私人直升机掠过灯火绵延的现代都市夜景，以极强空间尺度完成情绪跃迁。", sound: "直升机旋翼切开夜风的立体声场" },
+          { no: "EP05-降落", tc: "S02B · 0.00–18.00s", size: "机舱侧脸切停机坪全景", focal: "65mm → 28mm", motion: "无缝空间落位", action: "女主隔着舷窗望见远方灯海，随即硬切直升机稳落发光 H 停机坪，四男主列队护送步入庄园。", sound: "旋翼减速 + 喷泉水声 + 多人脚步压实" },
+          { no: "EP05-超跑", tc: "S03 · 0.00–30.00s", size: "低位贴地轮毂切门扉逆光", focal: "35mm → 75mm", motion: "动势转场与群像反应", action: "红色超跑前轮贴地切入明亮玻璃展厅，衔接背光推门揭示与女主震惊反应特写。", sound: "展厅清脆推门声 + 英语同期对白" }
         ],
-        promptTitle: "真实电影直写提示词节选 · EP11-A《签字之前》",
-        promptRaw: `【影像基调】
-Seedance 2.5，真人电影写实，9:16，24fps，180°快门，30秒。夜里一间暂借的房，先让观众看清 Noah Reed 始终留在门外，再让 Erin Walker 自己把名字写下。以壁炉和桌边烛火提供低位暖光，窗玻璃保留深蓝，肤色保持自然，暗部仍有石纹与布料质地。克制稳定的视点，从门槛的距离收至人脸。
-
-【开场状态】
-机位在屋内朝右侧门看。Erin 在桌外角，画左，左手捏入住纸下沿，面向右侧敞开的房门。Noah 在画右门槛外，身后是楼梯方向。湿旧皮箱留在房内、近门一侧。`,
-        repairRecord: "全流程实施单段独立复核与异常版本淘汰机制（剔除人物撞脸与服装漂移试跑版），确保 32 段入库超分版在光色与人物神态上高度统一。",
-        results: "产出 32 段高完成度 1080p 古典奇幻超分成片，验证了 AI 导演体系在欧式宫廷历史质感上的极高上限。"
+        promptTitle: "EP05 直升机与转场分段控场策略",
+        promptRaw: "将原本超载的单段“登机+夜航+降落+护送”科学拆分为 S02A（车内→登机→夜空航拍）与 S02B（舷窗情绪→停机坪降落→四人 V 字护送进主宅），每段各自锁死单场景物理光源与载具状态，避免模型在同一 30 秒内发生直升机变形或多人穿模。",
+        repairRecord: "针对 EP05 第 2 段高密度载具与五人群像调度，采用前/后半段精准拆拍方案，最终 1080p 超分版在机身结构、人物湿发连戏与夜空灯海层次上全部一次通过。",
+        results: "成为商业海外短剧中极具视觉记忆点的“私人直升机夜航 + 超跑展厅转场”标杆案例。"
       }
     },
     {
       id: "typhon-unleashed",
       num: "03",
       title: "Typhon Unleashed: Medusa's Reckoning",
-      titleZh: "提丰与美杜莎 · 古希腊暗黑神话史诗（EP20–22）",
+      titleZh: "提丰与美杜莎 · EP22 大结局神殿天光与美杜莎觉醒终章",
       year: "2026",
       type: "海外 AI 短剧",
-      format: "9:16 竖屏 · EP20–22 · 16 段实测成片",
+      format: "9:16 竖屏 · EP22 大结局双段史诗实片（16 段全档）",
       aspect: "9:16",
-      role: "独立 AI 导演 / 史诗视觉与特效状态控场",
+      role: "独立 AI 导演 / 史诗视觉与大结局特效控场",
       roleFilter: "AI 导演",
-      nature: "16 段史诗神话实片（高难特效状态控制）",
+      nature: "EP22 大结局史诗神话实片（高难视效代表作）",
       featured: true,
-      poster: "assets/stills/typhon-ep20-s01-poster.jpg",
+      poster: "assets/stills/typhon-ep22-s04-poster.jpg",
       gallery: [
-        { src: "assets/stills/typhon-ep20-s01-poster.jpg", caption: "EP20-S01 成片抽帧 · 提丰怀抱美杜莎与活体青铜蛇发粗砺肤质实测" },
-        { src: "assets/stills/typhon-ep21-temple.jpg", caption: "EP21-S02 成片抽帧 · 奥林匹斯大理石柱廊体积光与冲阵纵深调度" }
+        { src: "assets/stills/typhon-ep22-s04-poster.jpg", caption: "EP22-S04 大结局成片抽帧 · 美杜莎对称构图活体蛇发全面觉醒" },
+        { src: "assets/stills/typhon-ep22-shaft.jpg", caption: "EP22-S02 大结局成片抽帧 · 巨石神殿峡谷一束斜切天光宏大远景" },
+        { src: "assets/stills/typhon-ep22-eyes.jpg", caption: "EP22-S03 大结局成片抽帧 · 金瞳含泪特写与活体蛇鳞写实反光" },
+        { src: "assets/stills/typhon-ep22-arrow.jpg", caption: "EP22-S04 大结局成片抽帧 · 冰霜银箭直指镜头的高张力蓄力特写" }
       ],
       videos: [
-        { label: "EP20-S01 奥林匹斯祭殿对峙（30s · 活体蛇发与石化状态控制）", src: "assets/videos/typhon-ep20-s01.mp4", poster: "assets/stills/typhon-ep20-s01-poster.jpg" }
+        { label: "EP22-S02 大结局 · 神殿峡谷巨束天光史诗对峙（30s）", src: "assets/videos/typhon-ep22-s02.mp4", poster: "assets/stills/typhon-ep22-s02-poster.jpg" },
+        { label: "EP22-S04 大结局 · 美杜莎蛇发觉醒与拉弓射箭（30s）", src: "assets/videos/typhon-ep22-s04.mp4", poster: "assets/stills/typhon-ep22-s04-poster.jpg" }
       ],
-      summary: "高难度古希腊暗黑神话实片样本：在高穹顶柱廊体积光中，同步稳控活体蛇发动态、双腿石化裂纹剥落与远古泰坦的粗砺皮肤毛孔，打破竖屏短剧“只能拍现代豪门”的题材局限。",
+      summary: "全剧收官高潮 EP22 大结局双段史诗实片：以媲美《沙丘》尺度的巨石神殿斜切天光大远景、美杜莎活体青铜蛇发正面觉醒对称特写及银箭直指镜头的终极爆发，展现 AI 导演驾驭暗黑神话史诗的顶级掌控力。",
       sections: {
-        opening: "《Typhon Unleashed: Medusa's Reckoning》第 20–22 集史诗神话高潮段制作归档（16 段实测视频与完整导演读本分镜规划）。",
-        scriptNarrative: "奥林匹斯大理石祭殿内，遭神明诅咒双腿石化的美杜莎跌落尘埃，远古泰坦提丰破印归来将其拥入怀中压制寒毒，正面迎击神明雅典娜的冷傲审判。",
-        directorStatement: "神话特效绝不能沦为五颜六色的页游光污染：把魔幻元素彻底写实化——蛇鳞反射真实大理石冷白日光，石化双腿呈现灰白石粉裂纹，人物情绪靠提丰低垂的眉骨阴影与美杜莎额角冷汗成立。",
-        visualAesthetics: "史诗宽银幕质感转译至 9:16 竖屏。唯一固定物理主光源来自左侧高穹顶天窗与柱廊缝隙，斜射冷白体积光束穿透浮尘，右侧沉入冷灰负补光深影；保留男性花白胡须、风化肌肤毛孔与织物粗砺纹理。",
-        visualAssets: "锁定奥林匹斯祭殿石台与立柱世界坐标系，防止镜头推拉时石柱随人物旋转；将“双腿石化至膝盖、持续剥落石屑”作为不可逆临时态写清边界，避免前后镜双腿突然复原。",
+        opening: "《Typhon Unleashed: Medusa's Reckoning》第 22 集大结局终章实片归档（EP20–22 共 16 段实测成片）。本页精选最终回第 22 集最具电影史诗质感的 S02 与 S04 两段收官高潮。",
+        scriptNarrative: "大结局终极审判：神殿深渊天光如刃切下，提丰誓死护住美杜莎迎击奥林匹斯神明，美杜莎在绝境中彻底唤醒蛇发神力，在漫天光影与箭矢呼啸中完成宿命反击。",
+        directorStatement: "大结局的视觉记忆点必须“一静一爆”：S02 先用极简巨石峡谷里的单一冷白斜射光柱把人物压成雕塑般的剪影，再用 S04 的正面完全对称美杜莎觉醒特写与直冲镜头的拉弓银箭炸开高潮。",
+        visualAesthetics: "极简建筑几何与写实史诗质感结合：高对比冷白斜射体积光、漂浮石粉微粒、写实粗砺肌肤毛孔与青铜蛇鳞自然金属高光，彻底摒弃廉价发光特效与网游塑料味。",
+        visualAssets: "严格锁死远古泰坦提丰粗砺胡须肌理、美杜莎活体蛇发形态与神明战袍细节，确保大远景巨石空间与极近景瞳孔特写的材质逻辑高度统一。",
         shots: [
-          { no: "EP20-起势", tc: "0.00–10.00s", size: "双人贴身近景", focal: "65mm", motion: "极微呼吸晃动", action: "提丰低头紧锁美杜莎苍白面容，青铜色活体蛇发在肩侧低缓游移。", sound: "深沉呼吸 + 细微蛇鳞摩擦与石殿回声" },
-          { no: "EP20-蓄怒", tc: "10.00–22.00s", size: "单人压迫特写", focal: "85mm", motion: "冷峻凝视", action: "提丰眉心紧压、下颌骨微绷，在冷白侧逆光中迎向神明挑衅。", sound: "低沉英语同期对白 + 殿堂风声" },
-          { no: "EP21-冲阵", tc: "大殿纵深", size: "长纵深动态中景", focal: "35mm", motion: "前景低位仰拍", action: "远处烟尘破门冲阵与前景神殿石阶形成强纵深空间压迫。", sound: "沉重奔跑踏石声与碎石回响" }
+          { no: "EP22-S02", tc: "大结局对峙", size: "巨石峡谷极远景 + 粗砺特写", focal: "24mm → 85mm", motion: "史诗尺度压迫", action: "单束冷白巨光斜切幽暗神殿峡谷，三人剪影分立光柱两端，切换提丰冷峻侧逆光特写。", sound: "神殿空旷低频风啸 + 沉重回响英语对白" },
+          { no: "EP22-S03", tc: "觉醒前奏", size: "金瞳极近景特写", focal: "85mm", motion: "极静凝视蓄势", action: "阳光斜擦过美杜莎汗湿脸庞，金色瞳孔映出寒光，肩侧青铜蛇头缓缓扬起。", sound: "骤静耳鸣 + 细密蛇鳞摩挲声" },
+          { no: "EP22-S04", tc: "终极爆发", size: "正面完全对称特写切直指镜头拉弓", focal: "50mm → 85mm", motion: "对称神性压迫", action: "美杜莎在深影中正面完全对称睁眼，活体蛇群环绕翻涌；反切神明拉满晶莹银箭直指镜头中央。", sound: "弓弦紧绷吱呀声 + 决战瞬间的凌厉破空" }
         ],
-        promptTitle: "真实分镜原稿节选 · EP20-S01（神话材质写实化与空间锚定）",
-        promptRaw: `【场景】奥林匹斯祭殿内日景。前区为一块宽阔的灰白风化大理石石台，台面边缘布满浅旧磕痕与细尘；两侧耸立着表面带有岁月风化斑痕的巨型大理石立柱。唯一固定物理主光源位于空间左侧高穹顶天窗与高柱廊缝隙，冷白斜射日光以清晰体积光束穿过漂浮着细密石粉的空气；人物转身或位移时，建筑立柱、石台与高窗锚定在世界空间原位，绝不随人旋转。
-【状态】Medusa 双腿自脚尖至膝盖已呈灰白石化状态，表面布满细密裂纹并持续剥落灰白石屑，额角沁出细密冷汗黏住碎发，自然肤质无磨皮。`,
-        repairRecord: "针对高难神话动作戏与吐血/石化细节，采用拆分补镜策略单独把控情绪特写与大殿纵深镜头，有效规避单镜多特效崩坏。",
-        results: "在竖屏 AI 短剧中实现媲美电影概念预告片的高写实神话视效与情绪张力。"
+        promptTitle: "EP22 大结局导演构图与体积光控制要点",
+        promptRaw: "在 9:16 竖屏里拍出史诗巨幕感，靠的不是堆满屏幕的人物，而是敢留出 70% 的巨石暗影与一道贯穿天顶到地面的斜切冷白体积光；大结局觉醒镜头则以严格居中对称构图建立神性压迫，再用箭头直指前景形成破屏纵深。",
+        repairRecord: "EP22 多段高难动作与特效戏采用重点镜单拆精调，最终筛选 S02 与 S04 两段零变形、光影最具震撼力的终章版入库。",
+        results: "完整展现从建筑级体积光大远景到极近景生物特效与箭矢动势的跨维史诗导演力。"
       }
     },
     {
       id: "destined-stone-husband",
       num: "04",
       title: "Heaven-Sent: My Destined Stone Husband",
-      titleZh: "天降石夫 · 暗金胡桃木宴会与微距视觉调度（EP06–10）",
+      titleZh: "天降石夫 · EP08 蓝冰沙反杀名场面与 Blender 3D 预演",
       year: "2026",
       type: "海外 AI 短剧",
-      format: "9:16 竖屏 · EP06–10 · 34 段实测成片",
+      format: "9:16 竖屏 · EP08 蓝冰沙泼面反杀 + Blender 白模预演（34 段全档）",
       aspect: "9:16",
-      role: "独立 AI 导演 / 多人群像与暗金影调控制",
+      role: "独立 AI 导演 / 3D 白模预演 / 液体状态连续性控制",
       roleFilter: "AI 导演",
-      nature: "34 段实测成片（高完成度都市群像）",
+      nature: "EP08 高燃反杀成片 + Blender 3D 预演对照",
       featured: true,
-      poster: "assets/stills/stone-ep09-s01-poster.jpg",
+      poster: "assets/stills/stone-ep08-s03-poster.jpg",
       gallery: [
-        { src: "assets/stills/stone-ep09-s01-poster.jpg", caption: "EP09-S01 成片抽帧 · 深木护墙板包间披衣护妻权力构图" },
-        { src: "assets/stills/stone-ep09-gold.jpg", caption: "EP09-S01 成片抽帧 · 暗景金色微粒垂落慢动作微距视觉记忆点" },
-        { src: "assets/stills/stone-ep07-dining.jpg", caption: "EP07-S01 成片抽帧 · 烛光长餐桌多人群像视线轴线控场" }
+        { src: "assets/stills/stone-ep08-s03-poster.jpg", caption: "EP08-S03 成片抽帧 · 暖金烛光中举起电光蓝冰沙杯的冷冽反击" },
+        { src: "assets/stills/stone-ep08-splash.jpg", caption: "EP08-S03 成片抽帧 · 反派遭蓝冰沙泼面与晕妆不可逆状态精准兑现" },
+        { src: "assets/stills/stone-ep08-s01-poster.jpg", caption: "EP08-S01 成片抽帧 · 颊带伤痕的克制眼神特写与暖调背景散景" },
+        { src: "assets/stills/stone-ep08-faceoff.jpg", caption: "EP08-S01 成片抽帧 · 暗木宴会包间双人极近侧脸压迫对峙" },
+        { src: "assets/stills/stone-ep08-previs-poster.jpg", caption: "EP08-S01 Blender 3D 宴会包间白模机位与轴线预演" }
       ],
       videos: [
-        { label: "EP09-S01 宴会反杀与披衣护妻（30s）", src: "assets/videos/stone-ep09-s01.mp4", poster: "assets/stills/stone-ep09-s01-poster.jpg" }
+        { label: "EP08-S03 蓝冰沙泼面反杀名场面（30s）", src: "assets/videos/stone-ep08-s03.mp4", poster: "assets/stills/stone-ep08-s03-poster.jpg" },
+        { label: "EP08-S01 颊伤隐忍与暗金宴会对峙（30s）", src: "assets/videos/stone-ep08-s01.mp4", poster: "assets/stills/stone-ep08-s01-poster.jpg" },
+        { label: "EP08-S01 配套 Blender 3D 白模机位预演", src: "assets/videos/stone-ep08-previs.mp4", poster: "assets/stills/stone-ep08-previs-poster.jpg" }
       ],
-      summary: "EP06–10 共 34 段高稳定都市群像实测成片：在暖金烛光长桌与深胡桃木包间内，完成多人宴会视线控场、掌心金沙散落微距记忆点与大衣披肩离场的一气呵成调度。",
+      summary: "海外短剧“强爽点高情绪反杀 + 三维白模前置预演”实战样本：EP08 先以 Blender 白模锁定深木宴会包间多人轴线，再精准拍出颊带伤痕的隐忍蓄势与电光蓝冰沙泼面反杀，不可逆妆容污染跨镜零复原。",
       sections: {
-        opening: "《Heaven-Sent: My Destined Stone Husband》第 6–10 集全流程制作档案（34 段实测视频、46 张场景/人设/道具图与完整 17 段投产总回执）。",
-        scriptNarrative: "校友聚会暗藏当众羞辱，反派企图以饮品泼面与讥讽击溃女主；沉默克制的男主步入深木包间，用极具压迫感的沉默反击与脱衣披肩完成反转。",
-        directorStatement: "把“霸总护妻”拍出高级电影感的关键是克制声量、强化视觉记忆点：在暖金暗调包间中切入一记掌心细尘/水珠散落的微距停顿，再用利落的黑色大衣披肩包裹女主肩线，胜过十句口号台词。",
-        visualAesthetics: "深胡桃木护墙板、双环暖白鼓形吊灯与桌面摇曳玻璃烛灯构成奢华低饱和暗金影调，保留约五成温和暗部层次，杜绝廉价高饱和土豪金反光。",
-        visualAssets: "严格锁死包间长餐桌、门外暖金走廊景深与 10+ 角色群像空间坐标；将饮品泼洒后的不可逆妆容/衣领状态写入独立状态锁，严禁跨镜突然变干净。",
+        opening: "《Heaven-Sent: My Destined Stone Husband》第 6–10 集制作与 3D 预演档案（34 段实测视频、46 张视觉资产及 EP08 配套 3 段 Blender 3D 9:16 白模预演）。",
+        scriptNarrative: "校友聚会包间内，反派 Scarlett 企图借酒局当众羞辱女主，女主顶着脸颊红伤不卑不亢，反手端起高脚杯将电光蓝冰沙干脆泼向反派，一举扭转全场气场。",
+        directorStatement: "商业短剧高潮“泼饮品戏”最怕泼前泼后两张皮：先在 EP08-S01 用极克制的伤痕特写与冷暖散景攒足观众怒气，再到 S03 举杯停顿半拍、利落泼出并锁定“眼妆晕开 + 蓝冰碎屑挂领”的不可逆状态，爽感干净利落。",
+        visualAesthetics: "深胡桃木护墙板与暖金摇曳烛灯构成奢华低饱和暗调基色，电光蓝冰沙作为全片唯一高饱和视觉爆点切入画面，色彩叙事极强。",
+        visualAssets: "先以 Blender 3D 重建深木长桌包间并输出 EP08-S01 至 S03 三段 9:16 白模机位预演；同期制作专属“蓝冰沙泼面糊妆污染版”手搓人设锚定跨集状态。",
         shots: [
-          { no: "EP07-宴会", tc: "长桌多人群像", size: "纵深长桌中景", focal: "35mm", motion: "轴线稳控", action: "暖烛光长桌两侧五人群像层次清晰，主角与宾客视线指向严格对位。", sound: "低声窃语 + 玻璃杯轻碰" },
-          { no: "EP09-微距", tc: "视觉记忆点", size: "掌心微距特写", focal: "85mm", motion: "极稳微距定格", action: "紧握的拳头在深暗背景中松开，金光细粒垂落闪耀，建立强烈视觉隐喻。", sound: "骤静环境下的清脆细响" },
-          { no: "EP09-披衣", tc: "反转落幅", size: "双人中景收束", focal: "50mm", motion: "稳步护送", action: "男主将深黑长风衣稳稳披上女主双肩，以挺拔剪影完成护卫与离场定格。", sound: "厚重呢料摩擦声 + 全场噤声" }
+          { no: "EP08-预演", tc: "Blender 3D 白模", size: "9:16 实测机位路径", focal: "35–85mm", motion: "轴线前置验证", action: "在正式生视频前用三维白模跑通长桌多人方位、站坐高度差与过肩轴线。", sound: "无声空间预演" },
+          { no: "EP08-S01", tc: "0.00–30.00s", size: "伤痕特写切双人压迫侧脸", focal: "85mm → 50mm", motion: "克制积蓄张力", action: "女主脸颊带伤平静直视前方，男主步入画面在极近侧脸距离中低声护盘。", sound: "宴会压抑低语 + 英语同期对白" },
+          { no: "EP08-S03", tc: "0.00–30.00s", size: "举杯微仰切泼面晕妆反打", focal: "50mm → 75mm", motion: "精准动作硬切", action: "女主抬手将电光蓝冰沙高脚杯稳稳举入前景停顿一瞬，随即泼面反击，切反派蓝冰挂脸与黑眼妆晕开失态尖叫。", sound: "液体飞溅清脆声 + 反派尖叫 + 全场倒吸冷气" }
         ],
-        promptTitle: "真实分镜原稿节选 · EP09-S01（世界空间锚定防背景旋转）",
-        promptRaw: `【场景】校友聚会场所夜间 = 深木护墙板包间中央沿纵深摆着铺金色镂花桌旗的长实木餐桌，桌心点缀白绣球花艺、摇曳暖光玻璃烛灯及数只透明高脚酒杯。包间入口深棕木门在近右侧墙面彻底向内敞开抵住门挡，门外透出暖金走廊光。
-夜间包间内唯一物理主光来自长桌正上两盏双环暖白鼓形吊灯与桌面摇曳烛灯，四周保留约五成温和暗部层次；护墙板画框、长餐桌与敞开木门严格锚定在固定世界空间中，人物起身或并肩离场时按真实朝向露出对应背景，绝不黏在角色身后跟着旋转。`,
-        repairRecord: "完成 EP06–10 共 17 段标准投产回执对账，重点加固包间与门外走廊的景深隔离，彻底杜绝两室融为一屋的空间穿帮。",
-        results: "交付 34 段高质感暗金影调都市群像成片，展现多人物复杂宴会场的极强空间把控力。"
+        promptTitle: "EP08 不可逆液体污染状态与世界空间锁定",
+        promptRaw: "提前为反派单独建立“脸与衣领覆盖蓝色冰沙、发梢挂碎冰、眼妆与唇妆显著晕染糊开”的不可逆手搓状态资产，确保泼面动作切到下一镜与下一集 EP09 时，污渍与冰渣物理守恒绝不莫名消失；同时锚定长餐桌与敞开木门世界坐标，杜绝转身时背景旋转。",
+        repairRecord: "EP08 全集先过 Blender 3D 白模预演核查站位，显著降低了多人群像宴会戏的返修率。",
+        results: "交付高爽感、高完成度的 EP08 蓝冰沙反杀名场面与配套 3D 预演闭环。"
       }
     },
     {
@@ -416,8 +427,54 @@ Seedance 2.5，真人 9:16，全段 30.00 秒、11 镜，逐窗硬切，每镜�
       }
     },
     {
-      id: "he-tested-my-love-ashes",
+      id: "a-vow-under-fire",
       num: "06",
+      title: "A Vow Under Fire",
+      titleZh: "烈火誓言 · EP22-1 曼哈顿餐厅扇脸对峙与 82→99 分质检闭环",
+      year: "2026",
+      type: "海外 AI 短剧",
+      format: "9:16 竖屏 · EP22-1 扇脸高燃实片 + EP24 月夜实片 + 99 分终审",
+      aspect: "9:16",
+      role: "独立 AI 导演 / 冲突动作控场 / 独立质检闭环",
+      roleFilter: "AI 导演",
+      nature: "EP22-1 扇脸 1080p 超分成片 + 99 分质检标杆",
+      featured: true,
+      poster: "assets/stills/vow-ep22-s01-poster.jpg",
+      gallery: [
+        { src: "assets/stills/vow-ep22-s01-poster.jpg", caption: "EP22-S01 1080p 成片抽帧 · 曼哈顿餐厅 Dante 步入控场冷峻压迫" },
+        { src: "assets/stills/vow-ep22-slap.jpg", caption: "EP22-S01 1080p 成片抽帧 · 干脆利落的动作硬切扇脸瞬间" },
+        { src: "assets/stills/vow-ep22-guards.jpg", caption: "EP22-S01 1080p 成片抽帧 · 黑衣保镖包围跪地反派的高机位空间调度" },
+        { src: "assets/stills/vow-ep24-s02-poster.jpg", caption: "EP24-S02 1080p 成片抽帧 · 深蓝月夜主卧母女捧脸情感特写" },
+        { src: "assets/visual-studies/scene-vow-restaurant.jpg", caption: "手搓场景锚点 · EP22–23 曼哈顿顶级餐厅大堂白天（16:9 母图）" },
+        { src: "assets/visual-studies/scene-vow-study.jpg", caption: "手搓场景锚点 · Moretti 庄园书房夜间台灯暗调（16:9 母图）" },
+        { src: "assets/visual-studies/scene-vow-masterbed.jpg", caption: "手搓场景锚点 · Moretti 庄园主卧夜间百叶月光（16:9 母图）" }
+      ],
+      videos: [
+        { label: "EP22-S01 曼哈顿顶级餐厅保镖控场与扇脸对峙（30s · 1080p）", src: "assets/videos/vow-ep22-s01.mp4", poster: "assets/stills/vow-ep22-s01-poster.jpg" },
+        { label: "EP24-S02 月夜主卧母女温情戏（30s · 1080p）", src: "assets/videos/vow-ep24-s02.mp4", poster: "assets/stills/vow-ep24-s02-poster.jpg" }
+      ],
+      summary: "强冲突黑帮家族动作调度与精细情感双面展示：首推 EP22-1 曼哈顿顶级餐厅黑衣保镖控场与凌厉扇脸 1080p 实片，兼收 EP24 冷月主卧温情戏、EP01 车厢阻抗 V3.0 教案及 EP08–10 十维独立质检（82→99 分）。",
+      sections: {
+        opening: "《A Vow Under Fire》跨集实战总档案：EP22-1 曼哈顿顶级餐厅高冲突扇脸 1080p 超分成片、EP24 月夜主卧情感实片、EP01 车厢阻抗 V3.0 核心教案与 EP08–10 八段十维独立质检（82→99 分）。",
+        scriptNarrative: "傲慢餐厅经理 Chloe 欺辱女主母女，黑帮家族掌权人 Dante Moretti 携保镖团空降曼哈顿大堂，当众压制并一记干脆耳光确立绝对威慑；随后在 EP24 暗夜卧室里转入极其柔情的母女守护。",
+        directorStatement: "拍扇脸冲突戏最怕手部畸变或绵软无力：EP22-1 通过“高机位保镖围困建立空间秩序 → Dante 居中步入冷脸压迫 → 动作动能硬切挥掌打偏侧脸 → 接待员捂嘴惊骇反应镜”四拍连贯剪接，力道、情绪与空间全部干净落地。",
+        visualAesthetics: "白昼曼哈顿大理石大堂以挑高水晶吊灯与冷峻黑西装阵列拉出权力反差；夜戏庄园书房与主卧则切入大片深蓝暗部与百叶月光，一明一暗展现极宽的美学跨度。",
+        visualAssets: "统一曼哈顿顶级餐厅大堂、Moretti 庄园书房与主卧 16:9 手搓场景母图，并为 Chloe 单独准备“正常经理装”与“嘴角流血/红肿版”双人设状态以严格接戏。",
+        shots: [
+          { no: "EP22-控场", tc: "S01 · 0.00–9.00s", size: "高机位群像俯拍", focal: "35mm", motion: "保镖阵型压迫", action: "数名黑衣保镖瞬间控制餐厅大厅，将蓝衣经理按跪大理石地面，建立绝对权力差。", sound: "皮鞋急促踏地 + 挣扎哭喊" },
+          { no: "EP22-入场", tc: "S01 · 9.00–16.00s", size: "居中低仰拍近景", focal: "50mm", motion: "稳步逼近", action: "Dante 一袭午夜蓝暗纹西装迎着大门逆光步入，冷声厉喝定住全场。", sound: "低沉冷冽英语同期对白" },
+          { no: "EP22-扇脸", tc: "S01 · 16.00–25.00s", size: "侧面动能硬切 + 反应镜", focal: "65mm → 85mm", motion: "动作相位硬切", action: "干脆一记耳光将反派头颅打偏，随即硬切旁侧两名接待员惊骇捂嘴反应与反派泪眼红痕特写。", sound: "清脆掌击拟音 + 众人倒吸冷气" },
+          { no: "EP08-质检", tc: "82 → 99 分闭环", size: "8/8 硬项全通", focal: "10 维独立审读", action: "清零硬项冲突并重算相邻双剪点，EP08–10 全批 8 段跃升至 96–99 分。", sound: "原声时长核准无误" }
+        ],
+        promptTitle: "独立导演十维质检判定表与 V3.0 状态机教案",
+        promptRaw: "每段 ≥95 分，每个分项 ≥该项满分的 80%，八项硬核查（原话、剧情、角色、场景、空间、时长、格式、引用）同时通过：\nEP08-S1: 89 -> 98 (8/8) | EP08-S2: 84 -> 98 (8/8)\nEP08-S3: 92 -> 99 (8/8) | EP08-S4: 82 -> 98 (8/8)\nEP09-S1: 94 -> 98 (8/8) | EP09-S2: 89 -> 97.5 (8/8)\nEP09-S3: 89 -> 98.5 (8/8) | EP10-S1: 84 -> 96 (8/8)\n\n同步作为 1-zxx-director-oc V3.0 核心教案：skills/1-zxx-director-oc/references/core/10_vow_ep01_directing_case.md",
+        repairRecord: "EP22–24 全量完成 1080p 超分成片验收，重点挑选动作力度与多人群像最稳定的 EP22-1 扇脸版与 EP24-2 月夜版入库。",
+        results: "兼具强动作冲突 1080p 实片、静谧月夜情感实片、99 分质检闭环与 V3.0 开源教案的全能代表作。"
+      }
+    },
+    {
+      id: "he-tested-my-love-ashes",
+      num: "07",
       title: "He Tested My Love—Then Found My Ashes",
       titleZh: "爱与灰烬 · EP06–10 成片与试衣间散钻局部返修",
       year: "2026",
@@ -459,7 +516,7 @@ Seedance 2.5，真人 9:16，全段 30.00 秒、11 镜，逐窗硬切，每镜�
     },
     {
       id: "backstage-standoff-9267",
-      num: "07",
+      num: "08",
       title: "Backstage Standoff · 9267",
       titleZh: "后台对峙 · 4K 完整单集竖屏实测",
       year: "2026",
@@ -496,43 +553,47 @@ Seedance 2.5，真人 9:16，全段 30.00 秒、11 镜，逐窗硬切，每镜�
     },
     {
       id: "evidence-confrontation-1221",
-      num: "08",
+      num: "09",
       title: "The Evidence Confrontation · 1221",
-      titleZh: "当众举证 · 4K 完整单集竖屏实测",
+      titleZh: "当众举证 · 完整 91 秒单集成片（4K 源压制）",
       year: "2026",
       type: "海外 AI 短剧",
-      format: "9:16 竖屏 · 4K 原片 91s（网页 35s 精选预览）",
+      format: "9:16 竖屏 · 完整 91.4 秒单集成片（原片 2160×3844 4K）",
       aspect: "9:16",
-      role: "AI 导演 / 对白控本 / 全流程制作",
+      role: "AI 导演 / 对白控本 / 完整单集全流程交付",
       roleFilter: "AI 导演",
-      nature: "实测成片预览（原片 2160×3844）",
+      nature: "完整 91s 单集成片（全片无删减可播）",
       featured: true,
       poster: "assets/stills/raw-1221.jpg",
       gallery: [
-        { src: "assets/stills/raw-1221.jpg", caption: "4K 原片抽帧 · 持话筒与纸质证物的高密度对白爆发" }
+        { src: "assets/stills/raw-1221.jpg", caption: "完整成片抽帧 · 发布会持话筒与纸质证物公开举证" },
+        { src: "assets/stills/raw-1221-backstage.jpg", caption: "完整成片抽帧 · 后台环形化妆镜长纵深双人对峙" },
+        { src: "assets/stills/raw-1221-turn.jpg", caption: "完整成片抽帧 · 落地窗强日光下冷冽回眸收束" }
       ],
       videos: [
-        { label: "1221 网页 540p 精选预览（35s）", src: "assets/videos/raw-1221-web.mp4", poster: "assets/stills/raw-1221.jpg" }
+        { label: "1221 完整单集成片（全长 91s · 4K 源高清版）", src: "assets/videos/raw-1221-web.mp4", poster: "assets/stills/raw-1221.jpg" }
       ],
-      summary: "取自本地成品库的 4K 高规格完整单集（原片 91.4 秒），聚焦公开场合举证对质的强对白节奏、手持话筒/文件双重道具接触与微表情自然度。",
+      summary: "现已升级为完整 91.4 秒无删减单集成片（取自本地 4K 原片 1221_raw.mp4）：横跨媒体发布会持麦举证、签署文件、后台化妆镜对峙到落地窗高层对决，完整呈现一整集海外商业短剧的节奏起承转合。",
       sections: {
-        opening: "本地高规格 9:16 完整单集原始成片（1221_raw.mp4，原片 2160×3844、91.4 秒，网页提供 35 秒轻量流媒体预览）。",
-        scriptNarrative: "公开对质场合中，主角举起关键纸质证据面向话筒发声揭露真相，典型的海外商业短剧前 10 集「一卡」强反转高潮场。",
-        directorStatement: "在多道具（话筒 + 纸质证据）同时入画的情况下，严格保持人物面部视觉优先级，避免手部特写挤压情绪表演与口型清晰度。",
-        visualAesthetics: "冷灰工业背景衬托暗青缎面礼服与自然暖红唇色，柔和顶前散射光勾勒真实发丝与锁骨受光层次，杜绝过度磨皮塑料感。",
-        visualAssets: "严格控制纸质证据的朝向与手持高度，使其位于画幅下三分之一前景，既承担叙事证明又不遮挡口型发声。",
+        opening: "本地高规格 9:16 完整单集成片（1221_raw.mp4，原片 2160×3844 4K、全长 91.4 秒，网页端完整无删减转码播放，彻底替代此前 35 秒预览切片）。",
+        scriptNarrative: "一集贯穿三场高密度对手戏：公开场合面对媒体话筒亮出纸质证物 → 后台狭长化妆镜通道与对手正面交锋 → 高层落地窗前冷冽回眸收尾留钩，标准的前 10 集强反转叙事结构。",
+        directorStatement: "在话筒、纸质合同与镜面反射等多重道具与空间切换中，始终死守人物面部与听者反应的视觉优先级，让 91 秒全集一气呵成没有拖泥带水的废镜。",
+        visualAesthetics: "冷灰工业发布区、暖白环形化妆镜灯带与高挑城市天际线落地窗三段实光自然衔接，保留自然哑光肌理、发丝受光与暗青缎面质感。",
+        visualAssets: "严格控制话筒与纸质文件高度位于下三分之一前景，既承担叙事证明又不遮挡口型；后台镜区严控反射方向避免穿帮。",
         shots: [
-          { no: "镜01", tc: "0.00–8.00s", size: "中近景正面偏侧", focal: "85mm", motion: "微贴身跟拍", action: "主角持话筒举起证据纸张，眼神锐利扫过全场并清晰输出关键台词。", sound: "话筒轻微扩声质感 + 现场安静压迫感" }
+          { no: "场01 · 举证", tc: "00.0–32.0s", size: "中近景持麦举证", focal: "75mm", motion: "稳态直面镜头", action: "女主面对媒体话筒清晰亮出证据文件，从容反击并逐条核对合同条款。", sound: "话筒扩声质感 + 纸张翻页清脆声" },
+          { no: "场02 · 后台", tc: "32.0–65.0s", size: "狭长镜廊双人纵深", focal: "35mm → 65mm", motion: "轴线锁死", action: "后台化妆镜灯带纵深中双人迎面对峙，身高差与眼神夹角严密对位。", sound: "脚步停住 + 密闭室温下的锋利交锋" },
+          { no: "场03 · 落幅", tc: "65.0–91.4s", size: "高层落地窗回眸特写", focal: "85mm", motion: "冷冽定格留钩", action: "高层白昼天际线窗前完成最终摊牌，女主微侧背冷冽回眸收尾。", sound: "克制停顿留白直引下一集" }
         ],
-        promptTitle: "高密度对白与双道具控制策略",
-        promptRaw: "坚持「≤70–75 词/30秒」控本原则，关键转折台词必须在说话人清晰面部起音；前景道具明确界定发声空隙，严防话筒遮嘴导致口型崩坏。",
-        repairRecord: "优化纸张边缘遮挡与嘴部发声空间，确保高强度情绪台词的口型自然度。",
-        results: "交付 2160×3844 4K 完整 91 秒单集实片，作为竖屏强表演对白场面的核心样本。"
+        promptTitle: "完整单集高密度对白与跨场控本策略",
+        promptRaw: "坚持「≤70–75 词/30秒」控本与跨场情绪递进，91 秒三场戏各自锁定唯一主光源与道具位置，确保关键反转台词全部在清晰面部起音并配齐听者反应。",
+        repairRecord: "由原 35 秒预览版全面升级为 91.4 秒完整 4K 源成片，观众可直接检验整集完整叙事与剪辑连贯度。",
+        results: "完整交付 91.4 秒 4K 高完成度单集成片，可直接作为竖屏全集导演成片样片审阅。"
       }
     },
     {
       id: "a-witch-on-retainer",
-      num: "09",
+      num: "10",
       title: "A Witch on Retainer · 女巫的委托人",
       titleZh: "女巫的委托人 · EP05–08 二十段 221 镜站位返修",
       year: "2026",
@@ -567,7 +628,7 @@ Seedance 2.5，真人 9:16，全段 30.00 秒、11 镜，逐窗硬切，每镜�
     },
     {
       id: "a-tab-too-far",
-      num: "10",
+      num: "11",
       title: "A Tab Too Far",
       titleZh: "失控账单 · EP08–10 样片 20 帧抽帧深度复盘",
       year: "2026",
@@ -599,48 +660,6 @@ Seedance 2.5，真人 9:16，全段 30.00 秒、11 镜，逐窗硬切，每镜�
         promptRaw: "这三集的戏靠观众认清三样东西才成立：诺拉手机里的条码是谁的，礼物吊牌上署了谁的名，以及那叠现金此刻有没有交出去。制作时只有颁奖照片被当作独立道具制作，我把其他东西写进了分镜，却让模型自行决定它们长什么样、朝哪一面。这是资产判断失误。",
         repairRecord: "输出完整缺漏道具补图清单、收银台反打新增场景图词与关系镜重构方案，直接推动后续项目中“叙事道具 3 项证据测试”写入 V5.0 规范。",
         results: "形成行业稀缺的“成片抽帧 → 时码归因 → 资产补图 → 规范反哺”导演复盘闭环。"
-      }
-    },
-    {
-      id: "a-vow-under-fire",
-      num: "11",
-      title: "A Vow Under Fire",
-      titleZh: "烈火誓言 · 暗夜月光实片、状态机分镜与 82→99 分质检闭环",
-      year: "2026",
-      type: "海外 AI 短剧",
-      format: "9:16 竖屏 · EP22–24 16 段超分成片 + EP08–10 终审闭环",
-      aspect: "9:16",
-      role: "独立 AI 导演 / 状态机分镜 / 独立质检闭环",
-      roleFilter: "AI 导演",
-      nature: "16 段 1080p 超分成片 + 99 分质检标杆",
-      featured: true,
-      poster: "assets/stills/vow-ep24-s02-poster.jpg",
-      gallery: [
-        { src: "assets/stills/vow-ep24-s02-poster.jpg", caption: "EP24-S02 1080p 成片抽帧 · 深蓝月夜卧室母女捧脸情感特写" },
-        { src: "assets/stills/vow-ep24-moonlight.jpg", caption: "EP24-S02 1080p 成片抽帧 · 冷月逆光与泪光微表情层次" },
-        { src: "assets/visual-studies/scene-vow-masterbed.jpg", caption: "手搓场景锚点 · Moretti 庄园主卧夜间百叶月光（16:9 母图）" },
-        { src: "assets/visual-studies/scene-vow-study.jpg", caption: "手搓场景锚点 · Moretti 庄园书房夜间台灯暗调（16:9 母图）" },
-        { src: "assets/visual-studies/scene-vow-restaurant.jpg", caption: "手搓场景锚点 · 曼哈顿顶级餐厅大堂白天（16:9 母图）" }
-      ],
-      videos: [
-        { label: "EP24-S02 月夜主卧母女温情实片（30s · 1080p）", src: "assets/videos/vow-ep24-s02.mp4", poster: "assets/stills/vow-ep24-s02-poster.jpg" }
-      ],
-      summary: "现已升级收录 EP24 暗夜冷月主卧 1080p 真实成片与三幅庄园/曼哈顿手搓场景母图！同时本剧 EP01 车厢阻抗调度已写入《1-zxx-director-oc V3.0》核心教案，EP08–10 完成 82→99 分十维独立质检跃升。",
-      sections: {
-        opening: "《A Vow Under Fire》横跨 EP01 车厢阻抗教学实案、EP08–10 八段十维独立终审档案（82→99 分）与 EP22–24 共 16 段 1080p 超分成片实证。本案例集中体现冷峻黑帮家族氛围与柔情夜间母女戏的极大光影跨度。",
-        scriptNarrative: "表面是黑帮家族与曼哈顿权贵的冷血博弈，情绪底色则是母亲在暴风眼边缘拼死护住幼女的脆弱誓言。EP24 夜间卧室戏剥离一切外部喧嚣，用极安静的月夜对话把情感推至高潮。",
-        directorStatement: "确立“先清零硬冲突，再连带复算相邻剪点与状态机入/出状态”的严谨纪律；在 EP24 暗夜主卧戏中，严格用高窗深蓝月光勾勒侧脸轮廓，绝不强行打亮暗部，让眼角泪光成为画面唯一的高光焦点。",
-        visualAesthetics: "冷峻深蓝暗夜与经典胡桃木台灯暖调形成双极美学：书房与主卧强调大片真实黑位密度，曼哈顿餐厅则以高挑水晶灯与大理石对称构图建立权贵压迫感。",
-        visualAssets: "锁定曼哈顿顶级餐厅大堂、Moretti 庄园书房与主卧夜间手搓场景母图，严格管理母女丝绸睡衣、西装版本与跨集道具状态。",
-        shots: [
-          { no: "EP24-月夜", tc: "0.00–12.00s", size: "双人侧逆光中近景", focal: "65mm", motion: "静水般极稳构图", action: "深蓝月夜主卧床畔，母亲双手轻捧女儿泪眼脸颊，低声安抚。", sound: "极轻同期英语耳语 + 夜间寂静室温" },
-          { no: "EP24-泪光", tc: "12.00–24.00s", size: "幼女单人情绪特写", focal: "85mm", motion: "聚焦眸光反光", action: "冷月微光仅擦亮瞳孔泪痕与鼻尖，真实肌理毫无美颜塑化。", sound: "克制抽泣与轻柔回应" },
-          { no: "EP08-S4", tc: "初审 82 → 终审 98", size: "8/8 硬项通过", focal: "提分 +16", action: "清零硬项冲突并重算相邻双剪点后由 82 分跃升至 98 分，写入 V3.0 教案。", sound: "原声合成试读核准时长" }
-        ],
-        promptTitle: "独立导演十维质检判定表与状态机规范（源自原报告实录）",
-        promptRaw: "每段 ≥95 分，每个分项 ≥该项满分的 80%，八项硬核查（原话、剧情、角色、场景、空间、时长、格式、引用）同时通过：\nEP08-S1: 89 -> 98 (8/8) | EP08-S2: 84 -> 98 (8/8)\nEP08-S3: 92 -> 99 (8/8) | EP08-S4: 82 -> 98 (8/8)\nEP09-S1: 94 -> 98 (8/8) | EP09-S2: 89 -> 97.5 (8/8)\nEP09-S3: 89 -> 98.5 (8/8) | EP10-S1: 84 -> 96 (8/8)\n\n同步作为 1-zxx-director-oc V3.0 核心教案：skills/1-zxx-director-oc/references/core/10_vow_ep01_directing_case.md",
-        repairRecord: "逐段建立初审缺陷清单，优先修复原话/空间/引用硬冲突，再统一回检摄影与站位总栏一致性；EP22–24 全量完成 1080p 超分成片验收。",
-        results: "8/8 段突破 96–99 分终审线，叠加 EP24 高质感月夜实片与 V3.0 开源教案，实现从纸面质检到银幕成片的双重闭环。"
       }
     },
     {

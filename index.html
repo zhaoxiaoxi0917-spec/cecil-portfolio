@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CECIL ZHAO · 赵松杰 — AI 影视导演、剧本医生与多 Agent 制片架构师</title>
-  <meta name="description" content="赵松杰（Cecil Zhao / 赵小惜）：AI 影视导演与 AIGC 制片工作流架构师。滚动叙事作品集，收录跨题材精品 AI 短剧成片、0-zxx-script-doctor V1.1 与 1-zxx-director-oc V3.0 双旗舰开源体系及 9-Agent 可视化协同工作流。">
+  <meta name="description" content="赵松杰（Cecil Zhao / 赵小惜）：AI 影视导演与 AIGC 制片工作流架构师。滚动叙事交互作品集，收录跨题材高完成度 AI 短剧成片、4K 日夜改光交互对比、35mm 胶片时间轴、Codex × Antigravity 多 Agent 可视化与 V1→V3 演进实案。">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/scrolly.css">
@@ -20,32 +20,17 @@
       justify-content: space-between;
       overflow: hidden;
     }
-    .hero-bg-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      will-change: transform;
-    }
-    .hero-plate {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 700ms var(--ease-expo);
-    }
+    .hero-bg-layer { position: absolute; inset: 0; z-index: 0; will-change: transform; }
+    .hero-plate { position: absolute; inset: 0; opacity: 0; transition: opacity 700ms var(--ease-expo); }
     .hero-plate.active { opacity: 1; }
-    .hero-plate img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-    }
+    .hero-plate img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
     .hero-vignette {
       position: absolute;
       inset: 0;
       z-index: 1;
       background:
-        linear-gradient(180deg, rgba(18,21,19,0.72) 0%, rgba(18,21,19,0.28) 38%, rgba(18,21,19,0.86) 86%, rgba(18,21,19,0.97) 100%),
-        linear-gradient(90deg, rgba(18,21,19,0.82) 0%, rgba(18,21,19,0.34) 56%, rgba(18,21,19,0.24) 100%);
+        linear-gradient(180deg, rgba(18,21,19,0.72) 0%, rgba(18,21,19,0.26) 38%, rgba(18,21,19,0.86) 86%, rgba(18,21,19,0.97) 100%),
+        linear-gradient(90deg, rgba(18,21,19,0.84) 0%, rgba(18,21,19,0.34) 56%, rgba(18,21,19,0.22) 100%);
     }
     .hero-top, .hero-center, .hero-rail { position: relative; z-index: 2; }
     .hero-center { padding: 48px 0 40px; }
@@ -71,33 +56,27 @@
       font-size: 16px;
       line-height: 1.85;
       color: var(--ink-dark-2);
-      max-width: 560px;
+      max-width: 580px;
       margin-bottom: 34px;
     }
     .hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
-    /* Hero Plate Switcher */
-    .hero-switcher {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 28px;
-    }
+    .hero-switcher { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
     .plate-chip {
       font-family: var(--mono);
       font-size: 10px;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       padding: 6px 12px;
       border: 1px solid rgba(243, 240, 233, 0.24);
       color: rgba(243, 240, 233, 0.68);
-      background: rgba(18, 21, 19, 0.54);
+      background: rgba(18, 21, 19, 0.56);
       transition: all var(--t-fast) var(--ease-expo);
     }
     .plate-chip:hover,
     .plate-chip.active {
       border-color: var(--terracotta-hi);
       color: var(--paper);
-      background: rgba(139, 77, 59, 0.32);
+      background: rgba(139, 77, 59, 0.34);
     }
 
     .hero-rail {
@@ -140,24 +119,20 @@
       background: var(--charcoal-deep);
       overflow: hidden;
     }
-    .cinema-card-poster img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 520ms var(--ease-expo);
-    }
+    .cinema-card-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 520ms var(--ease-expo); }
     .cinema-card-pair:hover .cinema-card-poster img { transform: scale(1.035); }
     .cinema-card-badge {
       position: absolute;
       left: 12px;
       bottom: 12px;
-      background: rgba(18, 21, 19, 0.86);
+      background: rgba(18, 21, 19, 0.88);
       color: var(--paper);
       border: 1px solid rgba(243, 240, 233, 0.25);
       padding: 4px 8px;
       font-family: var(--mono);
       font-size: 9.5px;
       letter-spacing: 0.11em;
+      z-index: 3;
     }
     .cinema-card-body {
       padding: 24px 22px;
@@ -166,24 +141,9 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .cinema-card-title {
-      font-family: var(--serif-en);
-      font-size: clamp(22px, 2vw, 28px);
-      line-height: 1.18;
-      color: var(--ink);
-      margin: 6px 0 4px;
-    }
-    .cinema-card-zh {
-      font-family: var(--serif-zh);
-      font-size: 15px;
-      color: var(--terracotta);
-      margin-bottom: 10px;
-    }
-    .cinema-card-desc {
-      font-size: 13.5px;
-      line-height: 1.78;
-      color: var(--ink-2);
-    }
+    .cinema-card-title { font-family: var(--serif-en); font-size: clamp(22px, 2vw, 28px); line-height: 1.18; color: var(--ink); margin: 6px 0 4px; }
+    .cinema-card-zh { font-family: var(--serif-zh); font-size: 15px; color: var(--terracotta); margin-bottom: 10px; }
+    .cinema-card-desc { font-size: 13.5px; line-height: 1.78; color: var(--ink-2); }
     .cinema-card-actions {
       border-top: 1px solid var(--rule);
       padding-top: 14px;
@@ -194,62 +154,30 @@
       flex-wrap: wrap;
     }
 
-    /* Secondary 4-Up Screening Strip */
-    .reel-quad {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--gutter);
-    }
-    .quad-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-top: 1px solid var(--rule-strong);
-      padding-top: 16px;
-    }
-    .quad-frame {
-      position: relative;
-      aspect-ratio: 2 / 3;
-      background: var(--charcoal-deep);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .quad-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 480ms var(--ease-expo);
-    }
+    .reel-quad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+    .quad-card { display: flex; flex-direction: column; justify-content: space-between; border-top: 1px solid var(--rule-strong); padding-top: 16px; }
+    .quad-frame { position: relative; aspect-ratio: 2 / 3; background: var(--charcoal-deep); overflow: hidden; margin-bottom: 14px; }
+    .quad-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 480ms var(--ease-expo); }
     .quad-card:hover .quad-frame img { transform: scale(1.032); }
-    .quad-title {
-      font-family: var(--serif-en);
-      font-size: 19px;
-      line-height: 1.24;
-      color: var(--ink);
-      margin: 6px 0 4px;
-    }
-    .quad-zh {
-      font-size: 13px;
-      color: var(--ink-2);
-      line-height: 1.55;
-      margin-bottom: 12px;
-    }
-    .quad-foot {
-      border-top: 1px solid var(--rule);
-      padding-top: 10px;
+    .quad-title { font-family: var(--serif-en); font-size: 19px; line-height: 1.24; color: var(--ink); margin: 6px 0 4px; }
+    .quad-zh { font-size: 13px; color: var(--ink-2); line-height: 1.55; margin-bottom: 12px; }
+    .quad-foot { border-top: 1px solid var(--rule); padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    /* Full Episode Spotlight Banner (1221 91s Complete Episode) */
+    .full-ep-banner {
+      margin-top: 40px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-elev);
+      padding: 22px 26px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
     /* ACT 05 · DUAL FLAGSHIP SKILLS + DIRECTOR PROFILE */
-    .flagship-duo {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-      margin-bottom: 72px;
-    }
+    .flagship-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-bottom: 72px; }
     .skill-monolith {
       border: 1px solid var(--rule-strong);
       background: var(--paper-elev);
@@ -261,73 +189,18 @@
       min-width: 0;
       overflow-wrap: anywhere;
     }
-    .skill-monolith-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--rule);
-      flex-wrap: wrap;
-    }
-    .skill-monolith h3 {
-      font-family: var(--serif-en);
-      font-size: clamp(22px, 2.2vw, 30px);
-      color: var(--ink);
-      word-break: break-word;
-    }
-    .skill-monolith .sub-zh {
-      font-family: var(--serif-zh);
-      font-size: 17px;
-      color: var(--terracotta);
-      margin-top: 4px;
-    }
-    .skill-bullets {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      font-size: 14px;
-      line-height: 1.76;
-      color: var(--ink-2);
-    }
-    .skill-bullets li {
-      position: relative;
-      padding-left: 18px;
-      display: block;
-    }
-    .skill-bullets li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--terracotta);
-      font-family: var(--mono);
-    }
+    .skill-monolith-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+    .skill-monolith h3 { font-family: var(--serif-en); font-size: clamp(22px, 2.2vw, 30px); color: var(--ink); word-break: break-word; }
+    .skill-monolith .sub-zh { font-family: var(--serif-zh); font-size: 17px; color: var(--terracotta); margin-top: 4px; }
+    .skill-bullets { list-style: none; display: grid; gap: 10px; font-size: 14px; line-height: 1.76; color: var(--ink-2); }
+    .skill-bullets li { position: relative; padding-left: 18px; display: block; }
+    .skill-bullets li::before { content: "—"; position: absolute; left: 0; top: 0; color: var(--terracotta); font-family: var(--mono); }
 
-    /* Director Profile Band */
     .profile-l { grid-column: 1 / 6; }
     .profile-r { grid-column: 7 / 13; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
-    .director-quote {
-      font-family: var(--serif-zh);
-      font-size: clamp(24px, 2.5vw, 34px);
-      line-height: 1.4;
-      color: var(--ink);
-      border-left: 2px solid var(--terracotta);
-      padding-left: 22px;
-    }
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-      border-top: 1px solid var(--rule-strong);
-      padding-top: 24px;
-    }
-    .stat-val {
-      font-family: var(--serif-en);
-      font-size: clamp(28px, 2.8vw, 40px);
-      line-height: 1.05;
-      color: var(--ink);
-    }
+    .director-quote { font-family: var(--serif-zh); font-size: clamp(24px, 2.5vw, 34px); line-height: 1.4; color: var(--ink); border-left: 2px solid var(--terracotta); padding-left: 22px; }
+    .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; border-top: 1px solid var(--rule-strong); padding-top: 24px; }
+    .stat-val { font-family: var(--serif-en); font-size: clamp(28px, 2.8vw, 40px); line-height: 1.05; color: var(--ink); }
     .stat-lbl { font-size: 13px; color: var(--ink-2); margin-top: 8px; font-weight: 500; }
     .stat-src { font-size: 11px; color: var(--stone); margin-top: 4px; line-height: 1.5; }
 
@@ -339,7 +212,6 @@
     .career-col .org { font-size: 13px; color: var(--ink-2); margin-bottom: 10px; font-weight: 500; }
     .career-col p { font-size: 13px; color: var(--ink-2); line-height: 1.72; }
 
-    /* Responsive */
     @media (max-width: 1120px) {
       .lead-a, .lead-b { grid-column: 1 / -1; }
       .reel-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -365,10 +237,21 @@
     <div class="reel-progress-bar" id="reel-progress-bar"></div>
   </div>
 
-  <!-- Desktop Scroll-Narrative Vertical Chapter Rail -->
+  <!-- Live 24fps SMPTE Cinema Timecode HUD -->
+  <div class="tc-hud" aria-hidden="true">
+    <span class="tc-rec-dot"></span>
+    <span class="tc-act" id="tc-act-label">ACT 01 · OPENING</span>
+    <span class="tc-sep">|</span>
+    <span>24FPS</span>
+    <span class="tc-sep">|</span>
+    <span id="tc-smpte-val">00:00:00:00</span>
+  </div>
+
+  <!-- Desktop Compact Vertical Chapter Rail (Zero Content Overlap) -->
   <nav class="chapter-rail" aria-label="滚动叙事章节导航">
     <a href="#act-opening" class="active"><span>ACT 01 · OPENING</span><span class="rail-tick"></span></a>
     <a href="#act-craft"><span>ACT 02 · METHOD</span><span class="rail-tick"></span></a>
+    <a href="#act-filmstrip"><span>REEL · 35MM STRIP</span><span class="rail-tick"></span></a>
     <a href="#act-reel"><span>ACT 03 · SCREENING</span><span class="rail-tick"></span></a>
     <a href="#act-workflow"><span>ACT 04 · AGENTS</span><span class="rail-tick"></span></a>
     <a href="#act-director"><span>ACT 05 · SKILLS</span><span class="rail-tick"></span></a>
@@ -379,16 +262,16 @@
   <section class="hero" id="act-opening">
     <div class="hero-bg-layer" data-hero-parallax aria-hidden="true">
       <div class="hero-plate active" data-hero-plate="0">
-        <img src="assets/visual-studies/scene-omt-rain-hotel.jpg" alt="One More Tomorrow 波士顿雨夜酒店实景视觉">
+        <img src="assets/visual-studies/set-stregis-rain-street.jpg" alt="St. Regis 4K 雨夜街景与劳斯莱斯倒影">
       </div>
       <div class="hero-plate" data-hero-plate="1">
-        <img src="assets/visual-studies/scene-wolf-palace.jpg" alt="黑石王宫古典油画光影实景视觉">
+        <img src="assets/visual-studies/set-hawthorne-helipad.jpg" alt="Hawthorne 庄园夜间私人停机坪与喷泉实景">
       </div>
       <div class="hero-plate" data-hero-plate="2">
-        <img src="assets/visual-studies/scene-vow-study.jpg" alt="A Vow Under Fire 庄园书房暗夜视觉">
+        <img src="assets/visual-studies/scene-omt-rain-hotel.jpg" alt="One More Tomorrow 波士顿雨夜酒店实景视觉">
       </div>
       <div class="hero-plate" data-hero-plate="3">
-        <img src="assets/visual-studies/scene-indigo-stage.jpg" alt="靛蓝星幕复古音乐舞台视觉研究">
+        <img src="assets/visual-studies/set-western-cabin-night.jpg" alt="西部木屋暖炉火光暗夜视觉">
       </div>
     </div>
     <div class="hero-vignette" aria-hidden="true"></div>
@@ -401,18 +284,18 @@
         <h1 class="hero-h1">故事先于技术。</h1>
         <div class="hero-sub-en">Narrative Craft, Motivated Light &amp; Industrial AI Directing.</div>
         <p class="hero-lead">
-          把传统电影的场面调度、物理实光与表演呼吸，编译为面向生成式视频模型的可执行导演体系。从 <strong>0-zxx-script-doctor V1.1</strong> 剧本排雷，到 <strong>1-zxx-director-oc V3.0</strong> 状态机分镜与 <strong>9-Agent 协同管线</strong>——让每一帧 AI 影像都经得起银幕推敲。
+          把传统电影的场面调度、物理实光与表演呼吸，编译为跨 <strong>Codex × Antigravity</strong> 双平台演进的可执行导演系统。向下滚动拨动 24fps 时间码、拖拽 4K 日夜改光幕布、审阅 35mm 胶片接触印样与 <strong>9-Agent 演进图谱</strong>。
         </p>
         <div class="hero-cta-row">
           <a class="btn-paper" href="#act-craft">开启滚动叙事 · 走进导演台 ↓</a>
-          <a class="btn-ghost-dark" href="#act-reel">精选跨题材成片放映</a>
-          <a class="btn-ghost-dark" href="#act-workflow">查看 Agent 可视化工作流</a>
+          <a class="btn-ghost-dark" href="#act-reel">精选代表成片放映</a>
+          <a class="btn-ghost-dark" href="#act-workflow">Codex × Antigravity 工作流</a>
         </div>
-        <div class="hero-switcher" role="tablist" aria-label="切换片头剧场实景">
-          <button type="button" class="plate-chip active" data-switch-hero="0">01 · ONE MORE TOMORROW（精品现实）</button>
-          <button type="button" class="plate-chip" data-switch-hero="1">02 · BLACK-STONE PALACE（古典奇幻）</button>
-          <button type="button" class="plate-chip" data-switch-hero="2">03 · A VOW UNDER FIRE（暗夜悬疑）</button>
-          <button type="button" class="plate-chip" data-switch-hero="3">04 · INDIGO STAGE（舞台研究）</button>
+        <div class="hero-switcher" role="tablist" aria-label="切换片头 4K 剧场实景">
+          <button type="button" class="plate-chip active" data-switch-hero="0">01 · ST. REGIS 4K（雨夜街景）</button>
+          <button type="button" class="plate-chip" data-switch-hero="1">02 · HAWTHORNE（私人停机坪）</button>
+          <button type="button" class="plate-chip" data-switch-hero="2">03 · ONE MORE TOMORROW（波士顿雨夜）</button>
+          <button type="button" class="plate-chip" data-switch-hero="3">04 · WESTERN HEARTH（木屋炉火）</button>
         </div>
       </div>
     </div>
@@ -421,7 +304,7 @@
       <div class="wrap hero-rail-inner mono">
         <div><strong>ACT 01 / 06</strong> · SCROLL-NARRATIVE MONOGRAPH</div>
         <div><strong>SCRIPT DOCTOR V1.1</strong> × <strong>DIRECTOR OC V3.0</strong> · <strong>105/105 TESTS PASS</strong></div>
-        <div>SCROLL TO ENTER ↓</div>
+        <div>SCROLL TO SCRUB 24FPS REEL ↓</div>
       </div>
     </div>
   </section>
@@ -432,14 +315,14 @@
       <div class="wrap">
         <div class="sec-head" style="border-bottom-color:var(--rule-dark);">
           <div>
-            <div class="mono kicker" style="color:var(--terracotta-hi);">ACT 02 / SCROLL-NARRATIVE · AI 导演四阶工业闭环</div>
-            <h2 class="h2-sec" style="color:var(--paper);">向下滚动：拆解一部精品 AI 短剧如何诞生</h2>
+            <div class="mono kicker" style="color:var(--terracotta-hi);">ACT 02 / STICKY SCROLL-NARRATIVE · 交互式四阶导演闭环</div>
+            <h2 class="h2-sec" style="color:var(--paper);">向下滚动：在粘性放映台体验 AI 电影工业全链路</h2>
           </div>
-          <a class="link-underline" style="color:var(--paper);" href="directing.html">进入完整导演方法论实验室 →</a>
+          <a class="link-underline" style="color:var(--paper);" href="directing.html">进入 180° 轴线与分镜实验室 →</a>
         </div>
 
         <div class="scrolly-layout">
-          <!-- Sticky Left Cinema Viewport -->
+          <!-- Sticky Left Interactive Cinema Stage -->
           <div class="scrolly-stage-col">
             <div class="scrolly-viewport">
               <!-- Plate 0: Script Doctor V1.1 -->
@@ -473,33 +356,42 @@
                 </div>
               </div>
 
-              <!-- Plate 1: Art Direction & Motivated Lighting -->
+              <!-- Plate 1: INTERACTIVE DRAGGABLE 4K DAY <-> NIGHT RELIGHTING WIPE -->
               <div class="scrolly-plate" data-scrolly-plate="1">
-                <img src="assets/visual-studies/scene-wolf-palace.jpg" alt="黑石王宫手搓 16:9 空间与真实动机光母图">
+                <div class="wipe-stage wipe-stage--fill" data-wipe-slider style="--wipe: 52%;">
+                  <img class="wipe-img" src="assets/visual-studies/set-midtown-apt-night.jpg" alt="中城公寓 4K 保留陈设真夜景">
+                  <div class="wipe-before-wrap">
+                    <img class="wipe-img" src="assets/visual-studies/set-midtown-apt-day.jpg" alt="中城公寓 4K 清晨日景">
+                  </div>
+                  <span class="wipe-tag wipe-tag--l">◀ 4K 清晨日景（原母图）</span>
+                  <span class="wipe-tag wipe-tag--r">同机位真夜景改光（零陈设漂移） ▶</span>
+                  <div class="wipe-divider"><div class="wipe-knob">◀▶</div></div>
+                  <input class="wipe-range" type="range" min="4" max="96" value="52" aria-label="左右拖动对比 4K 同机位清晨日景与真夜景改光">
+                </div>
               </div>
 
-              <!-- Plate 2: Director OC V3.0 Live Cinema Preview (My Wolf King) -->
+              <!-- Plate 2: Live Muted Preview (Campus Kings EP05 Helicopter Transition) -->
               <div class="scrolly-plate" data-scrolly-plate="2">
                 <div class="scrolly-dual-vertical">
                   <div class="scrolly-dual-video-box">
-                    <video muted loop playsinline preload="metadata" poster="assets/stills/wolf-ep11-s01-poster.jpg">
-                      <source src="assets/videos/wolf-ep11-s01.mp4" type="video/mp4">
+                    <video muted loop playsinline preload="metadata" poster="assets/stills/ck-ep05-s02a-poster.jpg">
+                      <source src="assets/videos/ck-ep05-s02a.mp4" type="video/mp4">
                     </video>
                   </div>
                   <div class="scrolly-dual-meta">
                     <div>
                       <div class="mono" style="color:var(--terracotta-hi);">STAGE 03 · 1-ZXX-DIRECTOR-OC V3.0</div>
-                      <h4>极简纯绑定 × 状态机防跳变 × 古典油画实光</h4>
-                      <p>砍掉僵化的千剧一律胶片参数壳，改以 A/B/C/D 四级规则治理；用 <code>shot_table_check.py</code> 核验逐镜 <code>入状态→动作→出状态</code>，严格靠壁炉油灯与石门深蓝夜色分出权力距离。</p>
+                      <h4>高概念转场 × 私人直升机夜航调度</h4>
+                      <p>将原本超载的长段科学拆分为“跑车情绪→登机→城市夜空直升机航拍”与“停机坪降落→四人护送”，每段锁死单空间光源与载具物理状态，配 <code>shot_table_check.py</code> 双向防跳变。</p>
                     </div>
                     <div class="mono" style="color:var(--stone);border-top:1px solid var(--rule-dark);padding-top:10px;">
-                      REAL CLIP · MY WOLF KING EP11-S01 (1080P) · 19/19 OC TESTS PASS
+                      REAL CLIP · CAMPUS KINGS EP05 HELICOPTER (1080P)
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Plate 3: Prestige Cinema Delivery (One More Tomorrow) -->
+              <!-- Plate 3: Prestige Cinema Delivery (One More Tomorrow EP10) -->
               <div class="scrolly-plate" data-scrolly-plate="3">
                 <div class="scrolly-dual-vertical">
                   <div class="scrolly-dual-video-box">
@@ -510,8 +402,8 @@
                   <div class="scrolly-dual-meta">
                     <div>
                       <div class="mono" style="color:var(--terracotta-hi);">STAGE 04 · 1080P SCREENING &amp; FRAME AUDIT</div>
-                      <h4>从门缝光差到完整精剪成片</h4>
-                      <p>《One More Tomorrow》EP10 完整精剪成片（Distribution.mp4）：前 8 秒死守门外低视点与 3200K 门缝暖橙光，情绪靠光线边界而非夸张动作成立，同步沉淀为 V3.0 动态实光教案。</p>
+                      <h4>从门缝 3200K 光差到完整精剪成片</h4>
+                      <p>《One More Tomorrow》EP10 完整精剪成片（Distribution.mp4）：前 8 秒死守儿童低视点与门缝暖橙光，情绪靠光线边界与声音留白成立，同步沉淀为 V3.0 动态实光核心教案。</p>
                     </div>
                     <div class="mono" style="color:var(--stone);border-top:1px solid var(--rule-dark);padding-top:10px;">
                       REAL CLIP · ONE MORE TOMORROW EP10 DISTRIBUTION (80S)
@@ -537,49 +429,65 @@
             <article class="scrolly-step active" data-scrolly-step="0" data-code="STAGE 01 / 04" data-label="0-zxx-script-doctor V1.1 — 剧本排雷与风格圣经">
               <div class="mono scrolly-step-num">01 / SCRIPT DOCTOR · 0-ZXX-SCRIPT-DOCTOR V1.1</div>
               <h3>开机前先给剧本做“外科排雷”</h3>
-              <p>90% 的 AI 成片穿帮不是模型笨，而是原始粗放剧本里的动作跳步、超载对白与残缺资产图直接灌进了提示词。我研发了独立的剧本医生 Skill，先用 0-Token Python 脚本扫雷，再人工深度补全故事逻辑。</p>
+              <p>90% 的 AI 成片穿帮不是模型笨，而是原始粗放剧本里的动作跳步、超载对白与残缺资产图直接灌进了提示词。上游独立的剧本医生先用 0-Token Python 扫雷，再补全故事逻辑。</p>
               <ul class="scrolly-step-list">
                 <li><strong>零改剧情、零改一字英文原声</strong>：严格保护编剧台词与商业核心爽点。</li>
-                <li><strong>前置资产实图核查</strong>：在写第一镜之前，就把缺反打视角、脏底图与错道具全部拦截。</li>
+                <li><strong>前置资产实图核查</strong>：写第一镜之前，就把缺反打视角、脏底图与错道具全部拦截。</li>
                 <li><strong>确立整剧风格圣经</strong>：统一全剧色温、实光逻辑与表演质感基准。</li>
               </ul>
             </article>
 
-            <article class="scrolly-step" data-scrolly-step="1" data-code="STAGE 02 / 04" data-label="04/05 实景手搓锚点 — 空间真值与动机光">
-              <div class="mono scrolly-step-num">02 / ART DIRECTION · 视觉资产与世界坐标</div>
-              <h3>先建物理世界，再谈镜头与风格</h3>
-              <p>拒绝让视频模型在镜头切换时“临场瞎编背景”。通过手搓 16:9 高精度场景母图与 180° 反打机位扩展，在黑石王宫、波士顿雨夜酒店与曼哈顿餐厅里锁死门窗、桌椅与唯一主光源。</p>
+            <article class="scrolly-step" data-scrolly-step="1" data-code="STAGE 02 / 04" data-label="试试左右拖动左侧 4K 幕布：体验同机位零漂移日夜改光">
+              <div class="mono scrolly-step-num">02 / VISUAL ASSET CRAFT · 可拖动 4K 日夜改光体验</div>
+              <h3>先锁物理世界坐标，再自由切换日夜光影</h3>
+              <p><strong>（试试拖动左侧画面中的 ◀▶ 滑块！）</strong> 同一机位 4K 中城公寓从清晨斜阳切换为真夜室内暖灯，沙发、地毯、灯具、画框与窗格透视 100% 锁定零漂移——这就是四层真值资产体系的实战威力。</p>
               <ul class="scrolly-step-list">
-                <li><strong>四层真值隔离</strong>：人设只锁五官身形，场景只锁空间光照，场次临时态绝不污染母板。</li>
-                <li><strong>TARGET / CHANGE / PROTECTED 局改</strong>：单处穿帮只动授权像素，零破坏全集连续性。</li>
-                <li><strong>跨题材真实质感</strong>：从古典油画烛火到冷白希腊神殿，每部剧独立选光。</li>
+                <li><strong>四层真值隔离</strong>：人设只锁五官身形，场景只锁空间光照，临时态绝不污染底板。</li>
+                <li><strong>TARGET / CHANGE / PROTECTED 局改</strong>：单处修补只动授权像素，零破坏全集连续性。</li>
+                <li><strong>全机精选 20+ 幅视觉大板</strong>：现已完整陈列于 <a class="link-underline" style="color:var(--terracotta-hi);" href="visual.html">Visual Development 展厅 →</a></li>
               </ul>
             </article>
 
-            <article class="scrolly-step" data-scrolly-step="2" data-code="STAGE 03 / 04" data-label="1-zxx-director-oc V3.0 — 状态机分镜与电影直写">
+            <article class="scrolly-step" data-scrolly-step="2" data-code="STAGE 03 / 04" data-label="1-zxx-director-oc V3.0 — 高概念转场与状态机分镜">
               <div class="mono scrolly-step-num">03 / MASTER WORKBENCH · 1-ZXX-DIRECTOR-OC V3.0</div>
-              <h3>大师级导演工作台：释放创作自由，锁死物理底线</h3>
-              <p>全面重构至 V3.0：废除千剧一律的胶片参数套壳与误杀字数上限，建立 A/B/C/D 四级规则治理。以状态机逐镜分镜表（<code>入状态 → 动作 → 出状态</code>）配 <code>shot_table_check.py</code> 双向回核，彻底消灭换镜瞬移与 180° 轴线错位。</p>
+              <h3>大师级导演工作台：释放创意转场，锁死物理底线</h3>
+              <p>全面重构至 V3.0：废除千剧一律的胶片套壳与误杀字数上限，建立 A/B/C/D 四级规则治理。以状态机逐镜分镜表（入状态 → 动作 → 出状态）配 <code>shot_table_check.py</code> 双向回核，稳稳拿下直升机夜航、超跑转场与蓝冰沙反杀等高难场面。</p>
               <ul class="scrolly-step-list">
                 <li><strong>电影级直写表达</strong>：极简纯绑定 + 独立人物情绪弧线 + 去焦距黑话两段式微表演。</li>
-                <li><strong>15 个精准专题库</strong>：<code>read_reference.py</code> 按需调取实光、空间、剪接与三大完整实案。</li>
-                <li><strong>19/19 自动化单测全绿</strong>：所有状态机与原声冻结门禁本地毫秒级零成本校验。</li>
+                <li><strong>15 个精准专题库</strong>：<code>read_reference.py</code> 按需调取实光、空间与三大完整实案。</li>
+                <li><strong>19/19 新单测全绿</strong>：所有状态机与原声冻结门禁本地毫秒级零成本校验。</li>
               </ul>
             </article>
 
             <article class="scrolly-step" data-scrolly-step="3" data-code="STAGE 04 / 04" data-label="1080p 超分成片交付 — 独立质检与抽帧闭环">
               <div class="mono scrolly-step-num">04 / SCREENING &amp; QA · 1080p 成片交付闭环</div>
               <h3>独立裁判隔离质检，只拿经得起审视的实片说话</h3>
-              <p>坚持“导演与质检隔离”与“成片抽帧回溯”：独立 QA Agent 按 100 分制复审签发 SHA-256 凭据，再经批量自动化引擎以 1080p 超分无损归档并完成 <code>ffprobe</code> 验收与定向单镜精修。</p>
+              <p>坚持“导演与质检隔离”与“成片抽帧回溯”：独立 QA Agent 按 100 分制复审签发 SHA-256 凭据，再经抗卡死引擎以 12 路并发严格 1080p 超分归档并完成 <code>ffprobe</code> 验收。</p>
               <ul class="scrolly-step-list">
-                <li><strong>真实多题材实片验证</strong>：精品现实主义、暗黑宫廷奇幻、古希腊神话、都市悬疑全面落地。</li>
-                <li><strong>成片抽帧反哺规范</strong>：每次实拍穿帮诊断都沉淀为下一版 Skill 的确定性脚本门禁。</li>
-                <li><strong>严守作品集诚实红线</strong>：仅展映高完成度实证片段，拒绝堆砌穿帮素材充数。</li>
+                <li><strong>拒绝滥竽充数</strong>：严格剔除近期穿帮剧，只保留高完成度精品实片与完整单集成片。</li>
+                <li><strong>成片抽帧反哺 Agent</strong>：每次实拍复盘都沉淀为 V1 → V2 → V3 的工程级进化。</li>
+                <li><strong>跨题材完整验证</strong>：精品现实、豪门直升机转场、希腊神话终章、黑帮餐厅动作戏全面落地。</li>
               </ul>
             </article>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- PLAYFUL SCROLL-LINKED 35MM CINEMA CONTACT STRIP -->
+    <section class="filmstrip-band" id="act-filmstrip" data-filmstrip-band>
+      <div class="wrap filmstrip-meta">
+        <div>
+          <span class="mono" style="color:var(--terracotta-hi);">35MM CONTACT SHEET · 滚屏联动横向胶片抽帧带</span>
+          <span style="font-size:13px;color:var(--stone);margin-left:14px;">继续向下滚动即可横向拉动胶片带 · 点击任意底片放大细看</span>
+        </div>
+        <a class="link-underline" style="color:var(--paper);" href="visual.html">浏览全部 20+ 幅视觉资产大板 →</a>
+      </div>
+      <div class="sprockets" aria-hidden="true"></div>
+      <div class="filmstrip-viewport">
+        <div class="filmstrip-track" data-filmstrip-track id="filmstrip-mount"></div>
+      </div>
+      <div class="sprockets" aria-hidden="true"></div>
     </section>
 
     <!-- ACT 03 · CURATED CROSS-GENRE AI DRAMA SCREENING REEL -->
@@ -587,32 +495,45 @@
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <div>
-            <div class="mono kicker">ACT 03 / CURATED SCREENING REEL · 跨题材高完成度 AI 导演代表作</div>
-            <h2 class="h2-sec">六种截然不同的电影美学，全部可在线真实放映</h2>
+            <div class="mono kicker">ACT 03 / CURATED SCREENING REEL · 严选高完成度 AI 导演代表作</div>
+            <h2 class="h2-sec">六大高光代表剧目 + 完整单集成片，全部可在线真实放映</h2>
           </div>
           <a class="link-underline" href="films.html">浏览全部 16 项作品与归档 →</a>
         </div>
 
-        <!-- Lead Asymmetric Duo (One More Tomorrow + My Wolf King) -->
+        <!-- Lead Asymmetric Duo (One More Tomorrow 6 clips + Campus Kings EP05 Helicopter/Transitions) -->
         <div class="lead-duo" id="lead-duo-mount" data-reveal></div>
 
-        <!-- Secondary 4-Up Screening Strip (Typhon + Stone Husband + A Vow Under Fire + Bow Down) -->
+        <!-- Secondary 4-Up Screening Strip (Typhon EP22 + Stone Husband EP08 + Bow Down + A Vow Under Fire EP22-1) -->
         <div class="reel-quad" id="reel-quad-mount" data-reveal></div>
+
+        <!-- Complete 91s Finished Episode Banner (1221) -->
+        <div class="full-ep-banner" data-reveal>
+          <div>
+            <div class="mono" style="color:var(--terracotta);margin-bottom:6px;">FULL-LENGTH FINISHED EPISODE · 完整无删减单集成片实证</div>
+            <h3 class="serif-zh" style="font-size:22px;color:var(--ink);">《The Evidence Confrontation · 1221》— 全长 91.4 秒完整 4K 源单集成片</h3>
+            <p style="font-size:14px;color:var(--ink-2);margin-top:4px;">已由 35 秒切片升级为完整 91 秒全片放映，横跨发布会举证、后台化妆镜对峙与高层落地窗收尾三场戏。</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn-ink" data-play-id="evidence-confrontation-1221">▶ 放映 91s 完整成片</button>
+            <a class="btn-ghost-paper" href="project.html?id=evidence-confrontation-1221">查看拆解 →</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ACT 04 · INTERACTIVE MULTI-AGENT & DUAL-SKILL WORKFLOW VISUALIZER -->
+    <!-- ACT 04 · INTERACTIVE 3-TAB MULTI-AGENT & CODEX/ANTIGRAVITY COMMAND DECK -->
     <section class="sec-dark" id="act-workflow">
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <div>
-            <div class="mono kicker">ACT 04 / MULTI-AGENT WORKFLOW VISUALIZER · 工作流与 Agent 协同可视化</div>
-            <h2 class="h2-sec" style="color:var(--paper);">9-Agent × L0–L3 算力分层与双旗舰 Skill 协同架构</h2>
+            <div class="mono kicker">ACT 04 / MULTI-AGENT COMMAND DECK · CODEX × ANTIGRAVITY × V1→V3 演进可视化</div>
+            <h2 class="h2-sec" style="color:var(--paper);">9-Agent 协同图谱、双平台工程产出与三代演进实案</h2>
           </div>
-          <a class="link-underline" style="color:var(--paper);" href="ai-studio.html">查看完整 AI 工作室与单测账本 →</a>
+          <a class="link-underline" style="color:var(--paper);" href="ai-studio.html">进入完整 AI 工作室 →</a>
         </div>
-        <p style="font-size:15px;line-height:1.82;color:var(--ink-dark-2);max-width:740px;margin-bottom:32px;" data-reveal>
-          长剧工业化不能靠单个对话框死磕上下文。我将前期剧本排雷、视觉资产审图、导演分镜创作、0-Token 确定性脚本校验、独立上下文 QA 与 1080p 投产归档拆解为四层算力协作图谱——支持切换视图并点击任意节点查看真实契约与源码。
+        <p style="font-size:15px;line-height:1.82;color:var(--ink-dark-2);max-width:780px;margin-bottom:28px;" data-reveal>
+          支持切换顶部三个核心视图：<strong>01 实时 11 节点协同架构图</strong>（点击节点检视契约与源码）、<strong>02 Codex × Antigravity 双平台实战产出对照</strong>、以及 <strong>03 第一版 V1 → 第二版 V2 → 最新版 V3 的 Agent 演进史与三大真实优化案例</strong>。
         </p>
 
         <div id="home-agent-viz" data-reveal></div>
@@ -659,12 +580,12 @@
                 <span class="status-mark status-mark--live">19/19 TESTS PASS</span>
               </div>
               <h3 style="margin-top:16px;">1-zxx-director-oc</h3>
-              <div class="sub-zh">大师级短剧与影视导演工作台（融合重构版）</div>
-              <p style="font-size:14px;line-height:1.78;color:var(--ink-2);margin:14px 0 16px;">融合状态机分镜表回核骨架、A/B/C/D 四级规则治理与 5-3 电影直写表达；支持两轮共创与一键直出，A 轨标准七栏与 B 轨自由电影格式双轨并行。</p>
+              <div class="sub-zh">大师级短剧与影视导演工作台（Codex × Antigravity 融合版）</div>
+              <p style="font-size:14px;line-height:1.78;color:var(--ink-2);margin:14px 0 16px;">融合 Codex 状态机分镜表回核骨架、A/B/C/D 四级规则治理与 5-3 电影直写表达；支持两轮共创与一键直出，A 轨标准七栏与 B 轨自由电影格式双轨并行。</p>
               <ul class="skill-bullets">
                 <li><strong>破除模板套壳</strong>：砍掉千剧一律胶片壳与误杀字数上限，回归题材独立实光美学</li>
                 <li><strong>状态机双向回核</strong>：<code>shot_table_check.py</code> 锁死跨镜入/出状态与原声逐字零漂移</li>
-                <li><strong>15 专题按需查章</strong>：<code>read_reference.py</code> 精准索引实光、空间、<code>vow</code>/<code>omt</code>/<code>lake</code> 三大实案</li>
+                <li><strong>15 专题按需查章</strong>：<code>read_reference.py</code> 精准索引实光、空间与 <code>vow</code>/<code>omt</code>/<code>lake</code> 三大实案</li>
               </ul>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:16px;gap:12px;flex-wrap:wrap;">
@@ -724,7 +645,7 @@
             <div class="mono period">2026.06 – PRESENT</div>
             <h3>AI 影视导演 &amp; 工作流架构</h3>
             <div class="org">北京红棉小冰科技有限公司</div>
-            <p>负责海外真人 AI 短剧全流程导演与前 10 集一卡定调；沉淀 10 套核心 Skill、9-Agent 协同体系与 105 项自动化单测并脱敏开源。</p>
+            <p>负责海外真人 AI 短剧全流程导演与前 10 集一卡定调；跨 Codex × Antigravity 沉淀 10 套核心 Skill、9-Agent 协同体系与 105 项全绿单测。</p>
           </article>
           <article class="career-col">
             <div class="mono period">2025.07 – 2026.06</div>
@@ -758,39 +679,55 @@
   <script>
     CecilUI.renderNav("home", "dark");
     CecilUI.renderFooter();
+
+    // Populate Scroll-Driven 35mm Cinema Contact Strip BEFORE initAll() so scrollWidth calculates cleanly
+    const stripFrames = [
+      { no: "01A", src: "assets/visual-studies/set-stregis-rain-street.jpg", tag: "ST. REGIS 4K", title: "圣瑞吉正门外街 · 4K 雨夜陈设与劳斯莱斯倒影" },
+      { no: "02A", src: "assets/visual-studies/set-hawthorne-helipad.jpg", tag: "HAWTHORNE", title: "团宠小妹 EP05 · Hawthorne 庄园夜间私人停机坪" },
+      { no: "03A", src: "assets/stills/ck-ep05-heli-skyline.jpg", tag: "EP05 HELI", title: "团宠小妹 EP05 · 黑色私人直升机掠过城市夜空航拍" },
+      { no: "04A", src: "assets/stills/omt-ep10-s01-poster.jpg", tag: "OMT EP10", title: "One More Tomorrow EP10-S01 · 小男孩门缝暖光情绪特写" },
+      { no: "05A", src: "assets/stills/typhon-ep22-shaft.jpg", tag: "TYPHON EP22", title: "提丰与美杜莎 EP22 大结局 · 巨石神殿斜切冷白体积光" },
+      { no: "06A", src: "assets/stills/vow-ep22-slap.jpg", tag: "VOW EP22-1", title: "A Vow Under Fire EP22-1 · 曼哈顿顶级餐厅凌厉扇脸硬切" },
+      { no: "07A", src: "assets/stills/stone-ep08-splash.jpg", tag: "STONE EP08", title: "天降石夫 EP08 · 电光蓝冰沙反杀晕妆不可逆状态" },
+      { no: "08A", src: "assets/visual-studies/set-western-cabin-night.jpg", tag: "WESTERN", title: "西部木屋客厅夜间 · 暖壁炉火光高反差布光母图" },
+      { no: "09A", src: "assets/visual-studies/set-stregis-auction-hall.jpg", tag: "4K AUCTION", title: "圣瑞吉拍卖会主厅 · 4K 水晶吊灯与拱门空间精修" },
+      { no: "10A", src: "assets/visual-studies/set-hawthorne-garage.jpg", tag: "SUPERCAR", title: "Hawthorne 庄园玻璃超跑车库 · 夜间冷暖光源对照" }
+    ];
+    document.getElementById("filmstrip-mount").innerHTML = stripFrames.map(f => `
+      <figure class="strip-cell vf-frame" data-lightbox-img="${f.src}" data-lightbox-title="${f.no} · ${f.title}">
+        <img src="${f.src}" alt="${f.title}" decoding="async">
+        <figcaption class="strip-cell-cap"><strong>${f.no}</strong><span>${f.tag}</span></figcaption>
+      </figure>
+    `).join("");
+
     CecilScrolly.initAll();
-    CecilAgentViz.mount("home-agent-viz", { preset: "all" });
+    CecilAgentViz.mount("home-agent-viz", { preset: "all", tab: "graph" });
 
     // Hero Plate Switcher
     const heroPlates = Array.from(document.querySelectorAll("[data-hero-plate]"));
     const plateChips = Array.from(document.querySelectorAll("[data-switch-hero]"));
-    let activeHero = 0;
     function setHeroPlate(idx) {
-      activeHero = idx;
       heroPlates.forEach((p, i) => p.classList.toggle("active", i === idx));
       plateChips.forEach((c, i) => c.classList.toggle("active", i === idx));
     }
-    plateChips.forEach(c => {
-      c.addEventListener("click", () => setHeroPlate(Number(c.dataset.switchHero)));
-    });
+    plateChips.forEach(c => c.addEventListener("click", () => setHeroPlate(Number(c.dataset.switchHero))));
 
-    // Render Curated AI Drama Screening Reel (6 Proven High-Craft Cases strictly from verified archive)
+    // Render Curated AI Drama Screening Reel (01-06 Strictly User-Approved High-Craft Works)
     const projects = CECIL_SITE.projects;
     const byId = id => projects.find(x => x.id === id);
 
-    const leadIds = ["one-more-tomorrow", "my-wolf-king"];
+    const leadIds = ["one-more-tomorrow", "campus-kings-ep05"];
     const quadIds = ["typhon-unleashed", "destined-stone-husband", "bow-down-real-heiress", "a-vow-under-fire"];
 
-    const leadMount = document.getElementById("lead-duo-mount");
-    leadMount.innerHTML = leadIds.map((id, idx) => {
+    document.getElementById("lead-duo-mount").innerHTML = leadIds.map((id, idx) => {
       const p = byId(id);
       if (!p) return "";
       return `
         <article class="${idx === 0 ? "lead-a" : "lead-b"}">
           <div class="cinema-card-pair">
-            <a class="cinema-card-poster" href="project.html?id=${p.id}">
+            <a class="cinema-card-poster vf-frame" href="project.html?id=${p.id}">
               <img src="${p.poster}" alt="${p.title}" loading="lazy">
-              <span class="cinema-card-badge">${p.num} · ${p.videos.length} PLAYABLE CLIPS</span>
+              <span class="cinema-card-badge">0${idx + 1} · ${p.videos.length} PLAYABLE CLIPS</span>
             </a>
             <div class="cinema-card-body">
               <div>
@@ -803,7 +740,7 @@
               </div>
               <div class="cinema-card-actions">
                 <button type="button" class="btn-ink" style="padding:10px 18px;font-size:12px;" data-play-id="${p.id}">▶ 放映厅播放</button>
-                <a class="link-underline" href="project.html?id=${p.id}">10 段完整拆解 →</a>
+                <a class="link-underline" href="project.html?id=${p.id}">查看全部 ${p.videos.length} 段与拆解 →</a>
               </div>
             </div>
           </div>
@@ -811,17 +748,16 @@
       `;
     }).join("");
 
-    const quadMount = document.getElementById("reel-quad-mount");
-    quadMount.innerHTML = quadIds.map((id, qIdx) => {
+    document.getElementById("reel-quad-mount").innerHTML = quadIds.map((id, qIdx) => {
       const p = byId(id);
       if (!p) return "";
       return `
         <article class="quad-card">
           <div>
             <a href="project.html?id=${p.id}">
-              <div class="quad-frame">
+              <div class="quad-frame vf-frame">
                 <img src="${p.poster}" alt="${p.title}" loading="lazy">
-                <span class="cinema-card-badge">0${qIdx + 3} · ${p.aspect}</span>
+                <span class="cinema-card-badge">0${qIdx + 3} · ${p.videos.length} CLIPS</span>
               </div>
               <div class="mono" style="color:var(--terracotta);">${p.nature.split("（")[0]}</div>
               <h3 class="quad-title">${p.title}</h3>
@@ -837,8 +773,7 @@
     }).join("");
 
     // Render Profile Stats
-    const statsMount = document.getElementById("home-stats-mount");
-    statsMount.innerHTML = CECIL_SITE.profile.stats.map(s => `
+    document.getElementById("home-stats-mount").innerHTML = CECIL_SITE.profile.stats.map(s => `
       <div>
         <div class="stat-val">${s.value}</div>
         <div class="stat-lbl">${s.label}</div>
@@ -846,7 +781,7 @@
       </div>
     `).join("");
 
-    // Bind Screening Lightbox for all play buttons
+    // Bind Screening Lightbox
     document.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-play-id]");
       if (!btn) return;
