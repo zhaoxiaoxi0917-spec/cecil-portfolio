@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUDI 参考视频放映厅 · Screening Room</title>
+  <style>
+    /* ==========================================================================
+       CECIL UI ART DIRECTION · Screening Room Dark + Swiss Structural Index
+       OKLCH Perceptual Color System · Zero AI Slop · Native Aspect Preservation
+       ========================================================================== */
+    :root {
+      /* Surface Hierarchy (Warm Charcoal, never pure #000) */
+      --bg-canvas: #0E0D0C;
+      --bg-canvas: oklch(0.145 0.004 70);
+      --bg-subtle: #161514;
+      --bg-subtle: oklch(0.18 0.005 70);
+      --bg-raised: #1F1E1C;
+      --bg-raised: oklch(0.22 0.006 70);
+      --bg-mat: #121110;
+      --bg-mat: oklch(0.16 0.004 70);
+
+      /* Ink Hierarchy (Warm Off-White, APCA-compliant) */
+      --ink-primary: #ECEAE4;
+      --ink-primary: oklch(0.94 0.006 80);
+      --ink-secondary: #A6A39B;
+      --ink-secondary: oklch(0.72 0.008 75);
+      --ink-muted: #7B7870;
+      --ink-muted: oklch(0.58 0.008 75);
+
+      /* Hairline Borders */
+      --border-hairline: rgba(255, 255, 255, 0.10);
+      --border-hairline: oklch(1 0 0 / 10%);
+      --border-active: rgba(255, 255, 255, 0.26);
+      --border-active: oklch(1 0 0 / 26%);
+
+      /* Single Signature Accent: Tungsten Amber / Champagne Gold (<= 3% area) */
+      --accent: #C7A05B;
+      --accent: oklch(0.74 0.11 78);
+      --accent-dim: rgba(199, 160, 91, 0.16);
+
+      /* Typography */
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+      /* Fluid Type Scale (Minor Third / Editorial) */
+      --text-xs: clamp(0.72rem, 0.70rem + 0.1vw, 0.78rem);
+      --text-sm: clamp(0.84rem, 0.82rem + 0.12vw, 0.90rem);
+      --text-base: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --text-lg: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+      --text-xl: clamp(1.55rem, 1.35rem + 1.0vw, 2.25rem);
+      --text-2xl: clamp(2.0rem, 1.6rem + 2.0vw, 3.35rem);
+
+      /* 8px Spacing System & Grid */
+      --gutter: clamp(16px, 2vw, 28px);
+      --container-max: 1440px;
+      --container-pad: clamp(20px, 4vw, 56px);
+
+      /* Motion Curves (Expo Out & Fast Micro) */
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-micro: cubic-bezier(0.2, 0, 0, 1);
+      --dur-micro: 160ms;
+      --dur-struct: 360ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Film Grain Texture (<= 2.5% opacity, GPU-safe) */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Focus Ring Accessibility */
+    :focus-visible {
+      outline: 1.5px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Container */
+    .shell {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-left: var(--container-pad);
+      padding-right: var(--container-pad);
+    }
+
+    /* ==========================================================================
+       Swiss 12-Column Visual Grid Overlay (Toggle with 'G' key)
+       ========================================================================== */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 800;
+      display: none;
+    }
+    body.show-grid .grid-overlay {
+      display: block;
+    }
+    .grid-overlay-inner {
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gutter);
+    }
+    .grid-overlay-col {
+      background: rgba(199, 160, 91, 0.05);
+      border-left: 1px solid rgba(199, 160, 91, 0.14);
+      border-right: 1px solid rgba(199, 160, 91, 0.14);
+    }
+
+    /* ==========================================================================
+       Top Navigation Bar (Somesuch / Division Minimalism)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(14, 13, 12, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      color: var(--ink-primary);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 6px 0;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      position: relative;
+      transition: color var(--dur-micro) var(--ease-micro);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .tab-btn[aria-pressed="true"] {
+      color: var(--ink-primary);
+    }
+
+    .tab-btn[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-left: 5px;
+    }
+
+    .tab-btn[aria-pressed="true"] .tab-count {
+      color: var(--accent);
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 16px;
+      background: var(--border-hairline);
+    }
+
+    .view-toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .view-btn {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-micro);
+    }
+
+    .view-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .view-btn[aria-pressed="true"] {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       Editorial Header / Masthead (Asymmetric 12-Col)
+       ========================================================================== */
+    .masthead {
+      padding: clamp(40px, 6vw, 76px) 0 clamp(32px, 4vw, 48px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gutter);
+      align-items: end;
+    }
+
+    .masthead-main {
+      grid-column: 1 / span 7;
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 14px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .masthead-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+    }
+
+    .masthead-title {
+      font-size: var(--text-2xl);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .masthead-meta {
+      grid-column: 9 / span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .masthead-note {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.75;
+    }
+
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .spec-strip span strong {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       Section Header
+       ========================================================================== */
+    .reel-section {
+      padding: clamp(40px, 5vw, 64px) 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .reel-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .reel-section[hidden] {
+      display: none;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gutter);
+      align-items: baseline;
+      margin-bottom: clamp(24px, 3vw, 36px);
+    }
+
+    .section-num {
+      grid-column: 1 / span 2;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .section-title-wrap {
+      grid-column: 3 / span 6;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: var(--text-xl);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .section-desc {
+      grid-column: 9 / span 4;
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       STILLS VIEW: Native-Aspect Editorial Grids
+       ========================================================================== */
+    /* Drama Layout: Asymmetric 12-Col (Two 9:16 Portraits + One 16:9 Landscape) */
+    .drama-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gutter);
+      align-items: start;
+    }
+
+    .drama-grid .film-item[data-orient="portrait"] {
+      grid-column: span 3;
+    }
+
+    .drama-grid .film-item[data-orient="landscape"] {
+      grid-column: span 6;
+    }
+
+    /* Ads Layout: 12-Col Clean 3-Up / 2-Up Editorial Grid */
+    .ads-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(24px, 2.5vw, 36px) var(--gutter);
+      align-items: start;
+    }
+
+    .ads-grid .film-item {
+      grid-column: span 4;
+    }
+
+    /* Featured First 2 Ads in Asymmetric 6+6 Row for Editorial Rhythm */
+    .ads-grid .film-item:nth-child(1),
+    .ads-grid .film-item:nth-child(2) {
+      grid-column: span 6;
+    }
+
+    /* Film Item (Zero border-radius, Zero drop shadow, 1px hairline discipline) */
+    .film-item {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      group: true;
+    }
+
+    .film-frame {
+      position: relative;
+      width: 100%;
+      background-color: var(--bg-mat);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      transition: border-color var(--dur-micro) var(--ease-micro);
+    }
+
+    .film-item:hover .film-frame,
+    .film-item:focus-visible .film-frame {
+      border-color: var(--border-active);
+    }
+
+    /* Strictly preserve native aspect ratios */
+    .film-frame.ar-9-16 {
+      aspect-ratio: 9 / 16;
+    }
+    .film-frame.ar-16-9 {
+      aspect-ratio: 16 / 9;
+    }
+    .film-frame.ar-scope {
+      /* Preserve 2.34:1 inside 16:9 gallery mat with dark letterbox, zero crop */
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #090808;
+    }
+
+    .film-poster {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-struct) var(--ease-expo), opacity var(--dur-micro) var(--ease-micro);
+    }
+
+    .film-frame.ar-scope .film-poster {
+      object-fit: contain;
+    }
+
+    .film-item:hover .film-poster {
+      transform: scale(1.022);
+    }
+
+    /* Minimal Play Indicator (Top-Left Index + Bottom-Right Timecode + Center Play) */
+    .frame-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(14, 13, 12, 0.72) 0%,
+        rgba(14, 13, 12, 0.08) 38%,
+        rgba(14, 13, 12, 0.25) 100%
+      );
+      opacity: 0.78;
+      transition: opacity var(--dur-micro) var(--ease-micro);
+      pointer-events: none;
+    }
+
+    .film-item:hover .frame-scrim {
+      opacity: 0.48;
+    }
+
+    .frame-badge-tl {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-primary);
+      background: rgba(14, 13, 12, 0.74);
+      padding: 3px 7px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .frame-badge-br {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+      background: rgba(14, 13, 12, 0.78);
+      padding: 3px 7px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .play-trigger {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(236, 234, 228, 0.45);
+      background: rgba(14, 13, 12, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--dur-micro) var(--ease-micro),
+                  border-color var(--dur-micro) var(--ease-micro),
+                  transform var(--dur-micro) var(--ease-expo);
+    }
+
+    .play-trigger svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--ink-primary);
+      margin-left: 2px; /* optical centering for play triangle */
+      transition: fill var(--dur-micro) var(--ease-micro);
+    }
+
+    .film-item:hover .play-trigger {
+      border-color: var(--accent);
+      background: rgba(14, 13, 12, 0.85);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .film-item:hover .play-trigger svg {
+      fill: var(--accent);
+    }
+
+    .film-meta {
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .film-meta-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .film-title {
+      margin: 0;
+      font-size: var(--text-base);
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.4;
+      transition: color var(--dur-micro) var(--ease-micro);
+    }
+
+    .film-item:hover .film-title {
+      color: var(--accent);
+    }
+
+    .film-ratio {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .film-sub {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .film-tags {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       INDEX VIEW: Swiss Structural Ledger + Hover Preview
+       ========================================================================== */
+    .index-view {
+      display: none;
+      padding: clamp(32px, 4vw, 56px) 0;
+    }
+
+    body.mode-index .stills-view {
+      display: none;
+    }
+
+    body.mode-index .index-view {
+      display: block;
+    }
+
+    .index-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gutter);
+      align-items: start;
+    }
+
+    .index-table-wrap {
+      grid-column: 1 / span 8;
+    }
+
+    .index-header-row,
+    .index-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 110px 82px 72px;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .index-header-row {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-top: 0;
+    }
+
+    .index-row {
+      cursor: pointer;
+      transition: background var(--dur-micro) var(--ease-micro),
+                  border-color var(--dur-micro) var(--ease-micro);
+    }
+
+    .index-row:hover,
+    .index-row.is-hovered {
+      background: var(--bg-subtle);
+      border-bottom-color: var(--border-active);
+    }
+
+    .index-row[hidden] {
+      display: none;
+    }
+
+    .idx-code {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .idx-title-cell {
+      min-width: 0;
+    }
+
+    .idx-title {
+      font-size: var(--text-base);
+      font-weight: 500;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .idx-sub {
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .idx-cat,
+    .idx-ar,
+    .idx-dur {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .idx-dur {
+      text-align: right;
+    }
+
+    /* Sticky Right Preview Panel in Index Mode */
+    .index-preview-pane {
+      grid-column: 9 / span 4;
+      position: sticky;
+      top: 96px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      padding: 16px;
+    }
+
+    .preview-stage {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #090808;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 14px;
+    }
+
+    .preview-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .preview-caption-title {
+      margin: 0 0 6px 0;
+      font-size: var(--text-base);
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .preview-caption-note {
+      margin: 0 0 14px 0;
+      font-size: var(--text-xs);
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .preview-play-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background var(--dur-micro) var(--ease-micro), color var(--dur-micro) var(--ease-micro);
+    }
+
+    .preview-play-btn:hover {
+      background: var(--accent);
+      color: var(--bg-canvas);
+    }
+
+    /* ==========================================================================
+       Screening Room Lightbox (Dual-Mode: Portrait Split Stage vs Landscape Cinema)
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(10, 9, 8, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      opacity: 0;
+      transition: opacity var(--dur-struct) var(--ease-expo);
+    }
+
+    .lightbox.is-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lb-topbar {
+      height: 58px;
+      padding: 0 var(--container-pad);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .lb-position {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.16em;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+    }
+
+    .lb-position strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .lb-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lb-btn {
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.1em;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color var(--dur-micro) var(--ease-micro), color var(--dur-micro) var(--ease-micro);
+    }
+
+    .lb-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lb-stage {
+      flex: 1;
+      min-height: 0;
+      padding: clamp(16px, 2.5vw, 32px) var(--container-pad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    /* Landscape Cinema Layout */
+    .lb-content {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .lb-video-wrap {
+      width: 100%;
+      background: #050505;
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 70vh;
+    }
+
+    .lb-video-wrap video {
+      display: block;
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #050505;
+    }
+
+    .lb-info {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--gutter);
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .lb-info-main {
+      grid-column: 1 / span 7;
+    }
+
+    .lb-info-specs {
+      grid-column: 8 / span 5;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      align-content: start;
+    }
+
+    /* Portrait 9:16 Split Cinema Stage (Film Portfolio Spec) */
+    .lb-content.is-portrait {
+      max-width: 1020px;
+      display: grid;
+      grid-template-columns: minmax(280px, 42%) 1fr;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+    }
+
+    .lb-content.is-portrait .lb-video-wrap {
+      max-height: 78vh;
+    }
+
+    .lb-content.is-portrait .lb-video-wrap video {
+      max-height: 78vh;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .lb-content.is-portrait .lb-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .lb-content.is-portrait .lb-info-specs {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .lb-title {
+      margin: 0 0 8px 0;
+      font-size: var(--text-xl);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .lb-desc {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.75;
+    }
+
+    .lb-spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lb-spec-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .lb-spec-val {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-primary);
+    }
+
+    .lb-disclaimer {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border-left: 2px solid var(--accent);
+      font-size: var(--text-xs);
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-keys {
+      font-family: var(--font-mono);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+      margin-right: 4px;
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints (12 -> 8 -> 4 Col)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .masthead-main { grid-column: 1 / span 12; }
+      .masthead-meta { grid-column: 1 / span 12; }
+
+      .section-num { grid-column: 1 / span 12; }
+      .section-title-wrap { grid-column: 1 / span 12; }
+      .section-desc { grid-column: 1 / span 12; }
+
+      .drama-grid .film-item[data-orient="portrait"] { grid-column: span 6; }
+      .drama-grid .film-item[data-orient="landscape"] { grid-column: span 12; }
+
+      .ads-grid .film-item,
+      .ads-grid .film-item:nth-child(1),
+      .ads-grid .film-item:nth-child(2) {
+        grid-column: span 6;
+      }
+
+      .index-table-wrap { grid-column: 1 / span 12; }
+      .index-preview-pane { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner {
+        height: auto;
+        padding: 12px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .brand-sub { display: none; }
+      .topbar-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .drama-grid .film-item[data-orient="portrait"],
+      .drama-grid .film-item[data-orient="landscape"],
+      .ads-grid .film-item,
+      .ads-grid .film-item:nth-child(1),
+      .ads-grid .film-item:nth-child(2) {
+        grid-column: span 12;
+      }
+
+      .index-header-row,
+      .index-row {
+        grid-template-columns: 44px 1fr 64px;
+      }
+      .idx-cat, .idx-ar, .index-header-row .col-cat, .index-header-row .col-ar {
+        display: none;
+      }
+
+      .lb-content.is-portrait {
+        grid-template-columns: 1fr;
+      }
+      .lb-info {
+        display: flex;
+        flex-direction: column;
+      }
+      .lb-actions .lb-hide-sm {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Swiss 12-Col Visual Grid Overlay (Press 'G' to toggle) -->
+  <div class="grid-overlay" aria-hidden="true">
+    <div class="shell grid-overlay-inner">
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div><div class="grid-overlay-col"></div>
+    </div>
+  </div>
+
+  <!-- Minimalist Fixed Header -->
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand-mark">
+        <span class="brand-wordmark">AUDI</span>
+        <span class="brand-sub">参考视频放映厅 · SCREENING ROOM</span>
+      </div>
+
+      <div class="topbar-controls">
+        <nav class="nav-group" aria-label="视频分类筛选">
+          <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">
+            全部<span class="tab-count">11</span>
+          </button>
+          <button class="tab-btn" type="button" data-filter="drama" aria-pressed="false">
+            AI 短剧<span class="tab-count">03</span>
+          </button>
+          <button class="tab-btn" type="button" data-filter="ad" aria-pressed="false">
+            AI 广告片<span class="tab-count">08</span>
+          </button>
+        </nav>
+
+        <span class="divider-v" aria-hidden="true"></span>
+
+        <div class="view-toggle" role="group" aria-label="视图切换">
+          <button class="view-btn" type="button" data-view="stills" aria-pressed="true">STILLS</button>
+          <button class="view-btn" type="button" data-view="index" aria-pressed="false">INDEX</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Asymmetric Editorial Masthead -->
+    <section class="masthead">
+      <div class="shell masthead-grid">
+        <div class="masthead-main">
+          <p class="masthead-kicker">SAIC AUDI E7X · VIDEO REFERENCE ARCHIVE</p>
+          <h1 class="masthead-title">项目参考视频合集</h1>
+        </div>
+        <div class="masthead-meta">
+          <p class="masthead-note">
+            收录本提案引用的 11 条行业与平台公开视频参考（3 条 AI 短剧 + 8 条 AI 汽车广告与影像短片）。所有影片均已转为通用 H.264 格式，点击任意画面即可直接播放。
+          </p>
+          <div class="spec-strip">
+            <span>TOTAL <strong>11 FILMS</strong></span>
+            <span>CODEC <strong>H.264 / AAC</strong></span>
+            <span>ASPECT <strong>9:16 · 16:9 · 2.34:1</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STILLS CURATED VIEW -->
+    <div class="stills-view" id="stillsView">
+      <!-- Section 01: AI Short Drama -->
+      <section class="reel-section" id="secDrama" data-section="drama">
+        <div class="shell">
+          <div class="section-head">
+            <span class="section-num">01 / DRAMA</span>
+            <div class="section-title-wrap">
+              <h2 class="section-title">AI 短剧参考案例</h2>
+            </div>
+            <p class="section-desc">
+              美妆品牌定制 AI 短剧与平台爆款标杆，重点参考人物建模精度、情绪反转节奏与产品融入方式。保留 9:16 竖屏与 16:9 横屏原始画幅。
+            </p>
+          </div>
+          <div class="drama-grid" id="dramaGrid"></div>
+        </div>
+      </section>
+
+      <!-- Section 02: AI Commercials & Short Films -->
+      <section class="reel-section" id="secAds" data-section="ad">
+        <div class="shell">
+          <div class="section-head">
+            <span class="section-num">02 / COMMERCIAL</span>
+            <div class="section-title-wrap">
+              <h2 class="section-title">AI 汽车广告与影像短片参考</h2>
+            </div>
+            <p class="section-desc">
+              海外创作者 AI 汽车 Spec 广告（非品牌官方投放）及高规格 AI 视觉短片，用于对标 E7X「城市坐标」与「相伴美好」系列的电影级光影质感。
+            </p>
+          </div>
+          <div class="ads-grid" id="adsGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SWISS INDEX LEDGER VIEW -->
+    <section class="index-view" id="indexView" aria-label="档案列表视图">
+      <div class="shell index-layout">
+        <div class="index-table-wrap">
+          <div class="index-header-row" aria-hidden="true">
+            <span>NO.</span>
+            <span>TITLE / NOTE</span>
+            <span class="col-cat">CATEGORY</span>
+            <span class="col-ar">ASPECT</span>
+            <span style="text-align:right">TIME</span>
+          </div>
+          <div id="indexRows"></div>
+        </div>
+
+        <aside class="index-preview-pane" id="indexPreview" aria-label="影片静帧预览">
+          <div class="preview-stage">
+            <img id="previewImg" src="" alt="" />
+          </div>
+          <h3 class="preview-caption-title" id="previewTitle"></h3>
+          <p class="preview-caption-note" id="previewNote"></p>
+          <button class="preview-play-btn" type="button" id="previewPlayBtn">PLAY FILM ↗</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>注：本页收录影片均为行业/平台公开参考案例（海外 Spec 广告非品牌官方投放），仅供提案内部观摩与质感对标使用。</span>
+      <div class="footer-keys" aria-hidden="true">
+        <span><span class="kbd">ESC</span>关闭播放器</span>
+        <span><span class="kbd">←</span><span class="kbd">→</span>切换影片</span>
+        <span><span class="kbd">G</span>12列网格</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Screening Room Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <div class="lb-topbar">
+      <div class="lb-position" id="lbPosition"><strong>01</strong> / 11 · AI SHORT DRAMA</div>
+      <div class="lb-actions">
+        <button class="lb-btn" type="button" id="lbPrev" aria-label="上一部影片">← PREV</button>
+        <button class="lb-btn" type="button" id="lbNext" aria-label="下一部影片">NEXT →</button>
+        <a class="lb-btn lb-hide-sm" id="lbRawLink" href="#" target="_blank" rel="noopener">新标签打开原片 ↗</a>
+        <button class="lb-btn" type="button" id="lbClose" aria-label="关闭播放器">CLOSE [ESC]</button>
+      </div>
+    </div>
+
+    <div class="lb-stage" id="lbStage">
+      <div class="lb-content" id="lbContent">
+        <div class="lb-video-wrap">
+          <video id="lbVideo" controls playsinline preload="metadata"></video>
+        </div>
+
+        <div class="lb-info">
+          <div class="lb-info-main">
+            <h2 class="lb-title" id="lbTitle"></h2>
+            <p class="lb-desc" id="lbDesc"></p>
+            <div class="lb-disclaimer" id="lbDisclaimer"></div>
+          </div>
+          <div class="lb-info-specs" id="lbSpecs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         Verified Local Video Catalog (Relative paths: works directly via file://)
+         ====================================================================== */
+      const FILMS = [
+        // --- 01 / AI 短剧参考 (3) ---
+        {
+          id: "D01",
+          category: "drama",
+          categoryLabel: "AI 短剧",
+          title: "欧诗漫 ·《我倒要看看，是什么匣子值黄金万两》",
+          subtitle: "美妆品牌定制 AI 短剧 · 悬念开场与强品牌记忆点",
+          note: "参考要点：古风与品牌核心卖点自然绑定，竖屏 9:16 构图紧凑，人物建模稳定度与情绪张力可直接对标城市/女频精品短剧。",
+          disclaimer: "行业公开参考案例（非本工作室作品）。",
+          src: "case_videos/D01_oushiman_drama.mp4",
+          poster: "case_videos/D01_oushiman_drama_poster.jpg",
+          duration: "02:44",
+          resolution: "720 × 1280",
+          aspect: "9:16 竖屏",
+          orient: "portrait",
+          arClass: "ar-9-16",
+          size: "25.9 MB"
+        },
+        {
+          id: "D03",
+          category: "drama",
+          categoryLabel: "AI 短剧",
+          title: "@咔咔ca ·《爱上姐姐，当然是姐姐的错》",
+          subtitle: "即梦平台爆款 AI 短剧 · 合集 5863.8 万播放",
+          note: "参考要点：抖音/红果受众偏好的高颜值建模、人设反差与高频情绪反转，验证强网感 AI 短剧的自然破圈能力。",
+          disclaimer: "平台公开参考案例（非本工作室作品）。",
+          src: "case_videos/D03_kaka_drama.mp4",
+          poster: "case_videos/D03_kaka_drama_poster.jpg",
+          duration: "02:27",
+          resolution: "720 × 1280",
+          aspect: "9:16 竖屏",
+          orient: "portrait",
+          arClass: "ar-9-16",
+          size: "19.1 MB"
+        },
+        {
+          id: "D02",
+          category: "drama",
+          categoryLabel: "AI 短剧",
+          title: "珀莱雅 ·《TA 不按剧本走》第 2 集",
+          subtitle: "美妆品牌 AI 韩剧 · 电影级横屏叙事与精品光影",
+          note: "参考要点：横屏 16:9 精致剧集质感，反套路轻喜剧与高审美服化道，适合作为 AUDI 中高端都市情感短剧的画面标杆。",
+          disclaimer: "行业公开参考案例（非本工作室作品）。",
+          src: "case_videos/D02_proya_drama.mp4",
+          poster: "case_videos/D02_proya_drama_poster.jpg",
+          duration: "04:00",
+          resolution: "1280 × 720",
+          aspect: "16:9 横屏",
+          orient: "landscape",
+          arClass: "ar-16-9",
+          size: "25.3 MB"
+        },
+
+        // --- 02 / AI 汽车广告与视觉短片参考 (8) ---
+        {
+          id: "A04",
+          category: "ad",
+          categoryLabel: "AI 汽车广告",
+          title: "Volvo · For Life",
+          subtitle: "海外 AI Spec 广告 · 家庭温情与安全感叙事",
+          note: "参考要点：克制的北欧电影影调与真情实感调度，直接对标 E7X「AUDI · 相伴美好」系列的情感温度。",
+          disclaimer: "海外创作者 AI Spec 商业短片参考（非品牌官方投放，非本工作室作品）。",
+          src: "case_videos/A04_volvo.mp4",
+          poster: "case_videos/A04_volvo_poster.jpg",
+          duration: "00:48",
+          resolution: "1280 × 720",
+          aspect: "16:9 横屏",
+          orient: "landscape",
+          arClass: "ar-16-9",
+          size: "16.2 MB"
+        },
+        {
+          id: "A07",
+          category: "ad",
+          categoryLabel: "AI 汽车广告",
+          title: "BMW M8 · Hyperrealistic Cinematic Car Film",
+          subtitle: "Nano Banana × Higgsfield · 暗夜金属质感与高动态运镜",
+          note: "参考要点：冷峻暗夜棚拍光影、车身漆面高光反射与贴地疾驰镜头，对标 E7X 车身工业美学与 Light Frame 视觉呈现。",
+          disclaimer: "海外创作者 AI Spec 商业短片参考（非品牌官方投放，非本工作室作品）。",
+          src: "case_videos/A07_bmw_m8.mp4",
+          poster: "case_videos/A07_bmw_m8_poster.jpg",
+          duration: "00:30",
+          resolution: "1280 × 720",
+          aspect: "16:9 横屏",
+          orient: "landscape",
+          arClass: "ar-16-9",
+          size: "4.8 MB"
+        },
+        {
+          id: "A05",
+          category: "ad",
+          categoryLabel: "AI 汽车广告",
+          title: "Lincoln · Spec Commercial",
+          subtitle: "Runway Gen-3 · 静谧豪华氛围与城市夜景",
+          note: "参考要点：沉稳从容的节奏与低饱和城市光影，适合作为 E7X 都市商务与静谧座舱片段的氛围参照。",
+          disclaimer: "海外创作者 AI Spec 商业短片参考（非品牌官方投放，非本工作室作品）。",
+          src: "case_videos/A05_lincoln.mp4",
+          poster: "case_videos/A05_lincoln_poster.jpg",
+          duration: "00:43",
+          resolution: "1280 × 720",
+          aspect: "16:9 横屏",
+          orient: "landscape",
+          arClass: "ar-16-9",
+          size: "7.4 MB"
+        },
+        {
+          id: "A06",
+          category: "ad",
+          categoryLabel: "AI 汽车广告",
+          title: "Ferrari · Spec Commercial",
+          subtitle: "2.34:1 宽银幕 · 极速剪辑与引擎声画节奏",
+          note: "参考要点：宽银幕构图、机械细节微距与强节拍剪辑，展示 AI 生成复杂高速动态镜头的可行性。",
+          disclaimer: "海外创作者 AI Spec 商业短片参考（非品牌官方投放，非本工作室作品）。",
+          src: "case_videos/A06_ferrari.mp4",
+          poster: "case_videos/A06_ferrari_poster.jpg",
+          duration: "00:47",
+          resolution: "1280 × 548",
+          aspect: "2.34:1 宽银幕",
+          orient: "landscape",
+          arClass: "ar-scope",
+          size: "16.4 MB"
+        },
+        {
+          id: "A08",
+          category: "ad",
+          categoryLabel: "AI 汽车广告",
+          title: "Tesla Cybertruck · The Future",
+          subtitle: "海外 AI Spec 广告 · 先锋科技感与建筑空间美学",
+          note: "参考要点：几何建筑与未来感车型的视觉对话，可直接迁移至「AUDI · 城市坐标」寻找建筑隐藏字母的先锋表达。",
+          disclaimer: "海外创作者 AI Spec 商业短片参考（非品牌官方投放，非本工作室作品）。",
+          src: "case_videos/A08_tesla_cybertruck.mp4",
+          poster: "case_videos/A08_tesla_cybertruck_poster.jpg",
+          duration: "00:46",
+          resolution: "1280 × 720",
+          aspect: "16:9 横屏",
+          orient: "landscape",
+          arClass: "ar-16-9",
+          size: "7.5 MB"
+        },
+        {
+          id: "A01",
+          category: "ad",
+          categoryLabel: "AI 影像短片",
+          title: "AI 广告短片 · 雪山篇",
+          subtitle: "高规格视觉短片 · 极致自然风光与宏大空间调度",
+          note: "参考要点：突破实拍地理与天气限制的宏大外景生成能力，适合低成本复现跨省多城市奇观镜头。",
+          disclaimer: "行业公开 AI 影像参考案例（非本工作室作品）。",
+          src: "case_videos/A01_ai_ad_snow.mp4",
+          poster: "case_videos/A01_ai_ad_snow_poster.jpg",
+          duration: "01:00",
+          resolution: "1280 × 720",
+          aspect: "16:9 横屏",
+          orient: "landscape",
+          arClass: "ar-16-9",
+          size: "8.0 MB"
+        },
+        {
+          id: "A02",
+          category: "ad",
+          categoryLabel: "AI 影像短片",
+          title: "AI 广告短片 · 足球篇",
+          subtitle: "两分钟叙事短片 · 群像运动与高燃剪辑张力",
+          note: "参考要点：长时长（02:00）多人物复杂动作一致性与情绪递进，验证 1–2 分钟品牌系列短片的叙事承载力。",
+          disclaimer: "行业公开 AI 影像参考案例（非本工作室作品）。",
+          src: "case_videos/A02_ai_ad_football.mp4",
+          poster: "case_videos/A02_ai_ad_football_poster.jpg",
+          duration: "02:00",
+          resolution: "1280 × 720",
+          aspect: "16:9 横屏",
+          orient: "landscape",
+          arClass: "ar-16-9",
+          size: "16.4 MB"
+        },
+        {
+          id: "A03",
+          category: "ad",
+          categoryLabel: "AI 影像短片",
+          title: "AI 影像短片 · 第三篇",
+          subtitle: "30 秒高密度视觉短片 · 创意转场与风格化表达",
+          note: "参考要点：30 秒短平快视觉锤，展示洗脑节奏剪辑与高记忆点转场在短视频传播中的爆发力。",
+          disclaimer: "行业公开 AI 影像参考案例（非本工作室作品）。",
+          src: "case_videos/A03_ai_short_03.mp4",
+          poster: "case_videos/A03_ai_short_03_poster.jpg",
+          duration: "00:30",
+          resolution: "1280 × 720",
+          aspect: "16:9 横屏",
+          orient: "landscape",
+          arClass: "ar-16-9",
+          size: "5.6 MB"
+        }
+      ];
+
+      // State
+      let currentFilter = "all";
+      let activeIndex = -1;
+      let hoveredIndex = 0;
+
+      // DOM refs
+      const dramaGrid = document.getElementById("dramaGrid");
+      const adsGrid = document.getElementById("adsGrid");
+      const secDrama = document.getElementById("secDrama");
+      const secAds = document.getElementById("secAds");
+      const indexRows = document.getElementById("indexRows");
+
+      const previewImg = document.getElementById("previewImg");
+      const previewTitle = document.getElementById("previewTitle");
+      const previewNote = document.getElementById("previewNote");
+      const previewPlayBtn = document.getElementById("previewPlayBtn");
+
+      const lightbox = document.getElementById("lightbox");
+      const lbContent = document.getElementById("lbContent");
+      const lbVideo = document.getElementById("lbVideo");
+      const lbPosition = document.getElementById("lbPosition");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbDesc = document.getElementById("lbDesc");
+      const lbDisclaimer = document.getElementById("lbDisclaimer");
+      const lbSpecs = document.getElementById("lbSpecs");
+      const lbRawLink = document.getElementById("lbRawLink");
+
+      function createPlaySvg() {
+        return `<svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,1.5 14.5,8 3,14.5"/></svg>`;
+      }
+
+      // Render Stills Cards
+      function renderStills() {
+        dramaGrid.innerHTML = "";
+        adsGrid.innerHTML = "";
+
+        FILMS.forEach((film, idx) => {
+          const card = document.createElement("article");
+          card.className = "film-item";
+          card.dataset.index = String(idx);
+          card.dataset.orient = film.orient;
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", `播放 ${film.title}（${film.duration}）`);
+
+          card.innerHTML = `
+            <div class="film-frame ${film.arClass}">
+              <img class="film-poster" src="${film.poster}" alt="${film.title}" loading="lazy" decoding="async" />
+              <div class="frame-scrim" aria-hidden="true"></div>
+              <span class="frame-badge-tl">${film.id}</span>
+              <span class="frame-badge-br">${film.duration}</span>
+              <div class="play-trigger" aria-hidden="true">${createPlaySvg()}</div>
+            </div>
+            <div class="film-meta">
+              <div class="film-meta-top">
+                <h3 class="film-title">${film.title}</h3>
+                <span class="film-ratio">${film.aspect}</span>
+              </div>
+              <p class="film-sub">${film.subtitle}</p>
+            </div>
+          `;
+
+          card.addEventListener("click", () => openLightbox(idx));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox(idx);
+            }
+          });
+
+          if (film.category === "drama") {
+            dramaGrid.appendChild(card);
+          } else {
+            adsGrid.appendChild(card);
+          }
+        });
+      }
+
+      // Render Swiss Index Table
+      function renderIndex() {
+        indexRows.innerHTML = "";
+        FILMS.forEach((film, idx) => {
+          const row = document.createElement("div");
+          row.className = "index-row";
+          row.dataset.index = String(idx);
+          row.dataset.category = film.category;
+          row.tabIndex = 0;
+          row.setAttribute("role", "button");
+          row.setAttribute("aria-label", `播放 ${film.title}`);
+
+          row.innerHTML = `
+            <span class="idx-code">${film.id}</span>
+            <div class="idx-title-cell">
+              <div class="idx-title">${film.title}</div>
+              <div class="idx-sub">${film.subtitle}</div>
+            </div>
+            <span class="idx-cat">${film.categoryLabel}</span>
+            <span class="idx-ar">${film.aspect}</span>
+            <span class="idx-dur">${film.duration}</span>
+          `;
+
+          row.addEventListener("mouseenter", () => updateIndexPreview(idx));
+          row.addEventListener("focus", () => updateIndexPreview(idx));
+          row.addEventListener("click", () => openLightbox(idx));
+          row.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox(idx);
+            }
+          });
+
+          indexRows.appendChild(row);
+        });
+        updateIndexPreview(0);
+      }
+
+      function updateIndexPreview(idx) {
+        const film = FILMS[idx];
+        if (!film) return;
+        hoveredIndex = idx;
+        previewImg.src = film.poster;
+        previewImg.alt = film.title;
+        previewTitle.textContent = `${film.id} · ${film.title}`;
+        previewNote.textContent = film.note;
+
+        document.querySelectorAll(".index-row").forEach((el) => {
+          el.classList.toggle("is-hovered", Number(el.dataset.index) === idx);
+        });
+      }
+
+      previewPlayBtn.addEventListener("click", () => openLightbox(hoveredIndex));
+
+      // Filter Logic
+      function applyFilter(filter) {
+        currentFilter = filter;
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter));
+        });
+
+        secDrama.hidden = filter === "ad";
+        secAds.hidden = filter === "drama";
+
+        let firstVisible = -1;
+        document.querySelectorAll(".index-row").forEach((row) => {
+          const match = filter === "all" || row.dataset.category === filter;
+          row.hidden = !match;
+          if (match && firstVisible === -1) {
+            firstVisible = Number(row.dataset.index);
+          }
+        });
+        if (firstVisible !== -1) {
+          updateIndexPreview(firstVisible);
+        }
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+      });
+
+      // View Mode Switch (Stills vs Index)
+      document.querySelectorAll(".view-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.view;
+          document.body.classList.toggle("mode-index", mode === "index");
+          document.querySelectorAll(".view-btn").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b.dataset.view === mode));
+          });
+        });
+      });
+
+      // Lightbox Helpers
+      function getVisibleIndices() {
+        return FILMS
+          .map((f, i) => ({ f, i }))
+          .filter(({ f }) => currentFilter === "all" || f.category === currentFilter)
+          .map(({ i }) => i);
+      }
+
+      function openLightbox(idx) {
+        const film = FILMS[idx];
+        if (!film) return;
+        activeIndex = idx;
+
+        const list = getVisibleIndices();
+        const pos = Math.max(1, list.indexOf(idx) + 1);
+        const posStr = String(pos).padStart(2, "0");
+        const totalStr = String(list.length).padStart(2, "0");
+
+        lbPosition.innerHTML = `<strong>${posStr}</strong> / ${totalStr} · ${film.id} · ${film.categoryLabel}`;
+        lbTitle.textContent = film.title;
+        lbDesc.textContent = film.note;
+        lbDisclaimer.textContent = film.disclaimer;
+        lbRawLink.href = film.src;
+
+        lbSpecs.innerHTML = `
+          <div class="lb-spec-item"><span class="lb-spec-label">DURATION</span><span class="lb-spec-val">${film.duration}</span></div>
+          <div class="lb-spec-item"><span class="lb-spec-label">ASPECT</span><span class="lb-spec-val">${film.aspect}</span></div>
+          <div class="lb-spec-item"><span class="lb-spec-label">RESOLUTION</span><span class="lb-spec-val">${film.resolution}</span></div>
+          <div class="lb-spec-item"><span class="lb-spec-label">FILE SIZE</span><span class="lb-spec-val">${film.size} · H.264</span></div>
+        `;
+
+        lbContent.classList.toggle("is-portrait", film.orient === "portrait");
+
+        // Load and autoplay selected video
+        lbVideo.pause();
+        lbVideo.poster = film.poster;
+        lbVideo.src = film.src;
+        lbVideo.load();
+
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        const playPromise = lbVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            // Autoplay fallback: user can click native play control
+          });
+        }
+      }
+
+      function closeLightbox() {
+        lbVideo.pause();
+        lbVideo.removeAttribute("src");
+        lbVideo.load();
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        activeIndex = -1;
+      }
+
+      function stepLightbox(delta) {
+        if (activeIndex === -1) return;
+        const list = getVisibleIndices();
+        const curPos = list.indexOf(activeIndex);
+        if (curPos === -1 || list.length <= 1) return;
+        const nextPos = (curPos + delta + list.length) % list.length;
+        openLightbox(list[nextPos]);
+      }
+
+      document.getElementById("lbClose").addEventListener("click", closeLightbox);
+      document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+      document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+
+      // Click backdrop to close
+      document.getElementById("lbStage").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeLightbox();
+      });
+
+      // Keyboard Controls
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+
+        if (lightbox.classList.contains("is-open")) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            closeLightbox();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            stepLightbox(-1);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            stepLightbox(1);
+          } else if (e.key === " " && e.target !== lbVideo) {
+            e.preventDefault();
+            if (lbVideo.paused) lbVideo.play();
+            else lbVideo.pause();
+          }
+          return;
+        }
+
+        if (e.key === "g" || e.key === "G") {
+          document.body.classList.toggle("show-grid");
+        }
+      });
+
+      // Init
+      renderStills();
+      renderIndex();
+    })();
+  </script>
+</body>
+</html>
