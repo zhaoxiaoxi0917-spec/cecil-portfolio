@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZXX 审片台 V6 · 实时批注与 AI 定点返修工作台</title>
+  <style>
+    :root {
+      --bg: #101312;
+      --bg-2: #161A18;
+      --surface: #1C211F;
+      --rule: rgba(243, 240, 233, 0.12);
+      --rule-strong: rgba(243, 240, 233, 0.24);
+      --ink: #F3F0E9;
+      --ink-2: #C8C1B4;
+      --stone: #8A8479;
+      --terracotta: #C87F67;
+      --terracotta-dim: rgba(200, 127, 103, 0.16);
+      --ok: #3EB489;
+      --warn: #E2B354;
+      --danger: #E05A47;
+      --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+    body { display: flex; flex-direction: column; }
+
+    button, select, input {
+      font-family: inherit; color: var(--ink); background: var(--surface);
+      border: 1px solid var(--rule-strong); font-size: 12px;
+    }
+    button { cursor: pointer; padding: 5px 10px; transition: border-color .16s, background .16s; }
+    button:hover { border-color: var(--terracotta); }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 1px solid var(--terracotta); outline-offset: 2px; }
+
+    .btn-terra { background: var(--terracotta); color: #101312; border-color: var(--terracotta); font-weight: 600; }
+    .btn-terra:hover { filter: brightness(1.08); }
+    .btn-active { border-color: var(--terracotta); background: var(--terracotta-dim); color: var(--ink); }
+
+    .studio-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 14px; background: var(--bg-2); border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+    .studio-bar-l, .studio-bar-r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .studio-brand {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--terracotta);
+      padding-right: 10px; border-right: 1px solid var(--rule); font-weight: 600;
+    }
+    .seg-btn { padding: 4px 10px; font-size: 11.5px; background: transparent; border-color: var(--rule); }
+    .seg-btn.active { background: var(--terracotta-dim); border-color: var(--terracotta); color: var(--ink); }
+    .status-pill {
+      font-family: var(--mono); font-size: 10px; padding: 3px 8px;
+      border: 1px solid rgba(62, 180, 137, 0.45); color: var(--ok); background: rgba(62, 180, 137, 0.08);
+    }
+
+    .workspace {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(320px, 46%) minmax(360px, 54%);
+    }
+
+    .monitor-col {
+      display: flex; flex-direction: column; min-height: 0;
+      border-right: 1px solid var(--rule); background: #0C0E0D; padding: 12px; gap: 10px;
+    }
+    .monitor-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 10.5px; color: var(--stone);
+    }
+    .monitor-head strong { color: var(--ink); font-weight: 600; }
+    .video-stage {
+      position: relative; flex: 1; min-height: 220px; display: flex; align-items: center; justify-content: center;
+      background: #070908; border: 1px solid var(--rule); overflow: hidden;
+    }
+    .video-box { position: relative; height: 100%; max-width: 100%; aspect-ratio: 9 / 16; background: #000; }
+    .video-box video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .vf-overlay { position: absolute; inset: 0; pointer-events: none; display: none; }
+    .vf-overlay.on { display: block; }
+    .vf-safe-bottom {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 18%;
+      border-top: 1px dashed rgba(200, 127, 103, 0.78); background: rgba(200, 127, 103, 0.08);
+    }
+    .vf-safe-bottom span {
+      position: absolute; top: 3px; right: 6px; font-family: var(--mono); font-size: 9px; color: var(--terracotta);
+    }
+    .vf-cross {
+      position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%, -50%);
+      border-left: 1px solid rgba(243,240,233,0.35); border-top: 1px solid rgba(243,240,233,0.35);
+    }
+    .vf-corner { position: absolute; width: 12px; height: 12px; border-color: rgba(243,240,233,0.45); border-style: solid; border-width: 0; }
+    .vf-tl { top: 8px; left: 8px; border-top-width: 1px; border-left-width: 1px; }
+    .vf-tr { top: 8px; right: 8px; border-top-width: 1px; border-right-width: 1px; }
+    .vf-bl { bottom: 8px; left: 8px; border-bottom-width: 1px; border-left-width: 1px; }
+    .vf-br { bottom: 8px; right: 8px; border-bottom-width: 1px; border-right-width: 1px; }
+
+    .roi-layer { position: absolute; inset: 0; pointer-events: none; }
+    .roi-layer.drawing { pointer-events: auto; cursor: crosshair; }
+    .roi-box { position: absolute; border: 2px solid var(--danger); background: rgba(224, 90, 71, 0.14); pointer-events: none; }
+    .roi-box span {
+      position: absolute; top: -18px; left: -2px; background: var(--danger); color: #fff;
+      font-family: var(--mono); font-size: 9.5px; padding: 1px 5px; white-space: nowrap;
+    }
+
+    .tc-chip {
+      position: absolute; top: 8px; left: 8px; background: rgba(10, 12, 11, 0.82);
+      border: 1px solid var(--rule); padding: 2px 6px; font-family: var(--mono); font-size: 10px;
+      color: var(--ink); pointer-events: none; z-index: 5;
+    }
+    .shot-chip {
+      position: absolute; top: 8px; right: 8px; max-width: 48%;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      background: rgba(200, 127, 103, 0.92); color: #101312; padding: 2px 6px;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700; pointer-events: none; z-index: 5;
+    }
+
+    .monitor-controls { display: grid; gap: 8px; }
+    .scrub-track { position: relative; height: 22px; display: flex; align-items: center; cursor: pointer; }
+    .scrub-rail { width: 100%; height: 3px; background: rgba(243, 240, 233, 0.18); position: relative; }
+    .scrub-fill { height: 100%; width: 0%; background: var(--terracotta); }
+    .scrub-tick { position: absolute; top: -4px; width: 1px; height: 11px; background: rgba(243, 240, 233, 0.45); pointer-events: none; }
+    .cue-pin {
+      position: absolute; top: -9px; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg);
+      background: var(--terracotta); border: 1px solid #101312; cursor: pointer; z-index: 4;
+    }
+    .ctrl-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ctrl-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+    .note-composer { background: var(--bg-2); border: 1px solid var(--rule); padding: 9px 10px; display: grid; gap: 7px; }
+    .composer-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .composer-top select { padding: 4px 7px; font-size: 11px; }
+    .composer-time {
+      font-family: var(--mono); font-size: 11px; color: var(--terracotta);
+      padding: 3px 7px; background: var(--terracotta-dim); border: 1px solid rgba(200,127,103,0.4);
+    }
+    .composer-input-row { display: flex; gap: 6px; }
+    .composer-input-row input { flex: 1; padding: 6px 9px; font-size: 12px; }
+
+    .insp-col { display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
+    .insp-tabs { display: flex; border-bottom: 1px solid var(--rule); background: var(--bg-2); }
+    .insp-tab {
+      flex: 1; padding: 10px 8px; background: transparent; border: none; border-bottom: 2px solid transparent;
+      color: var(--stone); font-size: 12px; font-weight: 500; text-align: center;
+    }
+    .insp-tab.active { color: var(--ink); border-bottom-color: var(--terracotta); background: rgba(200, 127, 103, 0.08); }
+    .insp-pane { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: 14px; }
+    .insp-pane.active { display: block; }
+
+    .meta-strip {
+      font-family: var(--mono); font-size: 10.5px; color: var(--stone);
+      padding: 7px 10px; background: var(--bg-2); border: 1px solid var(--rule); margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .script-card {
+      padding: 10px 12px; border: 1px solid var(--rule); background: var(--bg-2);
+      margin-bottom: 8px; cursor: pointer; transition: border-color .16s, background .16s;
+    }
+    .script-card:hover { border-color: var(--rule-strong); }
+    .script-card.is-live { border-color: var(--terracotta); background: var(--terracotta-dim); }
+    .script-card .line-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--terracotta); margin-bottom: 4px; }
+    .script-card .en-line { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .script-card .zh-line { font-size: 12px; color: var(--ink-2); }
+
+    .col-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .col-chip { padding: 8px 10px; background: var(--bg-2); border: 1px solid var(--rule); font-size: 11.5px; line-height: 1.55; color: var(--ink-2); }
+    .col-chip strong { display: block; font-family: var(--mono); font-size: 10px; color: var(--terracotta); margin-bottom: 3px; }
+    .shot-card {
+      padding: 10px 12px; border: 1px solid var(--rule); background: var(--bg-2);
+      margin-bottom: 8px; cursor: pointer; transition: border-color .18s, background .18s;
+    }
+    .shot-card.is-live { border-color: var(--terracotta); background: rgba(200, 127, 103, 0.14); }
+    .shot-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+    .shot-card-head .shot-num { font-family: var(--mono); font-size: 11px; color: var(--terracotta); font-weight: 700; }
+    .shot-card-head .shot-time { font-family: var(--mono); font-size: 10.5px; color: var(--stone); }
+    .shot-card p { font-size: 12px; line-height: 1.65; color: var(--ink-2); }
+    .shot-asset-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+    .shot-asset-tag { font-family: var(--mono); font-size: 10px; padding: 1px 6px; background: rgba(255,255,255,0.04); border: 1px solid var(--rule); color: var(--ink-2); }
+
+    .assets-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .asset-card { background: var(--bg-2); border: 1px solid var(--rule); overflow: hidden; cursor: pointer; transition: border-color .18s; }
+    .asset-card.is-live { border-color: var(--terracotta); box-shadow: inset 0 0 0 1px var(--terracotta); }
+    .asset-card img { width: 100%; height: 132px; object-fit: cover; display: block; background: #0a0c0b; }
+    .asset-card-body { padding: 8px 9px; }
+    .asset-slot-row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--terracotta); margin-bottom: 3px; }
+    .asset-card-body h4 { font-size: 12px; color: var(--ink); margin-bottom: 2px; }
+    .asset-card-body p { font-size: 11px; color: var(--stone); line-height: 1.45; }
+
+    .note-item { padding: 10px 11px; border: 1px solid var(--rule); background: var(--bg-2); margin-bottom: 8px; display: grid; gap: 6px; }
+    .note-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .note-left { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11px; flex-wrap: wrap; }
+    .bucket-badge { font-family: var(--mono); font-size: 10px; padding: 2px 6px; border: 1px solid var(--rule-strong); color: var(--ink); }
+    .bucket-FAST_CLIP { border-color: rgba(62,180,137,0.6); color: var(--ok); }
+    .bucket-VIDEO_REVISION { border-color: rgba(200,127,103,0.7); color: var(--terracotta); }
+    .bucket-ASSET_FIX { border-color: rgba(226,179,84,0.7); color: var(--warn); }
+    .note-text { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+
+    .dispatch-panel { margin-top: 12px; border: 1px solid var(--terracotta); background: rgba(200, 127, 103, 0.06); padding: 12px; display: grid; gap: 10px; }
+    .dispatch-slate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .slate-step { padding: 7px 8px; border: 1px solid var(--rule); background: var(--bg-2); font-family: var(--mono); font-size: 10.5px; color: var(--stone); transition: all .25s; }
+    .slate-step.done { border-color: var(--ok); color: var(--ok); background: rgba(62, 180, 137, 0.1); }
+    .slate-step.active { border-color: var(--terracotta); color: var(--ink); background: var(--terracotta-dim); }
+    .capsule-pre {
+      background: #0B0D0C; border: 1px solid var(--rule); padding: 10px;
+      font-family: var(--mono); font-size: 11px; line-height: 1.6; color: #D7D0C4;
+      white-space: pre-wrap; max-height: 210px; overflow-y: auto;
+    }
+
+    .zoom-modal { position: fixed; inset: 0; background: rgba(8, 10, 9, 0.92); z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .zoom-modal.open { display: flex; }
+    .zoom-box { max-width: 780px; width: 100%; background: var(--bg-2); border: 1px solid var(--rule-strong); padding: 14px; }
+    .zoom-box img { width: 100%; max-height: 70vh; object-fit: contain; display: block; background: #000; }
+
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: var(--bg); padding: 6px 14px; font-family: var(--mono);
+      font-size: 11.5px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 900px) {
+      html, body { overflow: auto; height: auto; }
+      .workspace { grid-template-columns: 1fr; }
+      .monitor-col { border-right: none; border-bottom: 1px solid var(--rule); }
+      .video-stage { height: 420px; }
+      .col-summary-grid, .assets-grid, .dispatch-slate { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="studio-bar-l">
+      <span class="studio-brand">ZXX 审片台 V6 · SCREENING &amp; REVISION STUDIO</span>
+      <button type="button" class="seg-btn active" data-seg="EP14-S04">EP14-S04 · 98.5 S+ 尾鳍蹬壁反杀 (26s)</button>
+      <button type="button" class="seg-btn" data-seg="EP14-S06">EP14-S06 · 97.0 S+ 祭坛微距OS伏击 (22s)</button>
+    </div>
+    <div class="studio-bar-r">
+      <span class="status-pill">MCP: zxx-studio-mcp · 6 TOOLS</span>
+      <span class="status-pill">DRAFT-FIRST · 0 自动扣费</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="monitor-col">
+      <div class="monitor-head">
+        <strong id="monTitle"></strong>
+        <span id="monMeta"></span>
+      </div>
+
+      <div class="video-stage">
+        <div class="video-box" id="videoBox">
+          <video id="revVideo" playsinline preload="metadata"></video>
+          <div class="vf-overlay" id="vfOverlay">
+            <div class="vf-corner vf-tl"></div><div class="vf-corner vf-tr"></div>
+            <div class="vf-corner vf-bl"></div><div class="vf-corner vf-br"></div>
+            <div class="vf-cross"></div>
+            <div class="vf-safe-bottom"><span>9:16 底部 18% UI/字幕安全区</span></div>
+          </div>
+          <div class="roi-layer" id="roiLayer"></div>
+          <div class="tc-chip" id="tcChip">00:00.0 / 00:26.0</div>
+          <div class="shot-chip" id="shotChip">镜01</div>
+        </div>
+      </div>
+
+      <div class="monitor-controls">
+        <div class="scrub-track" id="scrubTrack" title="点击或拖动跳转，菱形钉为实时审片批注">
+          <div class="scrub-rail" id="scrubRail">
+            <div class="scrub-fill" id="scrubFill"></div>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <button type="button" id="btnPlay" class="btn-terra">▶ 播放</button>
+            <button type="button" id="btnStepBack" title="后退 0.5 秒">−0.5s</button>
+            <button type="button" id="btnStepFwd" title="前进 0.5 秒">+0.5s</button>
+            <button type="button" id="btnSpeed">1.0x</button>
+            <button type="button" id="btnMute">🔊 原声</button>
+          </div>
+          <div class="ctrl-group">
+            <button type="button" id="btnVf">⊞ 光学框线</button>
+            <button type="button" id="btnRoi">⬚ 红框标注</button>
+            <button type="button" id="btnClearRoi" style="display:none;">清框</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-composer">
+        <div class="composer-top">
+          <span class="composer-time" id="compTime">@ 00:00.0 · 镜01</span>
+          <select id="compCategory" aria-label="批注分类">
+            <option value="画面穿帮">画面穿帮</option>
+            <option value="站位越轴">站位越轴</option>
+            <option value="动作节奏">动作节奏</option>
+            <option value="服装道具">服装道具</option>
+            <option value="建议重抽">建议重抽</option>
+          </select>
+          <select id="compBucket" aria-label="四桶路由建议">
+            <option value="FAST_CLIP">FAST_CLIP · 0元剪辑救</option>
+            <option value="VERIFY">VERIFY · 30s 核实</option>
+            <option value="ASSET_FIX">ASSET_FIX · 补修底图</option>
+            <option value="VIDEO_REVISION" selected>VIDEO_REVISION · 局部返修</option>
+          </select>
+          <span id="compRoiBadge" style="font-family:var(--mono);font-size:10px;color:var(--danger);display:none;">已附 ROI 红框</span>
+        </div>
+        <div class="composer-input-row">
+          <input type="text" id="compText" placeholder="输入实时审片批注（自动抓当前时间码与镜号，回车直接钉入时间轴）..." />
+          <button type="button" id="btnAddNote" class="btn-terra">＋ 钉入审片单</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="insp-col">
+      <div class="insp-tabs" role="tablist">
+        <button type="button" class="insp-tab active" data-itab="prompt">01 七栏提示词 (同步)</button>
+        <button type="button" class="insp-tab" data-itab="script">02 剧本与冻结原声</button>
+        <button type="button" class="insp-tab" data-itab="assets">03 手搓资产图</button>
+        <button type="button" class="insp-tab" data-itab="review">04 审片单 &amp; AI 返修 <span id="noteCountBadge" style="color:var(--terracotta);font-family:var(--mono);"></span></button>
+      </div>
+
+      <div class="insp-pane active" data-ipane="prompt" id="panePrompt"></div>
+      <div class="insp-pane" data-ipane="script" id="paneScript"></div>
+      <div class="insp-pane" data-ipane="assets" id="paneAssets"></div>
+      <div class="insp-pane" data-ipane="review" id="paneReview"></div>
+    </section>
+  </main>
+
+  <div class="zoom-modal" id="zoomModal">
+    <div class="zoom-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span id="zoomTitle" style="font-family:var(--mono);font-size:11.5px;color:var(--terracotta);"></span>
+        <button type="button" id="btnCloseZoom">关闭 ✕</button>
+      </div>
+      <img id="zoomImg" src="" alt="" />
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script>
+const REVIEW_DATA = {"EP14-S04": {"id": "EP14-S04", "title": "EP14-S04｜父女仰望气泡与尾鳍蹬壁翻背刺杀海兽", "score": "98.5 S+ (+2 Bonus)", "duration": 26.0, "video": "../videos/beggar-ep14-s04-review.mp4", "poster": "../stills/beggar-ep14-tailkick.jpg", "track": "1-zxx-director-oc V3.8 · 七栏主力轨", "prev_adopted_frame": "EP14-S03 尾帧（26.00s）：Serena 背抵画左粗石柱墙面，双手横握新战戟卡入海兽巨口，银尾蓄力贴壁", "director_pack_bytes": "3,762 B (≤4,608 B 合规)", "refs_budget": "7 / 8 项参考（合规 · has_face 走 IP 槽）", "script_meta": "14-3 日-外景-王族试炼场广场 × 14-2 试炼圣殿石道（双空间交叉剪辑）", "script_lines": [{"id": "S-01", "t": 0.0, "type": "action", "text": "△ 映影气泡中，瑟蕾娜被重甲海兽抵在左石柱墙前。Naya 紧抓凯澜衣领，身体前倾。"}, {"id": "L07", "t": 3.7, "end": 5.7, "type": "dialogue", "speaker": "Naya", "en": "Daddy, there's nowhere to go!", "zh": "爸爸，妈妈没有路了！", "sha": "234e766d"}, {"id": "L08", "t": 6.7, "end": 7.9, "type": "dialogue", "speaker": "Kaelan", "en": "Watch her feet.", "zh": "看她的脚。（冻结原声保留，画面转译为人鱼尾鳍蹬壁）", "sha": "985778dd"}, {"id": "S-02", "t": 9.0, "type": "action", "text": "△ 瑟蕾娜银尾鳍狠蹬左柱墙面炸开气泡，借力凌空翻越海兽头顶，顺势抽出新战戟。"}, {"id": "S-03", "t": 17.2, "type": "action", "text": "△ 她双手握戟垂直刺入海兽颈侧甲缝，海兽轰然倒地，震起漫天石屑尘雾。"}], "columns_overview": {"场景": "王族试炼场广场白天 = 【图1】 / 试炼圣殿白天 = 【图2】（双空间交叉剪辑，严守画左紧闭石门、左柱发光水幕、右后祭坛悬珠）", "人设": "Serena = 【IP1】（掌伤染血战甲）· Armored Sea Beast = 【IP2】· Kaelan = 【IP3】· Naya = 【IP4】（全员海底人鱼尾、自然哑光肤质、零发光眼）", "道具": "新战戟 = 【图3】（银钢三叉戟、深石板蓝缠柄、珊瑚粉枝纹；卡口→抽出→倒转→刺颈→抽离全程闭环）", "站位": "承接 EP14-S03 末态：Serena 抵左柱墙，2D 机算 3.4m 凌空翻背路径预留 >=2.4s 物理安全窗，180° 轴线全守同侧。", "摄影与灯光": "ARRI ALEXA 35 (S35) · 24fps 90° 利落动作快门；广场斜下日光焦散 vs 圣殿冰蓝冷光柱打亮炸裂气泡团与银甲。", "硬性约束": "9:16 纯净无字幕 · 严格还原 L07/L08 逐字英语原声（保留 Watch her feet.）· 全程人鱼鱼尾物理零双腿穿帮。"}, "shots": [{"id": "镜01", "start": 0.0, "end": 3.2, "title": "广场仰望映影气泡困局", "optics": "低角斜仰拍 · 锁定【图1】", "body": "实焦越过前景虚化的 Kaelan 与 Naya 背肩轮廓，稳稳锁定画左上空巨大透明映影气泡——气泡内正映出 Serena 背抵左柱横戟硬抗巨兽。", "assets": ["图1", "IP3", "IP4"]}, {"id": "镜02", "start": 3.2, "end": 6.2, "title": "Naya 揪领焦急前倾特写", "optics": "稳定单人近景 · L07 同期口型", "body": "焦平面锁在 Naya 蹙紧的小眉眼与攥紧父亲深蓝袍领的手指：Naya（3.70–5.70s）{Daddy, there's nowhere to go!}", "assets": ["图1", "IP4", "IP3"]}, {"id": "镜03", "start": 6.2, "end": 9.0, "title": "Kaelan 笃定浅笑单人近景", "optics": "反打单人近景 · L08 冻结原声", "body": "海面日光焦散在 Kaelan 下颌摇曳，左手轻抚女儿后背，嘴角挑起笃定笑弧：Kaelan（6.70–7.90s）{Watch her feet.}", "assets": ["图1", "IP3", "IP4"]}, {"id": "镜04", "start": 9.0, "end": 13.2, "title": "尾鳍狠蹬左柱墙炸气泡起飞 ★签名镜", "optics": "35mm f/2.8 贴地低仰急跟 · 锁定【图2】", "body": "Serena 紧绷腰背将银色人鱼尾鳍重重蹬击画左粗石柱墙面，瞬息炸开雪白湍流气泡团，反冲巨力将她如银矢弹射腾空越过兽口！", "assets": ["图2", "IP1", "IP2", "图3"]}, {"id": "镜05", "start": 13.2, "end": 17.2, "title": "凌空旋翻越角落背抽戟", "optics": "40mm f/3.2 高位斜俯流畅急跟", "body": "红卷发与珊瑚战甲迎着冷光柱飞掠过海兽弯曲独角，轻灵落至重甲背脊；双臂顺势自兽口抽出【图3】新战戟并倒转矛尖朝下。", "assets": ["图2", "IP1", "IP2", "图3"]}, {"id": "镜06", "start": 17.2, "end": 21.6, "title": "双手握戟直刺颈侧甲缝", "optics": "中近景斜俯抓拍 · 90° 动作快门", "body": "Serena 尾鳍下压借坠力，双手攥稳新战戟垂直猛刺入海兽颈侧鳞甲缝隙，爆开透明水波震荡环与克制浑浊水雾尘屑。", "assets": ["图2", "IP1", "IP2", "图3"]}, {"id": "镜07", "start": 21.6, "end": 26.0, "title": "抽戟腾跃与巨兽轰塌扬尘", "optics": "低角拉远圣殿全景 · 胜利剪影", "body": "Serena 拔戟摆尾悬游至安全高度，重甲巨兽轰然倾塌扬起厚重尘雾，右后祭坛净潮珠冷冷发光，无缝接 EP14-S05 广场欢呼。", "assets": ["图2", "IP1", "IP2", "图3"]}], "assets": [{"slot": "图1", "kind": "场景·手搓", "name": "王族试炼场广场白天（气泡版）", "img": "../review-refs/ep14/scene-plaza-bubble.jpg", "note": "锁定画左上空固定映影气泡与日光束"}, {"slot": "图2", "kind": "场景·手搓", "name": "试炼圣殿白天", "img": "../review-refs/ep14/scene-sanctuary-day.jpg", "note": "锁定画左石门、发力左柱墙与右后祭坛"}, {"slot": "图3", "kind": "道具·手搓", "name": "新战戟（EP09–15 完好态）", "img": "../review-refs/ep14/prop-halberd.jpg", "note": "银钢长柄、深蓝缠柄、珊瑚粉浮雕"}, {"slot": "IP1", "kind": "人设·手搓", "name": "Serena（掌伤染血战甲）", "img": "../review-refs/ep14/ip-serena-scarred.jpg", "note": "has_face=true · 必须走 IP 槽防拦截"}, {"slot": "IP2", "kind": "海兽·手搓", "name": "Armored Sea Beast", "img": "../review-refs/ep14/ip-sea-beast.jpg", "note": "灰毛重甲独角海兽 · 锁定颈侧甲缝弱点"}, {"slot": "IP3", "kind": "人设·手搓", "name": "Kaelan（午夜青行旅袍）", "img": "../review-refs/ep14/ip-kaelan.jpg", "note": "自然深棕虹膜 · 锁死领口贝扣细节"}, {"slot": "IP4", "kind": "人设·手搓", "name": "Naya（珍珠白海绿童裙）", "img": "../review-refs/ep14/ip-naya.jpg", "note": "粉卷发稚嫩人鱼 · 锁死父女怀抱比例"}], "default_notes": [{"id": "N-101", "sec": 12.8, "time_str": "00:12.8", "shot": "镜04", "category": "动作节奏", "bucket": "FAST_CLIP", "text": "尾鳍蹬左柱壁爆气泡的动势极佳，粗剪时可在 12.9s 落点叠 1 帧低频水爆 SFX 强化冲击感（0 元后期增效，无需重抽）。", "roi": {"x": 0.14, "y": 0.44, "w": 0.46, "h": 0.3}, "checked": true}, {"id": "N-102", "sec": 19.2, "time_str": "00:19.2", "shot": "镜06", "category": "服装道具", "bucket": "VIDEO_REVISION", "text": "示范返修工单：若二审需加强刺入瞬间新战戟珊瑚粉纹路清晰度，仅局部微修镜06 戟刃特写受光，严格 preserve 镜01–05 与镜07 胜利全景。", "roi": {"x": 0.28, "y": 0.22, "w": 0.42, "h": 0.36}, "checked": true}]}, "EP14-S06": {"id": "EP14-S06", "title": "EP14-S06｜祭坛近珠与左柱影 Darian 伏击反转", "score": "97.0 S+ (+1 Bonus)", "duration": 22.0, "video": "../videos/beggar-ep14-s06-review.mp4", "poster": "../stills/beggar-ep14-pearl-os.jpg", "track": "1-zxx-director-oc V3.8 · 七栏主力轨", "prev_adopted_frame": "EP14-S04 尾帧（26.00s）：重甲海兽倒伏中段石道扬尘，Serena 持新战戟悬停偏右上望向高台祭坛净潮珠", "director_pack_bytes": "3,762 B (≤4,608 B 合规)", "refs_budget": "6 / 8 项参考（合规 · OS 物理隔口防穿帮）", "script_meta": "14-4 日-内景-试炼圣殿祭坛（骤静降速 → 微距 OS 伏击 → 甩镜揭示反派）", "script_lines": [{"id": "S-01", "t": 0.0, "type": "action", "text": "△ 瑟蕾娜拔出战戟，越过倒地海兽阴影，沿台阶登上祭坛。净潮珠悬在中央发光。"}, {"id": "S-02", "t": 8.0, "type": "action", "text": "△ 她长吐一口气卸下防备，缓缓伸出带新划伤的左手靠近珠光。"}, {"id": "L16", "t": 12.1, "end": 14.9, "type": "dialogue", "speaker": "Darian OS", "en": "Thanks for clearing the way for me.", "zh": "替我清干净了路，辛苦了。（严格物理隔口，画内仅拍指尖与珠光）", "sha": "bf6b0258"}, {"id": "S-03", "t": 15.8, "type": "action", "text": "△ 瑟蕾娜指尖猛僵，急旋转身横戟戒备；高速甩镜向左露达里安持刃自左柱影游出。"}], "columns_overview": {"场景": "试炼圣殿白天 = 【图1】（左柱后保留深邃暗影藏身死角，右后高台祭坛中央净潮珠全程悬空未易主）", "人设": "Serena = 【IP1】（掌伤染血战甲）· Darian = 【IP2】（午夜蓝黑珊瑚贵族装+护腕微裂，镜06 方自左柱阴影现身）", "道具": "新战戟 = 【图2】· 试炼净潮珠 = 【图3】（虹彩珍珠蓝球体）· 达里安兵刃 = 【图4】（微弧暗钢单刃短刀）", "站位": "Serena 登右后高台祭坛；Darian 藏左石柱阴影（纵深相距 7–8m），镜06 绕柱游出 1.8m 停在冷光交界处。", "摄影与灯光": "ARRI ALEXA 35 · 24fps 180° 标准快门；珠光温润冷辉映脸 vs 左柱浓黑暗影+门洞冰蓝锐光切亮 Darian 半张脸。", "硬性约束": "L16 OS 严守物理隔口（镜04 绝不拍 Darian 人脸，避免模型误张口），无缝衔接 EP15-S01 祭坛夺珠大战。"}, "shots": [{"id": "镜01", "start": 0.0, "end": 4.2, "title": "骤静降速越影游升石阶", "optics": "低仰缓慢舒展跟拍 · 锁定【图1】", "body": "激战喧腾退去，Serena 持新战戟从容摆尾越过下方虚化的倒伏海兽暗影，沿青石阶游升向高台祭坛。", "assets": ["图1", "IP1", "图2"]}, {"id": "镜02", "start": 4.2, "end": 8.0, "title": "净潮珠光映亮腰间小袋", "optics": "近中景平滑前推 · 聚焦【图3】", "body": "实焦滑落至悬空旋转的试炼净潮珠，碧青乳白光晕温柔漫过 Serena 红卷发与战甲微痕。", "assets": ["图1", "IP1", "图3"]}, {"id": "镜03", "start": 8.0, "end": 11.6, "title": "长吐一口气卸防伸手", "optics": "稳定侧面单人近景 · 活人呼吸", "body": "Serena 微闭眼帘松肩长呼一口浊气，一串晶莹气泡自唇角袅袅浮升，带着释怀缓缓伸出微伤左掌。", "assets": ["图1", "IP1", "图3"]}, {"id": "镜04", "start": 11.6, "end": 15.8, "title": "微距指尖定格与左柱 OS 伏击 ★物理隔口", "optics": "静止微距特写 · 仅容指尖与珠光", "body": "画面严格物理隔离发声者，仅拍 Serena 悬停指尖与珠光：Darian OS（12.10–14.90s）{Thanks for clearing the way for me.}", "assets": ["图1", "IP1", "图3"]}, {"id": "镜05", "start": 15.8, "end": 18.0, "title": "瞳孔微缩骤然旋身戒备", "optics": "凌厉急切单人近景", "body": "Serena 瞳孔骤缩、银尾急旋转向画左阴影，双手横举新战戟护胸，红发扬起一圈气泡。", "assets": ["图1", "IP1", "图2"]}, {"id": "镜06", "start": 18.0, "end": 22.0, "title": "高速甩镜露左柱影 Darian 持刃现身", "optics": "高速甩镜左移 · 冷光切半脸", "body": "甩镜落向左柱暗影边缘，Darian 护腕微裂、右手斜持【图4】达里安兵刃绕柱游出，目光越过 Serena 锁死净潮珠定格。", "assets": ["图1", "IP2", "图4", "图3"]}], "assets": [{"slot": "图1", "kind": "场景·手搓", "name": "试炼圣殿白天", "img": "../review-refs/ep14/scene-sanctuary-day.jpg", "note": "锁定左柱浓重暗影藏身位与右后祭坛"}, {"slot": "图2", "kind": "道具·手搓", "name": "新战戟", "img": "../review-refs/ep14/prop-halberd.jpg", "note": "镜05 急转横护胸前"}, {"slot": "图3", "kind": "道具·手搓", "name": "试炼净潮珠", "img": "../review-refs/ep14/prop-pearl.jpg", "note": "全程悬空祭坛中央未易主"}, {"slot": "图4", "kind": "道具·手搓", "name": "达里安兵刃", "img": "../review-refs/ep14/prop-darian-blade.jpg", "note": "微弧暗钢短刀 · 镜06 右手斜垂"}, {"slot": "IP1", "kind": "人设·手搓", "name": "Serena（掌伤染血战甲）", "img": "../review-refs/ep14/ip-serena-scarred.jpg", "note": "镜04 掌心浅红划伤微距可见"}, {"slot": "IP2", "kind": "人设·手搓", "name": "Darian（护腕破裂贵族装）", "img": "../review-refs/ep14/ip-darian.jpg", "note": "has_face=true · 镜06 首次露面"}], "default_notes": [{"id": "N-201", "sec": 13.8, "time_str": "00:13.8", "shot": "镜04", "category": "画面穿帮", "bucket": "VERIFY", "text": "OS 物理隔口验收通过：指尖与珠光微距构图完美阻断模型偷画 Darian 嘴巴，左掌微伤与手搓人设 100% 吻合。", "roi": {"x": 0.18, "y": 0.42, "w": 0.48, "h": 0.36}, "checked": true}, {"id": "N-202", "sec": 20.4, "time_str": "00:20.4", "shot": "镜06", "category": "站位越轴", "bucket": "VIDEO_REVISION", "text": "示范返修工单：若希望 Darian 从左柱影游出时半张脸冷蓝轮廓光更锐利，仅微修镜06 门洞侧光比，绝不触碰镜01–05。", "roi": {"x": 0.44, "y": 0.14, "w": 0.42, "h": 0.48}, "checked": false}]}};
+
+let segId = 'EP14-S04';
+let notesBySeg = {};
+Object.keys(REVIEW_DATA).forEach(k => {
+  notesBySeg[k] = JSON.parse(JSON.stringify(REVIEW_DATA[k].default_notes));
+});
+
+let pendingRoi = null;
+let roiMode = false;
+let roiDrag = null;
+let speedList = [0.5, 1.0, 1.5];
+let speedIdx = 1;
+let lastShotId = '';
+let dispatchedPayload = null;
+let dispatchStep = 0;
+
+const vid = document.getElementById('revVideo');
+const roiLayer = document.getElementById('roiLayer');
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function fmtSec(s) {
+  const v = Math.max(0, Number(s) || 0);
+  const m = Math.floor(v / 60);
+  const r = (v % 60).toFixed(1).padStart(4, '0');
+  return String(m).padStart(2, '0') + ':' + r;
+}
+
+function getCurrentShot(t) {
+  const shots = REVIEW_DATA[segId].shots;
+  return shots.find(sh => t >= sh.start && t < sh.end) || shots[shots.length - 1];
+}
+
+function renderRoiBox(box, label) {
+  roiLayer.innerHTML = '';
+  if (!box) return;
+  const div = document.createElement('div');
+  div.className = 'roi-box';
+  div.style.left = (box.x * 100) + '%';
+  div.style.top = (box.y * 100) + '%';
+  div.style.width = (box.w * 100) + '%';
+  div.style.height = (box.h * 100) + '%';
+  div.innerHTML = `<span>${label || 'ROI'} [${box.x.toFixed(2)},${box.y.toFixed(2)},${box.w.toFixed(2)},${box.h.toFixed(2)}]</span>`;
+  roiLayer.appendChild(div);
+}
+
+function renderTimelineMarkers() {
+  const rail = document.getElementById('scrubRail');
+  rail.querySelectorAll('.scrub-tick, .cue-pin').forEach(el => el.remove());
+  const d = REVIEW_DATA[segId].duration;
+  REVIEW_DATA[segId].shots.forEach(sh => {
+    if (sh.start <= 0) return;
+    const tick = document.createElement('div');
+    tick.className = 'scrub-tick';
+    tick.style.left = (sh.start / d * 100) + '%';
+    rail.appendChild(tick);
+  });
+  (notesBySeg[segId] || []).forEach(n => {
+    const pin = document.createElement('div');
+    pin.className = 'cue-pin';
+    pin.style.left = Math.min(99, Math.max(1, (n.sec / d) * 100)) + '%';
+    pin.title = `${n.time_str} [${n.shot}] ${n.text}`;
+    pin.addEventListener('click', e => {
+      e.stopPropagation();
+      vid.currentTime = n.sec;
+      vid.pause();
+      if (n.roi) renderRoiBox(n.roi, n.id);
+      syncUI();
+    });
+    rail.appendChild(pin);
+  });
+}
+
+function renderPromptPane() {
+  const seg = REVIEW_DATA[segId];
+  const ov = Object.entries(seg.columns_overview).map(([k, v]) => `
+    <div class="col-chip"><strong>【${k}】</strong>${v}</div>
+  `).join('');
+  const shots = seg.shots.map(sh => `
+    <div class="shot-card" data-shot-id="${sh.id}" data-seek="${sh.start}">
+      <div class="shot-card-head">
+        <span class="shot-num">${sh.id} · ${sh.title}</span>
+        <span class="shot-time">${fmtSec(sh.start)}–${fmtSec(sh.end)} · ${sh.optics}</span>
+      </div>
+      <p>${sh.body}</p>
+      <div class="shot-asset-tags">${sh.assets.map(a => `<span class="shot-asset-tag">【${a}】</span>`).join('')}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('panePrompt').innerHTML = `
+    <div class="meta-strip">
+      <span>引擎：${seg.track}</span>
+      <span>喂料胶囊：${seg.director_pack_bytes}</span>
+      <span>质检：${seg.score}</span>
+    </div>
+    <div class="col-summary-grid">${ov}</div>
+    <div style="font-family:var(--mono);font-size:10px;color:var(--stone);margin-bottom:8px;">CLICK ANY SHOT TO SEEK · 播放视频时下方镜号自动实时高亮同步</div>
+    ${shots}
+  `;
+  document.querySelectorAll('#panePrompt .shot-card').forEach(card => {
+    card.addEventListener('click', () => {
+      vid.currentTime = Number(card.dataset.seek);
+      syncUI();
+    });
+  });
+}
+
+function renderScriptPane() {
+  const seg = REVIEW_DATA[segId];
+  const rows = seg.script_lines.map(l => {
+    if (l.type === 'dialogue') {
+      return `<div class="script-card" data-line-t="${l.t}" data-line-end="${l.end}">
+        <div class="line-head"><span>${l.id} · ${l.speaker}（同期冻结原声）</span><span>${fmtSec(l.t)}–${fmtSec(l.end)} · SHA:${l.sha}</span></div>
+        <div class="en-line">{${l.en}}</div>
+        <div class="zh-line">${l.zh}</div>
+      </div>`;
+    }
+    return `<div class="script-card" data-line-t="${l.t}" data-line-end="${l.t + 4}">
+      <div class="line-head"><span>动作描写 · 场记切片</span><span>${fmtSec(l.t)}</span></div>
+      <div class="zh-line" style="color:var(--ink);">${l.text}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('paneScript').innerHTML = `
+    <div class="meta-strip"><span>场次：${seg.script_meta}</span><span>原声账本：EP14_ledger.json 逐字冻结</span></div>
+    ${rows}
+  `;
+  document.querySelectorAll('#paneScript .script-card').forEach(c => {
+    c.addEventListener('click', () => {
+      vid.currentTime = Number(c.dataset.lineT);
+      syncUI();
+    });
+  });
+}
+
+function renderAssetsPane() {
+  const seg = REVIEW_DATA[segId];
+  const cards = seg.assets.map(a => `
+    <div class="asset-card" data-asset-slot="${a.slot}" data-zoom-src="${a.img}" data-zoom-title="【${a.slot}】${a.name}（${a.kind}）— ${a.note}">
+      <img src="${a.img}" alt="${a.name}" loading="lazy" />
+      <div class="asset-card-body">
+        <div class="asset-slot-row"><span>【${a.slot}】</span><span>${a.kind}</span></div>
+        <h4>${a.name}</h4>
+        <p>${a.note}</p>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('paneAssets').innerHTML = `
+    <div class="meta-strip"><span>槽位门禁：${seg.refs_budget}</span><span>手搓列绝对优先于机跑图 · 点击任意图放大核对</span></div>
+    <div class="assets-grid">${cards}</div>
+  `;
+  document.querySelectorAll('#paneAssets .asset-card').forEach(c => {
+    c.addEventListener('click', () => {
+      document.getElementById('zoomImg').src = c.dataset.zoomSrc;
+      document.getElementById('zoomTitle').textContent = c.dataset.zoomTitle;
+      document.getElementById('zoomModal').classList.add('open');
+    });
+  });
+}
+
+function buildHandoffCapsule() {
+  const seg = REVIEW_DATA[segId];
+  const selectedNotes = (notesBySeg[segId] || []).filter(n => n.checked);
+  const scopeShots = [...new Set(selectedNotes.map(n => n.shot))];
+  const preserveShots = seg.shots.map(s => s.id).filter(id => !scopeShots.includes(id));
+  return {
+    mcp_tool: "studio_escalate_handoff",
+    protocol: "ZXX-Targeted-Return/v4.9",
+    draft_first: true,
+    auto_charge: false,
+    episode_segment: seg.id,
+    director_track: "1-zxx-director-oc",
+    prev_adopted_frame: seg.prev_adopted_frame,
+    scope: scopeShots.length ? scopeShots : ["未勾选批注"],
+    preserve: preserveShots,
+    triage_routes: [...new Set(selectedNotes.map(n => n.bucket))],
+    annotations: selectedNotes.map(n => ({
+      note_id: n.id, timecode: n.time_str, shot: n.shot,
+      category: n.category, bucket: n.bucket, instruction: n.text,
+      roi_box: n.roi || null
+    })),
+    next_gate: "zxx_a04 edit_file 微修 → qa_check --duration auto → zxx_a05 v3_scorecard.py --revision 复检"
+  };
+}
+
+function renderReviewPane() {
+  const notes = notesBySeg[segId] || [];
+  document.getElementById('noteCountBadge').textContent = `(${notes.length})`;
+  const listHtml = notes.map((n, idx) => `
+    <div class="note-item">
+      <div class="note-item-top">
+        <label class="note-left" style="cursor:pointer;">
+          <input type="checkbox" data-note-chk="${idx}" ${n.checked ? 'checked' : ''} style="accent-color:var(--terracotta);" />
+          <strong style="color:var(--terracotta);">${n.id}</strong>
+          <button type="button" data-jump-sec="${n.sec}" data-jump-idx="${idx}" style="padding:2px 6px;font-family:var(--mono);font-size:10.5px;">@${n.time_str} · ${n.shot}</button>
+          <span class="bucket-badge bucket-${n.bucket}">${n.bucket}</span>
+          ${n.roi ? '<span style="color:var(--danger);font-size:10px;">[ROI红框]</span>' : ''}
+        </label>
+        <button type="button" data-del-note="${idx}" style="padding:2px 6px;font-size:10px;color:var(--stone);">删除</button>
+      </div>
+      <div class="note-text">${n.text}</div>
+    </div>
+  `).join('');
+
+  const payload = dispatchedPayload || buildHandoffCapsule();
+  const payloadStr = JSON.stringify(payload, null, 2);
+
+  document.getElementById('paneReview').innerHTML = `
+    <div class="meta-strip">
+      <span>勾选需返修批注，一键打包发给 AI 执行 Targeted Return 外科微修</span>
+      <button type="button" id="btnDispatchAI" class="btn-terra">✦ 打包并发送给 AI 定点返修</button>
+    </div>
+    ${listHtml || '<div style="color:var(--stone);font-size:12px;padding:12px;">暂无批注，可在左侧播放视频并实时打点添加。</div>'}
+    <div class="dispatch-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-family:var(--mono);font-size:11px;color:var(--terracotta);font-weight:700;">TARGETED RETURN HANDOFF CAPSULE · 返修工单实时预览</span>
+        <button type="button" id="btnCopyCapsule" style="padding:3px 8px;font-size:11px;">复制工单 JSON</button>
+      </div>
+      <div class="dispatch-slate">
+        <div class="slate-step ${dispatchStep >= 1 ? (dispatchStep > 1 ? 'done' : 'active') : ''}">01 封装 scope/preserve<br>Draft-First 零扣费</div>
+        <div class="slate-step ${dispatchStep >= 2 ? (dispatchStep > 2 ? 'done' : 'active') : ''}">02 派发 zxx_a04<br>精准 edit_file 微修</div>
+        <div class="slate-step ${dispatchStep >= 3 ? 'done' : ''}">03 zxx_a05 --revision<br>P0=0 复检放行</div>
+      </div>
+      <pre class="capsule-pre" id="capsulePre">${payloadStr}</pre>
+    </div>
+  `;
+
+  document.querySelectorAll('[data-note-chk]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      notes[Number(cb.dataset.noteChk)].checked = cb.checked;
+      dispatchedPayload = null;
+      document.getElementById('capsulePre').textContent = JSON.stringify(buildHandoffCapsule(), null, 2);
+    });
+  });
+  document.querySelectorAll('[data-jump-sec]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const n = notes[Number(btn.dataset.jumpIdx)];
+      vid.currentTime = Number(btn.dataset.jumpSec);
+      vid.pause();
+      if (n.roi) renderRoiBox(n.roi, n.id); else renderRoiBox(null);
+      syncUI();
+    });
+  });
+  document.querySelectorAll('[data-del-note]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      notes.splice(Number(btn.dataset.delNote), 1);
+      renderTimelineMarkers();
+      renderReviewPane();
+    });
+  });
+  document.getElementById('btnDispatchAI').addEventListener('click', () => {
+    const cap = buildHandoffCapsule();
+    if (!cap.annotations.length) { toast('请先勾选至少 1 条审片批注'); return; }
+    dispatchedPayload = cap;
+    dispatchStep = 1;
+    renderReviewPane();
+    toast('已生成 studio_escalate_handoff 工单，开始闭环派发演示…');
+    setTimeout(() => { dispatchStep = 2; renderReviewPane(); }, 600);
+    setTimeout(() => { dispatchStep = 3; renderReviewPane(); toast('闭环演示完成：已锁定 preserve 镜号并通过 03 --revision 复检'); }, 1300);
+  });
+  document.getElementById('btnCopyCapsule').addEventListener('click', () => {
+    navigator.clipboard?.writeText(document.getElementById('capsulePre').textContent).then(() => toast('已复制 AI 定点返修工单 JSON'));
+  });
+}
+
+function syncUI() {
+  const seg = REVIEW_DATA[segId];
+  const t = vid.currentTime || 0;
+  const d = seg.duration;
+  const shot = getCurrentShot(t);
+
+  document.getElementById('tcChip').textContent = `${fmtSec(t)} / ${fmtSec(d)}`;
+  document.getElementById('shotChip').textContent = `${shot.id} · ${shot.title.slice(0, 10)}`;
+  document.getElementById('scrubFill').style.width = Math.min(100, (t / d) * 100) + '%';
+  document.getElementById('compTime').textContent = `@ ${fmtSec(t)} · ${shot.id}`;
+  document.getElementById('btnPlay').textContent = vid.paused ? '▶ 播放' : '❚❚ 暂停';
+
+  if (shot.id !== lastShotId) {
+    lastShotId = shot.id;
+    document.querySelectorAll('#panePrompt .shot-card').forEach(c => {
+      const hit = c.dataset.shotId === shot.id;
+      c.classList.toggle('is-live', hit);
+      if (hit && !vid.paused) c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    document.querySelectorAll('#paneAssets .asset-card').forEach(c => {
+      c.classList.toggle('is-live', shot.assets.includes(c.dataset.assetSlot));
+    });
+  }
+  document.querySelectorAll('#paneScript .script-card').forEach(c => {
+    const s = Number(c.dataset.lineT), e = Number(c.dataset.lineEnd);
+    c.classList.toggle('is-live', t >= s && t <= e);
+  });
+}
+
+function loadSegment(id) {
+  segId = id;
+  lastShotId = '';
+  pendingRoi = null;
+  dispatchedPayload = null;
+  dispatchStep = 0;
+  renderRoiBox(null);
+  document.getElementById('compRoiBadge').style.display = 'none';
+  document.getElementById('btnClearRoi').style.display = 'none';
+
+  const seg = REVIEW_DATA[id];
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.seg === id));
+  document.getElementById('monTitle').textContent = seg.title;
+  document.getElementById('monMeta').textContent = `${seg.score} · ${seg.refs_budget}`;
+  vid.src = seg.video;
+  vid.poster = seg.poster;
+  vid.currentTime = 0;
+
+  renderPromptPane();
+  renderScriptPane();
+  renderAssetsPane();
+  renderTimelineMarkers();
+  renderReviewPane();
+  syncUI();
+}
+
+vid.addEventListener('timeupdate', syncUI);
+vid.addEventListener('play', syncUI);
+vid.addEventListener('pause', syncUI);
+document.getElementById('btnPlay').addEventListener('click', () => vid.paused ? vid.play() : vid.pause());
+document.getElementById('btnStepBack').addEventListener('click', () => { vid.pause(); vid.currentTime = Math.max(0, vid.currentTime - 0.5); syncUI(); });
+document.getElementById('btnStepFwd').addEventListener('click', () => { vid.pause(); vid.currentTime = Math.min(REVIEW_DATA[segId].duration, vid.currentTime + 0.5); syncUI(); });
+document.getElementById('btnSpeed').addEventListener('click', () => {
+  speedIdx = (speedIdx + 1) % speedList.length;
+  vid.playbackRate = speedList[speedIdx];
+  document.getElementById('btnSpeed').textContent = speedList[speedIdx].toFixed(1) + 'x';
+});
+document.getElementById('btnMute').addEventListener('click', () => {
+  vid.muted = !vid.muted;
+  document.getElementById('btnMute').textContent = vid.muted ? '🔇 静音' : '🔊 原声';
+});
+document.getElementById('btnVf').addEventListener('click', e => {
+  const on = document.getElementById('vfOverlay').classList.toggle('on');
+  e.target.classList.toggle('btn-active', on);
+});
+document.getElementById('btnRoi').addEventListener('click', e => {
+  roiMode = !roiMode;
+  if (roiMode) vid.pause();
+  roiLayer.classList.toggle('drawing', roiMode);
+  e.target.classList.toggle('btn-active', roiMode);
+  toast(roiMode ? '请在视频画面上拖动绘制红框 ROI 区域' : '已退出红框标注模式');
+});
+document.getElementById('btnClearRoi').addEventListener('click', () => {
+  pendingRoi = null; renderRoiBox(null);
+  document.getElementById('compRoiBadge').style.display = 'none';
+  document.getElementById('btnClearRoi').style.display = 'none';
+});
+
+roiLayer.addEventListener('pointerdown', e => {
+  if (!roiMode) return;
+  const r = roiLayer.getBoundingClientRect();
+  roiDrag = { x0: (e.clientX - r.left) / r.width, y0: (e.clientY - r.top) / r.height };
+  roiLayer.setPointerCapture(e.pointerId);
+});
+roiLayer.addEventListener('pointermove', e => {
+  if (!roiDrag) return;
+  const r = roiLayer.getBoundingClientRect();
+  const x1 = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  const y1 = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+  pendingRoi = {
+    x: Math.min(roiDrag.x0, x1), y: Math.min(roiDrag.y0, y1),
+    w: Math.max(0.05, Math.abs(x1 - roiDrag.x0)), h: Math.max(0.05, Math.abs(y1 - roiDrag.y0))
+  };
+  renderRoiBox(pendingRoi, 'NEW ROI');
+});
+roiLayer.addEventListener('pointerup', () => {
+  if (!roiDrag) return;
+  roiDrag = null;
+  roiMode = false;
+  roiLayer.classList.remove('drawing');
+  document.getElementById('btnRoi').classList.remove('btn-active');
+  if (pendingRoi) {
+    document.getElementById('compRoiBadge').style.display = 'inline';
+    document.getElementById('btnClearRoi').style.display = 'inline-block';
+    toast('已锁定红框 ROI，输入批注即可绑定该坐标');
+  }
+});
+
+document.getElementById('scrubTrack').addEventListener('click', e => {
+  const r = document.getElementById('scrubRail').getBoundingClientRect();
+  const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  vid.currentTime = frac * REVIEW_DATA[segId].duration;
+  syncUI();
+});
+
+function addNewNote() {
+  const input = document.getElementById('compText');
+  const txt = input.value.trim();
+  if (!txt) { toast('请先输入审片批注意见'); input.focus(); return; }
+  const t = vid.currentTime || 0;
+  const shot = getCurrentShot(t);
+  const notes = notesBySeg[segId];
+  const note = {
+    id: 'N-' + (300 + notes.length + 1),
+    sec: Number(t.toFixed(1)),
+    time_str: fmtSec(t),
+    shot: shot.id,
+    category: document.getElementById('compCategory').value,
+    bucket: document.getElementById('compBucket').value,
+    text: txt,
+    roi: pendingRoi ? { ...pendingRoi } : null,
+    checked: true
+  };
+  notes.unshift(note);
+  input.value = '';
+  pendingRoi = null;
+  document.getElementById('compRoiBadge').style.display = 'none';
+  document.getElementById('btnClearRoi').style.display = 'none';
+  dispatchedPayload = null;
+  dispatchStep = 0;
+  renderTimelineMarkers();
+  renderReviewPane();
+  document.querySelectorAll('.insp-tab').forEach(b => b.classList.toggle('active', b.dataset.itab === 'review'));
+  document.querySelectorAll('.insp-pane').forEach(p => p.classList.toggle('active', p.dataset.ipane === 'review'));
+  toast(`已钉入时间轴 @ ${note.time_str} (${note.shot})`);
+}
+document.getElementById('btnAddNote').addEventListener('click', addNewNote);
+document.getElementById('compText').addEventListener('keydown', e => { if (e.key === 'Enter') addNewNote(); });
+
+document.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => loadSegment(b.dataset.seg)));
+document.querySelectorAll('.insp-tab').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.insp-tab').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.insp-pane').forEach(p => p.classList.toggle('active', p.dataset.ipane === b.dataset.itab));
+  });
+});
+document.getElementById('btnCloseZoom').addEventListener('click', () => document.getElementById('zoomModal').classList.remove('open'));
+document.getElementById('zoomModal').addEventListener('click', e => { if (e.target.id === 'zoomModal') e.target.classList.remove('open'); });
+
+loadSegment('EP14-S04');
+</script>
+</body>
+</html>

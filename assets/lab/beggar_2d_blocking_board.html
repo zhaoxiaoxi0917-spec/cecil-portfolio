@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZXX 导演交互式 2D 站位板 V2.0 · 《我的乞丐丈夫》实战坐标</title>
+  <style>
+    :root {
+      --bg: #111413;
+      --bg-2: #171B19;
+      --surface: #1D2220;
+      --rule: rgba(243, 240, 233, 0.13);
+      --rule-strong: rgba(243, 240, 233, 0.24);
+      --ink: #F3F0E9;
+      --ink-2: #C4BEB3;
+      --stone: #8A8479;
+      --terracotta: #C87F67;
+      --terracotta-dim: rgba(200, 127, 103, 0.18);
+      --ok: #3EB489;
+      --danger: #E05A47;
+      --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); user-select: none; }
+    body { display: flex; flex-direction: column; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 14px; background: var(--bg-2); border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap; z-index: 20;
+    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-tag {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--terracotta);
+      padding-right: 8px; border-right: 1px solid var(--rule);
+    }
+    select, button {
+      font-family: var(--sans); font-size: 12px; color: var(--ink);
+      background: var(--surface); border: 1px solid var(--rule-strong);
+      padding: 5px 9px; cursor: pointer; transition: border-color .16s, background .16s;
+    }
+    select:hover, button:hover { border-color: var(--terracotta); }
+    select:focus-visible, button:focus-visible { outline: 1px solid var(--terracotta); outline-offset: 2px; }
+    .btn-accent { background: var(--terracotta); color: #111413; border-color: var(--terracotta); font-weight: 600; }
+    .btn-accent:hover { filter: brightness(1.08); }
+    .dim-badge { font-family: var(--mono); font-size: 11px; color: var(--stone); }
+
+    .stage-wrap { position: relative; flex: 1; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+    #boardCanvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    #boardCanvas:active { cursor: grabbing; }
+
+    .cam-bar {
+      position: absolute; top: 12px; left: 12px; z-index: 15;
+      display: flex; flex-wrap: wrap; gap: 6px; max-width: 58%;
+    }
+    .cam-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 9px; font-family: var(--mono); font-size: 11px;
+      background: rgba(23, 27, 25, 0.92); border: 1px solid var(--rule-strong);
+      color: var(--ink); backdrop-filter: blur(8px);
+    }
+    .cam-pill.is-hidden { opacity: 0.42; }
+    .cam-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .right-hud {
+      position: absolute; top: 12px; right: 12px; z-index: 15;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
+    .axis-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; background: rgba(23, 27, 25, 0.94);
+      border: 1px solid var(--rule-strong); font-family: var(--mono); font-size: 11px;
+      backdrop-filter: blur(10px);
+    }
+    .axis-pill.is-pass { border-color: rgba(62, 180, 137, 0.6); }
+    .axis-pill.is-fail { border-color: rgba(224, 90, 71, 0.85); background: rgba(58, 22, 18, 0.94); }
+    .axis-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    .axis-pill.is-fail .axis-dot { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
+
+    .solver-drawer {
+      width: 318px; max-height: calc(100vh - 148px);
+      background: rgba(20, 24, 22, 0.95); border: 1px solid var(--rule-strong);
+      backdrop-filter: blur(12px); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .solver-drawer.is-collapsed { display: none; }
+    .solver-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 12px; border-bottom: 1px solid var(--rule);
+      font-family: var(--mono); font-size: 11px; color: var(--terracotta);
+    }
+    .solver-body { padding: 10px 12px; overflow-y: auto; display: grid; gap: 10px; font-size: 12px; line-height: 1.6; }
+    .solver-card {
+      padding: 9px 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--rule);
+    }
+    .solver-card h4 { font-size: 12px; color: var(--ink); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .solver-card p { font-size: 11.5px; color: var(--ink-2); }
+    .solver-card code { font-family: var(--mono); font-size: 10.5px; color: var(--terracotta); }
+    .move-row {
+      display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 11px;
+      padding: 5px 0; border-top: 1px solid var(--rule); color: var(--ink-2);
+    }
+
+    .inspector {
+      position: absolute; bottom: 56px; left: 12px; z-index: 15; width: 244px;
+      background: rgba(20, 24, 22, 0.96); border: 1px solid var(--terracotta);
+      backdrop-filter: blur(10px); display: none;
+    }
+    .inspector.is-open { display: block; }
+    .insp-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 10px; border-bottom: 1px solid var(--rule);
+      font-family: var(--mono); font-size: 11px; color: var(--terracotta);
+    }
+    .insp-body { padding: 10px; display: grid; gap: 8px; font-size: 12px; }
+    .insp-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .insp-row label { color: var(--stone); font-size: 11px; font-family: var(--mono); }
+    .insp-row input[type="range"] { width: 120px; accent-color: var(--terracotta); }
+
+    .bottom-dock {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 15;
+      display: flex; align-items: center; gap: 6px; padding: 5px 10px;
+      background: rgba(23, 27, 25, 0.94); border: 1px solid var(--rule-strong);
+      backdrop-filter: blur(10px); font-size: 11.5px;
+    }
+    .dock-sep { width: 1px; height: 14px; background: var(--rule); margin: 0 2px; }
+    .zoom-lbl { font-family: var(--mono); font-size: 11px; color: var(--stone); min-width: 42px; text-align: center; }
+
+    .hint-badge {
+      position: absolute; bottom: 14px; left: 12px; z-index: 12;
+      font-family: var(--mono); font-size: 10.5px; color: var(--stone);
+      background: rgba(17, 20, 19, 0.85); padding: 4px 8px; border: 1px solid var(--rule);
+    }
+    .toast {
+      position: fixed; top: 54px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: var(--bg); padding: 6px 14px;
+      font-family: var(--mono); font-size: 11.5px; opacity: 0; pointer-events: none;
+      transition: opacity .2s; z-index: 40;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 760px) {
+      .solver-drawer { width: 260px; }
+      .hint-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-tag">2D BLOCKING V2.0 · 建筑暗房制图台</span>
+      <select id="presetSelect" aria-label="切换剧集场次站位"></select>
+      <select id="cameraModelSelect" aria-label="切换摄影机传感器">
+        <option value="alexa_35">ARRI ALEXA 35 (S35)</option>
+        <option value="alexa_mini_lf">ARRI ALEXA Mini LF (FF)</option>
+        <option value="sony_venice2">SONY VENICE 2 (FF)</option>
+        <option value="red_v_raptor">RED V-RAPTOR (VV)</option>
+        <option value="red_komodo">RED KOMODO (S35)</option>
+      </select>
+      <select id="aspectSelect" aria-label="切换画面比例">
+        <option value="9:16">9:16 竖屏</option>
+        <option value="16:9">16:9 横屏</option>
+        <option value="2.39:1">2.39:1 宽银幕</option>
+      </select>
+      <span id="sceneDimBar" class="dim-badge"></span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" id="btnReset">重置坐标</button>
+      <button type="button" id="btnCopyMd">复制反推卡 MD</button>
+      <button type="button" id="btnExportPng" class="btn-accent">导出 PNG</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap" id="canvasWrap">
+    <canvas id="boardCanvas"></canvas>
+
+    <div class="cam-bar" id="camControlBar"></div>
+
+    <div class="right-hud">
+      <button type="button" class="axis-pill is-pass" id="drawerToggleBtn">
+        <span class="axis-dot" id="axisDot"></span>
+        <span id="axisStatusLabel">180° 轴线校验 PASS</span>
+        <span id="drawerChevron" style="color:var(--stone);">▾ 反推卡</span>
+      </button>
+
+      <aside class="solver-drawer" id="solverDrawer">
+        <div class="solver-head">
+          <span>LIVE REVERSE SHOT CARD · 实时机位反推卡</span>
+          <button type="button" id="btnCloseDrawer" style="padding:2px 6px;font-size:10px;">收起</button>
+        </div>
+        <div class="solver-body" id="solverPanel"></div>
+      </aside>
+    </div>
+
+    <div class="inspector" id="inspectorFloat">
+      <div class="insp-head">
+        <span id="inspectorTitle">属性编辑</span>
+        <button type="button" id="btnCloseInsp" style="padding:2px 6px;font-size:10px;">✕</button>
+      </div>
+      <div class="insp-body" id="inspectorBody"></div>
+    </div>
+
+    <div class="hint-badge">拖拽人物/摄影机/目标点可实时校验 180° 轴线与物理视锥 · 滚轮缩放画布</div>
+
+    <div class="bottom-dock">
+      <button type="button" id="btnAddChar">+ 人物</button>
+      <button type="button" id="btnAddCam">+ 机位</button>
+      <span class="dock-sep"></span>
+      <button type="button" id="btnZoomOut" title="缩小">−</button>
+      <span class="zoom-lbl" id="zoomReadout">100%</span>
+      <button type="button" id="btnZoomIn" title="放大">+</button>
+      <button type="button" id="btnFit">居中适配</button>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const PRESETS = {
+  "EP14-S04": {
+    "title": "EP14-S04｜尾鳍蹬壁翻背刺杀海兽（人鱼专属物理）",
+    "subtitle": "场景: 试炼圣殿白天（联动气泡广场） | 9:16 竖屏 | 尾鳍蹬壁借力凌空翻背",
+    "archetype": "corridor",
+    "aspect": "9:16",
+    "camera_model": "alexa_35",
+    "width_m": 14,
+    "height_m": 9,
+    "scene_assets": [
+      "试炼圣殿白天"
+    ],
+    "base_orientation_note": "承接S03末态：Serena被重甲海兽抵在画左石柱墙面，银尾鳍狠蹬左柱壁炸开气泡，旋身越过兽角翻至背脊刺入颈侧甲缝。",
+    "axis_pair": [
+      "Serena",
+      "Beast"
+    ],
+    "elements": [
+      {
+        "type": "door",
+        "x1": 0.2,
+        "y1": 2.6,
+        "x2": 0.2,
+        "y2": 6.4,
+        "state": "locked",
+        "connects_to": "试炼场广场",
+        "label": "sanctuary_gate紧闭石门",
+        "label_dx": 42
+      },
+      {
+        "type": "dais",
+        "x": 11.2,
+        "y": 1.6,
+        "w": 2.6,
+        "h": 5.8,
+        "label": "右后祭坛与净潮珠"
+      },
+      {
+        "type": "pillar",
+        "x": 2.4,
+        "y": 3.2,
+        "r": 0.45,
+        "label": "蹬壁发力左柱墙"
+      },
+      {
+        "type": "pillar",
+        "x": 6.8,
+        "y": 2.0,
+        "r": 0.45,
+        "label": "中上柱"
+      },
+      {
+        "type": "pillar",
+        "x": 6.8,
+        "y": 7.0,
+        "r": 0.45,
+        "label": "中下柱"
+      },
+      {
+        "type": "safe_zone",
+        "x": 2.2,
+        "y": 3.0,
+        "w": 7.8,
+        "h": 3.6,
+        "label": "翻背刺杀垂直腾跃区"
+      }
+    ],
+    "key_lights": [
+      {
+        "x1": 0.8,
+        "y1": 1.4,
+        "x2": 4.2,
+        "y2": 3.8,
+        "label": "冷海光束照尾鳍水花"
+      }
+    ],
+    "characters": [
+      {
+        "id": "Serena",
+        "name": "Serena",
+        "x": 3.1,
+        "y": 3.8,
+        "facing_deg": 18,
+        "posture": "尾鳍蹬左柱凌空翻跃",
+        "label_dy": 32
+      },
+      {
+        "id": "Beast",
+        "name": "Armored Sea Beast",
+        "x": 4.8,
+        "y": 4.6,
+        "facing_deg": 175,
+        "posture": "低头顶撞露颈甲缝",
+        "label_dy": 34
+      }
+    ],
+    "movements": [
+      {
+        "character": "Serena",
+        "shot": "镜04",
+        "points": [
+          [
+            3.1,
+            3.8
+          ],
+          [
+            5.2,
+            4.1
+          ],
+          [
+            6.4,
+            4.6
+          ]
+        ],
+        "label": "尾鳍蹬壁凌空翻背下刺",
+        "duration_sec": 2.4
+      }
+    ],
+    "cameras": [
+      {
+        "id": "Cam1",
+        "label": "低角急跟尾鳍蹬壁",
+        "focal_mm": 35,
+        "aperture": "f/2.8",
+        "height": "low",
+        "rig": "gimbal",
+        "x": 4.8,
+        "y": 7.4,
+        "look_at": [
+          3.5,
+          4.1
+        ],
+        "cone_m": 4.8
+      },
+      {
+        "id": "Cam2",
+        "label": "斜俯拍翻背刺颈塌落",
+        "focal_mm": 40,
+        "aperture": "f/3.2",
+        "height": "high",
+        "rig": "handheld",
+        "x": 6.2,
+        "y": 7.8,
+        "look_at": [
+          4.6,
+          4.2
+        ],
+        "cone_m": 4.5
+      }
+    ]
+  },
+  "EP14-S03": {
+    "title": "EP14-S03｜试炼圣殿石道连战章鱼与重甲海兽",
+    "subtitle": "场景: 试炼圣殿白天 | 9:16 竖屏 | 石柱纵深夹击→被逼左墙卡兽口",
+    "archetype": "corridor",
+    "aspect": "9:16",
+    "camera_model": "alexa_35",
+    "width_m": 14,
+    "height_m": 9,
+    "scene_assets": [
+      "试炼圣殿白天"
+    ],
+    "base_orientation_note": "画左为紧闭圣殿巨门，正中石道两侧粗石柱与矮栏（左柱嵌发亮水幕映广场），右后尽头为高台祭坛与悬空净潮珠。",
+    "axis_pair": [
+      "Serena",
+      "Beast"
+    ],
+    "elements": [
+      {
+        "type": "door",
+        "x1": 0.2,
+        "y1": 2.6,
+        "x2": 0.2,
+        "y2": 6.4,
+        "state": "locked",
+        "connects_to": "试炼场广场",
+        "label": "sanctuary_gate紧闭石门",
+        "label_dx": 42
+      },
+      {
+        "type": "window",
+        "x1": 2.8,
+        "y1": 0.2,
+        "x2": 5.6,
+        "y2": 0.2,
+        "label": "左墙水幕(映广场)",
+        "label_dy": 20
+      },
+      {
+        "type": "dais",
+        "x": 11.2,
+        "y": 1.6,
+        "w": 2.6,
+        "h": 5.8,
+        "label": "右后祭坛与净潮珠"
+      },
+      {
+        "type": "pillar",
+        "x": 3.2,
+        "y": 2.0,
+        "r": 0.45,
+        "label": "左前柱"
+      },
+      {
+        "type": "pillar",
+        "x": 6.8,
+        "y": 2.0,
+        "r": 0.45,
+        "label": "中上柱"
+      },
+      {
+        "type": "pillar",
+        "x": 3.2,
+        "y": 7.0,
+        "r": 0.45,
+        "label": "左后柱"
+      },
+      {
+        "type": "pillar",
+        "x": 6.8,
+        "y": 7.0,
+        "r": 0.45,
+        "label": "中下柱"
+      },
+      {
+        "type": "safe_zone",
+        "x": 1.6,
+        "y": 2.8,
+        "w": 9.2,
+        "h": 3.4,
+        "label": "石道主战净空"
+      }
+    ],
+    "key_lights": [
+      {
+        "x1": 0.6,
+        "y1": 1.4,
+        "x2": 4.2,
+        "y2": 3.6,
+        "label": "左侧门窗冷海光"
+      },
+      {
+        "x1": 12.2,
+        "y1": 4.5,
+        "x2": 9.2,
+        "y2": 4.5,
+        "label": "净潮珠冷蓝逆光"
+      }
+    ],
+    "characters": [
+      {
+        "id": "Serena",
+        "name": "Serena",
+        "x": 5.2,
+        "y": 4.6,
+        "facing_deg": 0,
+        "posture": "持新戟横架迎战",
+        "label_dy": 32
+      },
+      {
+        "id": "Octopus",
+        "name": "Octopus Monsters",
+        "x": 7.6,
+        "y": 3.1,
+        "facing_deg": 155,
+        "posture": "双头章鱼自柱后扑出",
+        "label_dy": 30
+      },
+      {
+        "id": "Beast",
+        "name": "Armored Sea Beast",
+        "x": 9.8,
+        "y": 4.7,
+        "facing_deg": 180,
+        "posture": "撞碎矮栏正面冲锋",
+        "label_dy": 32
+      }
+    ],
+    "movements": [
+      {
+        "character": "Beast",
+        "shot": "镜05",
+        "points": [
+          [
+            9.8,
+            4.7
+          ],
+          [
+            4.2,
+            4.7
+          ]
+        ],
+        "label": "重甲猛冲逼Serena抵左柱墙",
+        "duration_sec": 2.3
+      },
+      {
+        "character": "Serena",
+        "shot": "镜06",
+        "points": [
+          [
+            5.2,
+            4.6
+          ],
+          [
+            3.3,
+            4.6
+          ]
+        ],
+        "label": "退抵左柱墙横戟卡兽口",
+        "duration_sec": 1.9
+      }
+    ],
+    "cameras": [
+      {
+        "id": "Cam1",
+        "label": "石道迎战中宽景",
+        "focal_mm": 28,
+        "aperture": "f/4",
+        "height": "low",
+        "rig": "gimbal",
+        "x": 6.0,
+        "y": 8.2,
+        "look_at": [
+          7.4,
+          4.2
+        ],
+        "cone_m": 6.5
+      },
+      {
+        "id": "Cam2",
+        "label": "左柱墙卡兽口近景",
+        "focal_mm": 50,
+        "aperture": "f/2.8",
+        "height": "eye_stand",
+        "rig": "handheld",
+        "x": 4.4,
+        "y": 6.4,
+        "look_at": [
+          3.5,
+          4.6
+        ],
+        "cone_m": 3.2
+      }
+    ]
+  },
+  "EP14-S06": {
+    "title": "EP14-S06｜祭坛取珠与左柱影Darian OS伏击",
+    "subtitle": "场景: 试炼圣殿白天 | 9:16 竖屏 | 珠光卸防 + OS物理隔口 + 甩镜露暗影",
+    "archetype": "corridor",
+    "aspect": "9:16",
+    "camera_model": "alexa_35",
+    "width_m": 14,
+    "height_m": 9,
+    "scene_assets": [
+      "试炼圣殿白天"
+    ],
+    "base_orientation_note": "右后高台祭坛悬试炼净潮珠，左柱阴影可藏Darian。Darian OS出声时仅拍Serena手指近珠与回眸特写，绝不拍Darian正脸。",
+    "axis_pair": [
+      "Serena",
+      "Darian"
+    ],
+    "elements": [
+      {
+        "type": "door",
+        "x1": 0.2,
+        "y1": 2.6,
+        "x2": 0.2,
+        "y2": 6.4,
+        "state": "locked",
+        "connects_to": "试炼场广场",
+        "label": "sanctuary_gate紧闭石门",
+        "label_dx": 42
+      },
+      {
+        "type": "dais",
+        "x": 10.6,
+        "y": 1.6,
+        "w": 3.0,
+        "h": 5.8,
+        "label": "右后高台祭坛"
+      },
+      {
+        "type": "round_table",
+        "x": 12.2,
+        "y": 4.5,
+        "r": 0.55,
+        "label": "试炼净潮珠"
+      },
+      {
+        "type": "pillar",
+        "x": 6.8,
+        "y": 2.1,
+        "r": 0.55,
+        "label": "藏身左石柱阴影"
+      },
+      {
+        "type": "pillar",
+        "x": 6.8,
+        "y": 6.9,
+        "r": 0.45,
+        "label": "下侧石柱"
+      },
+      {
+        "type": "safe_zone",
+        "x": 7.6,
+        "y": 2.8,
+        "w": 4.0,
+        "h": 3.8,
+        "label": "祭坛前净空区"
+      }
+    ],
+    "key_lights": [
+      {
+        "x1": 12.2,
+        "y1": 4.5,
+        "x2": 9.8,
+        "y2": 4.5,
+        "label": "净潮珠冷蓝逆映面光"
+      },
+      {
+        "x1": 0.8,
+        "y1": 1.8,
+        "x2": 5.6,
+        "y2": 2.8,
+        "label": "暗冷门窗余光"
+      }
+    ],
+    "characters": [
+      {
+        "id": "Serena",
+        "name": "Serena",
+        "x": 10.4,
+        "y": 4.5,
+        "facing_deg": 158,
+        "posture": "猛回眸盯左柱影",
+        "label_dy": 32
+      },
+      {
+        "id": "Darian",
+        "name": "Darian",
+        "x": 7.7,
+        "y": 2.9,
+        "facing_deg": 24,
+        "posture": "自柱影游出持刃",
+        "label_dy": 32
+      }
+    ],
+    "movements": [
+      {
+        "character": "Darian",
+        "shot": "镜05",
+        "points": [
+          [
+            7.4,
+            1.3
+          ],
+          [
+            8.0,
+            2.2
+          ],
+          [
+            7.7,
+            2.9
+          ]
+        ],
+        "label": "OS后绕左柱影外缘游出",
+        "duration_sec": 2.0
+      }
+    ],
+    "cameras": [
+      {
+        "id": "Cam1",
+        "label": "珠光特写手指近珠(OS隔口)",
+        "focal_mm": 85,
+        "aperture": "f/2.0",
+        "height": "eye_stand",
+        "rig": "static",
+        "x": 9.2,
+        "y": 5.8,
+        "look_at": [
+          11.8,
+          4.5
+        ],
+        "cone_m": 3.6
+      },
+      {
+        "id": "Cam2",
+        "label": "甩镜露左柱影Darian",
+        "focal_mm": 50,
+        "aperture": "f/2.2",
+        "height": "eye_stand",
+        "rig": "handheld",
+        "x": 10.0,
+        "y": 5.4,
+        "look_at": [
+          7.2,
+          2.9
+        ],
+        "cone_m": 4.4
+      }
+    ]
+  },
+  "EP12-S01": {
+    "title": "EP12-S01｜王宫正殿台阶激战反杀（逆旋水环）",
+    "subtitle": "场景: 王宫正殿台阶白天石栏碎裂 | 9:16 竖屏 | 高低纵深对峙 + 180° 轴线锁定",
+    "archetype": "outdoor_water",
+    "aspect": "9:16",
+    "camera_model": "alexa_35",
+    "width_m": 14,
+    "height_m": 11,
+    "scene_assets": [
+      "王宫正殿台阶白天石栏碎裂"
+    ],
+    "base_orientation_note": "面对正殿拱门与宽阔石阶：画左碎石栏外为海底深渊禁区，画右为完整贝壳栏杆与珊瑚簇，海面日光从左上斜照石阶形成流动焦散。",
+    "axis_pair": [
+      "Serena",
+      "Darian"
+    ],
+    "elements": [
+      {
+        "type": "dais",
+        "x": 3.0,
+        "y": 0.3,
+        "w": 8.2,
+        "h": 2.1,
+        "label": "正殿高阶平台"
+      },
+      {
+        "type": "door",
+        "x1": 5.5,
+        "y1": 0.3,
+        "x2": 8.7,
+        "y2": 0.3,
+        "state": "open",
+        "connects_to": "王宫正殿内厅",
+        "label": "palace_arch正殿拱门",
+        "label_dy": 20
+      },
+      {
+        "type": "stairs",
+        "x": 2.8,
+        "y": 2.4,
+        "w": 8.6,
+        "h": 3.0,
+        "steps": 7,
+        "label": "正殿宽阔石阶"
+      },
+      {
+        "type": "forbidden",
+        "x": 0.2,
+        "y": 1.6,
+        "w": 2.2,
+        "h": 6.8,
+        "label": "画左碎栏深渊(禁入)"
+      },
+      {
+        "type": "wall",
+        "x1": 11.6,
+        "y1": 1.4,
+        "x2": 11.6,
+        "y2": 8.8,
+        "label": "完整贝壳栏杆与珊瑚",
+        "label_dx": -48,
+        "label_dy": 0
+      },
+      {
+        "type": "safe_zone",
+        "x": 2.8,
+        "y": 5.6,
+        "w": 8.4,
+        "h": 4.2,
+        "label": "海底广场交战净空"
+      }
+    ],
+    "key_lights": [
+      {
+        "x1": 1.2,
+        "y1": 1.0,
+        "x2": 5.2,
+        "y2": 4.0,
+        "label": "海面斜射日光束"
+      }
+    ],
+    "characters": [
+      {
+        "id": "Serena",
+        "name": "Serena",
+        "x": 7.0,
+        "y": 3.9,
+        "facing_deg": 135,
+        "posture": "悬浮中阶持断戟",
+        "label_dy": 32
+      },
+      {
+        "id": "Darian",
+        "name": "Darian",
+        "x": 4.4,
+        "y": 6.8,
+        "facing_deg": -45,
+        "posture": "低阶召黑蛇→被压阶",
+        "label_dy": 32
+      },
+      {
+        "id": "Soldiers",
+        "name": "Opposing Soldiers",
+        "x": 3.4,
+        "y": 8.6,
+        "facing_deg": -35,
+        "posture": "远后虚化阵列",
+        "label_dy": 30
+      }
+    ],
+    "movements": [
+      {
+        "character": "Serena",
+        "shot": "镜04",
+        "points": [
+          [
+            7.0,
+            3.9
+          ],
+          [
+            5.3,
+            5.9
+          ]
+        ],
+        "label": "借银蓝水环俯冲逼近抵喉",
+        "duration_sec": 2.2
+      },
+      {
+        "character": "Darian",
+        "shot": "镜03",
+        "points": [
+          [
+            4.4,
+            6.8
+          ],
+          [
+            4.1,
+            6.1
+          ]
+        ],
+        "label": "被反缠黑蛇压向石阶",
+        "duration_sec": 1.8
+      }
+    ],
+    "cameras": [
+      {
+        "id": "Cam1",
+        "label": "低角仰拍Serena开钩",
+        "focal_mm": 50,
+        "aperture": "f/2.8",
+        "height": "low",
+        "rig": "gimbal",
+        "x": 6.0,
+        "y": 5.8,
+        "look_at": [
+          7.0,
+          3.9
+        ],
+        "cone_m": 3.6
+      },
+      {
+        "id": "Cam2",
+        "label": "弧线广角反杀签名镜",
+        "focal_mm": 28,
+        "aperture": "f/4",
+        "height": "eye_stand",
+        "rig": "slider",
+        "x": 9.8,
+        "y": 8.4,
+        "look_at": [
+          5.6,
+          5.4
+        ],
+        "cone_m": 6.2
+      },
+      {
+        "id": "Cam3",
+        "label": "Darian压阶惊骇反打",
+        "focal_mm": 65,
+        "aperture": "f/2.0",
+        "height": "high",
+        "rig": "handheld",
+        "x": 7.6,
+        "y": 4.8,
+        "look_at": [
+          4.4,
+          6.8
+        ],
+        "cone_m": 4.2
+      }
+    ]
+  },
+  "EP12-S02": {
+    "title": "EP12-S02｜撤兵命令与王族反应（Ovira笑意骤僵）",
+    "subtitle": "场景: 王宫正殿台阶白天石栏碎裂 | 9:16 竖屏 | 三角纵深隔离右绿区王族",
+    "archetype": "outdoor_water",
+    "aspect": "9:16",
+    "camera_model": "alexa_35",
+    "width_m": 14,
+    "height_m": 11,
+    "scene_assets": [
+      "王宫正殿台阶白天石栏碎裂"
+    ],
+    "base_orientation_note": "承接EP12-S01末态：Serena居左下低阶压制Darian，Ovira与Vivian居画右高阶完好贝壳栏杆内侧观望。",
+    "axis_pair": [
+      "Serena",
+      "Darian"
+    ],
+    "elements": [
+      {
+        "type": "dais",
+        "x": 3.0,
+        "y": 0.3,
+        "w": 8.2,
+        "h": 2.1,
+        "label": "正殿高阶平台"
+      },
+      {
+        "type": "door",
+        "x1": 5.5,
+        "y1": 0.3,
+        "x2": 8.7,
+        "y2": 0.3,
+        "state": "open",
+        "connects_to": "王宫正殿内厅",
+        "label": "palace_arch正殿拱门",
+        "label_dy": 20
+      },
+      {
+        "type": "stairs",
+        "x": 2.8,
+        "y": 2.4,
+        "w": 8.6,
+        "h": 3.0,
+        "steps": 7,
+        "label": "正殿宽阔石阶"
+      },
+      {
+        "type": "forbidden",
+        "x": 0.2,
+        "y": 1.6,
+        "w": 2.2,
+        "h": 6.8,
+        "label": "画左碎栏深渊(禁入)"
+      },
+      {
+        "type": "wall",
+        "x1": 11.6,
+        "y1": 1.4,
+        "x2": 11.6,
+        "y2": 8.8,
+        "label": "完整贝壳栏杆与珊瑚",
+        "label_dx": -48,
+        "label_dy": 0
+      },
+      {
+        "type": "safe_zone",
+        "x": 2.8,
+        "y": 5.6,
+        "w": 8.4,
+        "h": 4.2,
+        "label": "撤兵对峙净空"
+      }
+    ],
+    "key_lights": [
+      {
+        "x1": 1.2,
+        "y1": 1.0,
+        "x2": 5.2,
+        "y2": 4.0,
+        "label": "海面斜射日光束"
+      }
+    ],
+    "characters": [
+      {
+        "id": "Serena",
+        "name": "Serena",
+        "x": 5.4,
+        "y": 5.8,
+        "facing_deg": 148,
+        "posture": "断戟抵喉逼退",
+        "label_dy": 32
+      },
+      {
+        "id": "Darian",
+        "name": "Darian",
+        "x": 4.1,
+        "y": 6.6,
+        "facing_deg": -32,
+        "posture": "受缚低头令撤",
+        "label_dy": 32
+      },
+      {
+        "id": "Soldiers",
+        "name": "Opposing Soldiers",
+        "x": 3.2,
+        "y": 8.5,
+        "facing_deg": -15,
+        "posture": "收刃向画左下退离",
+        "label_dy": 30
+      },
+      {
+        "id": "Ovira",
+        "name": "Ovira",
+        "x": 9.4,
+        "y": 3.2,
+        "facing_deg": 152,
+        "posture": "右高阶笑意骤僵",
+        "label_dy": 30
+      },
+      {
+        "id": "Vivian",
+        "name": "Vivian",
+        "x": 11.0,
+        "y": 2.6,
+        "facing_deg": 155,
+        "posture": "王后默然闭口",
+        "label_dy": 28
+      }
+    ],
+    "movements": [
+      {
+        "character": "Darian",
+        "shot": "镜05",
+        "points": [
+          [
+            4.1,
+            6.6
+          ],
+          [
+            2.9,
+            9.4
+          ]
+        ],
+        "label": "散缚后随士兵退向画左下",
+        "duration_sec": 2.4
+      }
+    ],
+    "cameras": [
+      {
+        "id": "Cam1",
+        "label": "抵喉近景Serena",
+        "focal_mm": 65,
+        "aperture": "f/2.2",
+        "height": "eye_stand",
+        "rig": "static",
+        "x": 5.4,
+        "y": 8.6,
+        "look_at": [
+          5.4,
+          5.8
+        ],
+        "cone_m": 4.0
+      },
+      {
+        "id": "Cam2",
+        "label": "Darian降刃撤兵反打",
+        "focal_mm": 65,
+        "aperture": "f/2.2",
+        "height": "eye_stand",
+        "rig": "static",
+        "x": 7.4,
+        "y": 7.1,
+        "look_at": [
+          4.1,
+          6.6
+        ],
+        "cone_m": 4.5
+      },
+      {
+        "id": "Cam3",
+        "label": "右绿区Ovira与Vivian反应",
+        "focal_mm": 85,
+        "aperture": "f/2.0",
+        "height": "eye_stand",
+        "rig": "static",
+        "x": 9.8,
+        "y": 6.2,
+        "look_at": [
+          10.1,
+          2.9
+        ],
+        "cone_m": 4.2
+      }
+    ]
+  },
+  "EP15-S05": {
+    "title": "EP15-S05｜破门逆光洪流托妻与金戟抵喉",
+    "subtitle": "场景: 试炼圣殿白天石门碎裂 | 9:16 竖屏 | 左蓝碎门强日光→右绿祭坛抵喉",
+    "archetype": "corridor",
+    "aspect": "9:16",
+    "camera_model": "alexa_35",
+    "width_m": 14,
+    "height_m": 9,
+    "scene_assets": [
+      "试炼圣殿白天石门碎裂"
+    ],
+    "base_orientation_note": "画左巨型石门已轰碎透入强烈日光柱；金流贯穿石道击散黑蛇托住Serena，Kaelan携Naya穿碎门直抵达里安咽喉。",
+    "axis_pair": [
+      "Kaelan",
+      "Darian"
+    ],
+    "elements": [
+      {
+        "type": "door",
+        "x1": 0.2,
+        "y1": 2.4,
+        "x2": 0.2,
+        "y2": 6.6,
+        "state": "open",
+        "connects_to": "碎裂门洞直通试炼场广场",
+        "label": "sanctuary_gate碎门洞",
+        "label_dx": 42
+      },
+      {
+        "type": "dais",
+        "x": 10.6,
+        "y": 1.6,
+        "w": 3.0,
+        "h": 5.8,
+        "label": "右后祭坛与净潮珠"
+      },
+      {
+        "type": "pillar",
+        "x": 6.8,
+        "y": 2.0,
+        "r": 0.45,
+        "label": "中上柱"
+      },
+      {
+        "type": "pillar",
+        "x": 6.8,
+        "y": 7.0,
+        "r": 0.45,
+        "label": "中下柱"
+      },
+      {
+        "type": "safe_zone",
+        "x": 1.6,
+        "y": 2.8,
+        "w": 9.2,
+        "h": 3.4,
+        "label": "破门疾掠金流通道"
+      }
+    ],
+    "key_lights": [
+      {
+        "x1": 0.5,
+        "y1": 4.4,
+        "x2": 6.4,
+        "y2": 4.4,
+        "label": "碎门涌入强海底日光柱"
+      }
+    ],
+    "characters": [
+      {
+        "id": "Kaelan",
+        "name": "Kaelan",
+        "x": 7.6,
+        "y": 4.4,
+        "facing_deg": 0,
+        "posture": "凝金色三叉戟抵喉",
+        "label_dy": 32
+      },
+      {
+        "id": "Naya",
+        "name": "Naya",
+        "x": 5.4,
+        "y": 5.4,
+        "facing_deg": 10,
+        "posture": "随父穿碎门急游",
+        "label_dy": 28
+      },
+      {
+        "id": "Serena",
+        "name": "Serena",
+        "x": 9.8,
+        "y": 6.1,
+        "facing_deg": -152,
+        "posture": "全伤版被金流轻托",
+        "label_dy": 32
+      },
+      {
+        "id": "Darian",
+        "name": "Darian",
+        "x": 9.6,
+        "y": 4.2,
+        "facing_deg": 180,
+        "posture": "咽喉抵戟僵住惊骇",
+        "label_dy": 32
+      }
+    ],
+    "movements": [
+      {
+        "character": "Kaelan",
+        "shot": "镜03",
+        "points": [
+          [
+            1.4,
+            4.4
+          ],
+          [
+            7.6,
+            4.4
+          ]
+        ],
+        "label": "逆光穿碎门凝戟疾掠抵喉",
+        "duration_sec": 2.2
+      }
+    ],
+    "cameras": [
+      {
+        "id": "Cam1",
+        "label": "左碎门逆光跟移疾掠",
+        "focal_mm": 35,
+        "aperture": "f/3.2",
+        "height": "low",
+        "rig": "gimbal",
+        "x": 4.8,
+        "y": 7.8,
+        "look_at": [
+          7.8,
+          4.4
+        ],
+        "cone_m": 5.8
+      },
+      {
+        "id": "Cam2",
+        "label": "Darian抵喉惊骇反打",
+        "focal_mm": 75,
+        "aperture": "f/2.0",
+        "height": "eye_stand",
+        "rig": "static",
+        "x": 7.2,
+        "y": 6.2,
+        "look_at": [
+          9.6,
+          4.2
+        ],
+        "cone_m": 3.8
+      }
+    ]
+  }
+};
+
+const CAMERA_MODELS = {
+  alexa_35:      { label: 'ARRI ALEXA 35 (S35)', sensor_w: 28.0, sensor_h: 19.2 },
+  alexa_mini_lf: { label: 'ARRI ALEXA Mini LF (FF)', sensor_w: 36.7, sensor_h: 25.54 },
+  sony_venice2:  { label: 'SONY VENICE 2 (FF)', sensor_w: 36.0, sensor_h: 24.0 },
+  red_v_raptor:  { label: 'RED V-RAPTOR (VV)', sensor_w: 40.96, sensor_h: 21.6 },
+  red_komodo:    { label: 'RED KOMODO (S35)', sensor_w: 27.03, sensor_h: 14.26 }
+};
+
+const CHAR_COLORS = ['#E5987E', '#58A6FF', '#3EB489', '#D2A8FF', '#F2CC60', '#9EA7B3'];
+const CAM_COLORS  = ['#3EB489', '#C87F67', '#6BA6E8', '#D29922'];
+
+const RIG_LABELS = {
+  static: '固定机位', handheld: '贴身手持呼吸微晃', slider: '横向视差轨移',
+  gimbal: '流畅低阻推进跟拍', crane: '垂向摇臂升降'
+};
+const HEIGHT_LABELS = {
+  low: '贴地低仰', eye_sit: '坐姿平视', eye_stand: '站姿平视', high: '高位俯拍'
+};
+
+let currentKey = 'EP14-S04';
+let spec = JSON.parse(JSON.stringify(PRESETS[currentKey]));
+let view = { scale: 52, ox: 90, oy: 70 };
+let selected = null;
+let dragState = null;
+let hiddenCams = new Set();
+
+const canvas = document.getElementById('boardCanvas');
+const ctx = canvas.getContext('2d');
+const wrap = document.getElementById('canvasWrap');
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function m2s(mx, my) {
+  return [view.ox + mx * view.scale, view.oy + my * view.scale];
+}
+function s2m(sx, sy) {
+  return [(sx - view.ox) / view.scale, (sy - view.oy) / view.scale];
+}
+
+function computePhysicalHFOV(cam) {
+  const modelKey = cam.camera_model || spec.camera_model || 'alexa_35';
+  const model = CAMERA_MODELS[modelKey] || CAMERA_MODELS.alexa_35;
+  const aspect = cam.aspect || spec.aspect || '9:16';
+  let wEff = aspect === '9:16' ? Math.min(model.sensor_h, model.sensor_w * 9 / 16) : model.sensor_w;
+  const focal = Math.max(12, Number(cam.focal_mm) || 35);
+  const hfov = 2 * Math.atan(wEff / (2 * focal)) * 180 / Math.PI;
+  return Math.max(8, Math.min(108, hfov));
+}
+
+function checkAxisStatus() {
+  if (!spec.axis_pair || spec.axis_pair.length < 2) return { ok: true, msg: '无双人主轴锁定', badIds: new Set() };
+  const a = spec.characters.find(c => c.id === spec.axis_pair[0] || c.name === spec.axis_pair[0]);
+  const b = spec.characters.find(c => c.id === spec.axis_pair[1] || c.name === spec.axis_pair[1]);
+  if (!a || !b) return { ok: true, msg: '180° 轴线校验 PASS', badIds: new Set() };
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const activeCams = spec.cameras.filter(c => !hiddenCams.has(c.id));
+  if (activeCams.length < 2) return { ok: true, msg: `180° 轴线安全 (${a.name} ↔ ${b.name})`, badIds: new Set() };
+  const signs = activeCams.map(c => ({ id: c.id, s: Math.sign(dx * (c.y - a.y) - dy * (c.x - a.x)) }));
+  const nonZero = signs.filter(x => x.s !== 0);
+  if (!nonZero.length) return { ok: true, msg: '180° 轴线安全', badIds: new Set() };
+  const baseSign = nonZero[0].s;
+  const badIds = new Set(nonZero.filter(x => x.s !== baseSign).map(x => x.id));
+  if (badIds.size > 0) {
+    return { ok: false, msg: `越轴告警：${[...badIds].join(',')} 跨过 ${a.name}-${b.name} 180° 轴线！`, badIds };
+  }
+  return { ok: true, msg: `180° 轴线 PASS · 全机位同侧 (${a.name} ↔ ${b.name})`, badIds };
+}
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const r = wrap.getBoundingClientRect();
+  canvas.width = Math.max(1, Math.round(r.width * dpr));
+  canvas.height = Math.max(1, Math.round(r.height * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fitView(false);
+  render();
+}
+
+function fitView(doRender = true) {
+  const r = wrap.getBoundingClientRect();
+  const drawerOpen = !document.getElementById('solverDrawer').classList.contains('is-collapsed');
+  const rightPad = drawerOpen && r.width > 900 ? 345 : 44;
+  const usableW = Math.max(240, r.width - rightPad - 48);
+  const usableH = Math.max(200, r.height - 120);
+  const scale = Math.min(usableW / spec.width_m, usableH / spec.height_m);
+  view.scale = Math.max(24, Math.min(84, scale));
+  view.ox = 40 + (usableW - spec.width_m * view.scale) * 0.5;
+  view.oy = 56 + (usableH - spec.height_m * view.scale) * 0.5;
+  document.getElementById('zoomReadout').textContent = Math.round((view.scale / 52) * 100) + '%';
+  if (doRender) render();
+}
+
+function drawArrow(x1, y1, x2, y2, color, lw = 2) {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 9 * Math.cos(ang - 0.4), y2 - 9 * Math.sin(ang - 0.4));
+  ctx.lineTo(x2 - 9 * Math.cos(ang + 0.4), y2 - 9 * Math.sin(ang + 0.4));
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function render() {
+  const r = wrap.getBoundingClientRect();
+  ctx.clearRect(0, 0, r.width, r.height);
+
+  // Blueprint outer background + meter grid
+  const [x0, y0] = m2s(0, 0);
+  const [x1, y1] = m2s(spec.width_m, spec.height_m);
+  ctx.fillStyle = '#151A18';
+  ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+
+  ctx.strokeStyle = 'rgba(243, 240, 233, 0.06)';
+  ctx.lineWidth = 1;
+  for (let gx = 0; gx <= spec.width_m; gx++) {
+    const [sx] = m2s(gx, 0);
+    ctx.beginPath(); ctx.moveTo(sx, y0); ctx.lineTo(sx, y1); ctx.stroke();
+    ctx.fillStyle = 'rgba(138, 132, 121, 0.55)';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.fillText(gx + 'm', sx + 2, y0 - 6);
+  }
+  for (let gy = 0; gy <= spec.height_m; gy++) {
+    const [, sy] = m2s(0, gy);
+    ctx.beginPath(); ctx.moveTo(x0, sy); ctx.lineTo(x1, sy); ctx.stroke();
+    ctx.fillStyle = 'rgba(138, 132, 121, 0.55)';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.fillText(gy + 'm', x0 - 24, sy + 3);
+  }
+
+  // Room outer frame
+  ctx.strokeStyle = 'rgba(243, 240, 233, 0.28)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
+
+  // Architectural elements
+  (spec.elements || []).forEach(el => {
+    ctx.save();
+    if (el.type === 'safe_zone') {
+      const [sx, sy] = m2s(el.x, el.y);
+      ctx.fillStyle = 'rgba(62, 180, 137, 0.07)';
+      ctx.strokeStyle = 'rgba(62, 180, 137, 0.26)';
+      ctx.setLineDash([5, 4]);
+      ctx.fillRect(sx, sy, el.w * view.scale, el.h * view.scale);
+      ctx.strokeRect(sx, sy, el.w * view.scale, el.h * view.scale);
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(62, 180, 137, 0.72)';
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText(el.label || '', sx + 6, sy + 14);
+    } else if (el.type === 'forbidden') {
+      const [sx, sy] = m2s(el.x, el.y);
+      ctx.fillStyle = 'rgba(224, 90, 71, 0.14)';
+      ctx.strokeStyle = 'rgba(224, 90, 71, 0.48)';
+      ctx.fillRect(sx, sy, el.w * view.scale, el.h * view.scale);
+      ctx.strokeRect(sx, sy, el.w * view.scale, el.h * view.scale);
+      ctx.fillStyle = '#E07A6B';
+      ctx.font = '10px sans-serif';
+      ctx.fillText(el.label || '禁入区', sx + 6, sy + 16);
+    } else if (el.type === 'dais' || el.type === 'stairs' || el.type === 'furniture' || el.type === 'water') {
+      const [sx, sy] = m2s(el.x, el.y);
+      const w = el.w * view.scale, h = el.h * view.scale;
+      ctx.fillStyle = el.type === 'water' ? 'rgba(88, 166, 255, 0.12)' : 'rgba(243, 240, 233, 0.06)';
+      ctx.strokeStyle = el.type === 'water' ? 'rgba(88, 166, 255, 0.45)' : 'rgba(243, 240, 233, 0.22)';
+      ctx.fillRect(sx, sy, w, h);
+      ctx.strokeRect(sx, sy, w, h);
+      if (el.type === 'stairs') {
+        const st = el.steps || 6;
+        ctx.strokeStyle = 'rgba(243, 240, 233, 0.12)';
+        for (let i = 1; i < st; i++) {
+          const ly = sy + (h * i) / st;
+          ctx.beginPath(); ctx.moveTo(sx, ly); ctx.lineTo(sx + w, ly); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = '#C4BEB3';
+      ctx.font = '10.5px sans-serif';
+      ctx.fillText(el.label || '', sx + 6, sy + 15);
+    } else if (el.type === 'pillar' || el.type === 'round_table') {
+      const [sx, sy] = m2s(el.x, el.y);
+      const rad = Math.max(8, (el.r || 0.45) * view.scale);
+      ctx.fillStyle = el.type === 'round_table' ? 'rgba(200, 127, 103, 0.18)' : 'rgba(243, 240, 233, 0.14)';
+      ctx.strokeStyle = el.type === 'round_table' ? '#C87F67' : 'rgba(243, 240, 233, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#C4BEB3';
+      ctx.font = '10px sans-serif';
+      ctx.fillText(el.label || '', sx - rad, sy + rad + 13);
+    } else if (el.type === 'door' || el.type === 'window' || el.type === 'wall') {
+      const [sx1, sy1] = m2s(el.x1, el.y1);
+      const [sx2, sy2] = m2s(el.x2, el.y2);
+      ctx.strokeStyle = el.type === 'door' ? (el.state === 'open' ? '#3EB489' : '#C87F67') : (el.type === 'window' ? '#58A6FF' : '#9EA7B3');
+      ctx.lineWidth = el.type === 'door' ? 5 : 3;
+      ctx.beginPath(); ctx.moveTo(sx1, sy1); ctx.lineTo(sx2, sy2); ctx.stroke();
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.font = '10px ui-monospace, monospace';
+      const mx = (sx1 + sx2) / 2 + (el.label_dx || 0) * 0.35;
+      const my = (sy1 + sy2) / 2 + (el.label_dy || 14) * 0.65;
+      ctx.fillText((el.label || '') + (el.state ? ` [${el.state}]` : ''), mx - 24, my);
+    }
+    ctx.restore();
+  });
+
+  // Key Lights
+  (spec.key_lights || []).forEach(kl => {
+    const [sx1, sy1] = m2s(kl.x1, kl.y1);
+    const [sx2, sy2] = m2s(kl.x2, kl.y2);
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    drawArrow(sx1, sy1, sx2, sy2, 'rgba(242, 204, 96, 0.72)', 1.6);
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(242, 204, 96, 0.85)';
+    ctx.font = '10px sans-serif';
+    ctx.fillText('☀ ' + (kl.label || '主光'), sx1 + 4, sy1 - 6);
+    ctx.restore();
+  });
+
+  // Movements trajectories
+  (spec.movements || []).forEach(mv => {
+    if (!mv.points || mv.points.length < 2) return;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(200, 127, 103, 0.85)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath();
+    mv.points.forEach((pt, idx) => {
+      const [sx, sy] = m2s(pt[0], pt[1]);
+      if (idx === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const pA = mv.points[mv.points.length - 2], pB = mv.points[mv.points.length - 1];
+    const [ax, ay] = m2s(pA[0], pA[1]), [bx, by] = m2s(pB[0], pB[1]);
+    drawArrow(ax, ay, bx, by, '#C87F67', 2);
+    let dist = 0;
+    for (let i = 1; i < mv.points.length; i++) {
+      dist += Math.hypot(mv.points[i][0] - mv.points[i-1][0], mv.points[i][1] - mv.points[i-1][1]);
+    }
+    ctx.fillStyle = '#F3F0E9';
+    ctx.font = '10.5px ui-monospace, monospace';
+    ctx.fillText(`${mv.shot || ''} ${mv.label || ''} (${dist.toFixed(1)}m / >=${mv.duration_sec || 1.8}s)`, (ax + bx) / 2 - 40, (ay + by) / 2 - 10);
+    ctx.restore();
+  });
+
+  // 180-degree Axis Line
+  const axisStatus = checkAxisStatus();
+  if (spec.axis_pair && spec.axis_pair.length >= 2) {
+    const a = spec.characters.find(c => c.id === spec.axis_pair[0] || c.name === spec.axis_pair[0]);
+    const b = spec.characters.find(c => c.id === spec.axis_pair[1] || c.name === spec.axis_pair[1]);
+    if (a && b) {
+      const [ax, ay] = m2s(a.x, a.y), [bx, by] = m2s(b.x, b.y);
+      const ang = Math.atan2(by - ay, bx - ax);
+      const ext = 140;
+      ctx.save();
+      ctx.strokeStyle = axisStatus.ok ? 'rgba(62, 180, 137, 0.55)' : 'rgba(224, 90, 71, 0.92)';
+      ctx.lineWidth = axisStatus.ok ? 1.5 : 2.5;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(ax - Math.cos(ang) * ext, ay - Math.sin(ang) * ext);
+      ctx.lineTo(bx + Math.cos(ang) * ext, by + Math.sin(ang) * ext);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = axisStatus.ok ? '#3EB489' : '#E05A47';
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText('180° AXIS', (ax + bx) / 2 - 26, (ay + by) / 2 - 8);
+      ctx.restore();
+    }
+  }
+
+  // Cameras + Optical Frustums
+  spec.cameras.forEach((cam, idx) => {
+    if (hiddenCams.has(cam.id)) return;
+    const isBad = axisStatus.badIds.has(cam.id);
+    const col = isBad ? '#E05A47' : CAM_COLORS[idx % CAM_COLORS.length];
+    const [cx, cy] = m2s(cam.x, cam.y);
+    const [tx, ty] = m2s(cam.look_at[0], cam.look_at[1]);
+    const ang = Math.atan2(ty - cy, tx - cx);
+    const hfov = computePhysicalHFOV(cam) * Math.PI / 180;
+    const len = (cam.cone_m || 4.8) * view.scale;
+
+    ctx.save();
+    ctx.fillStyle = isBad ? 'rgba(224, 90, 71, 0.22)' : (idx % 2 === 0 ? 'rgba(62, 180, 137, 0.14)' : 'rgba(200, 127, 103, 0.15)');
+    ctx.strokeStyle = col;
+    ctx.lineWidth = selected && selected.type === 'camera' && selected.id === cam.id ? 2.4 : 1.2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, len, ang - hfov / 2, ang + hfov / 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Target handle
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(tx, ty, 5, 0, Math.PI * 2); ctx.fill();
+
+    // Camera body rectangle
+    ctx.translate(cx, cy);
+    ctx.rotate(ang);
+    ctx.fillStyle = '#111413';
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2;
+    ctx.fillRect(-11, -8, 22, 16);
+    ctx.strokeRect(-11, -8, 22, 16);
+    ctx.fillStyle = col;
+    ctx.fillRect(11, -4, 5, 8);
+    ctx.restore();
+
+    ctx.fillStyle = col;
+    ctx.font = 'bold 11px ui-monospace, monospace';
+    ctx.fillText(`${cam.id} · ${cam.focal_mm || 35}mm (${computePhysicalHFOV(cam).toFixed(0)}°)`, cx - 28, cy + 24);
+  });
+
+  // Characters
+  spec.characters.forEach((ch, idx) => {
+    const col = CHAR_COLORS[idx % CHAR_COLORS.length];
+    const [sx, sy] = m2s(ch.x, ch.y);
+    const rad = 14;
+    const fRad = (ch.facing_deg || 0) * Math.PI / 180;
+    const isSel = selected && selected.type === 'char' && selected.id === ch.id;
+
+    ctx.save();
+    // Facing arrow
+    const fx = sx + Math.cos(fRad) * 28, fy = sy + Math.sin(fRad) * 28;
+    drawArrow(sx, sy, fx, fy, col, 2);
+
+    ctx.fillStyle = '#151A18';
+    ctx.strokeStyle = isSel ? '#F3F0E9' : col;
+    ctx.lineWidth = isSel ? 3 : 2.2;
+    ctx.beginPath(); ctx.arc(sx, sy, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#F3F0E9';
+    ctx.font = 'bold 10.5px ui-monospace, monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText((ch.name || ch.id).slice(0, 3).toUpperCase(), sx, sy);
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillStyle = '#F3F0E9';
+    ctx.font = '11px sans-serif';
+    ctx.fillText(ch.name, sx, sy + 18);
+    if (ch.posture) {
+      ctx.fillStyle = '#8A8479';
+      ctx.font = '10px sans-serif';
+      ctx.fillText(ch.posture, sx, sy + 32);
+    }
+    ctx.restore();
+  });
+
+  updateAxisUI(axisStatus);
+  updateSolverPanel();
+}
+
+function updateAxisUI(status) {
+  const pill = document.getElementById('drawerToggleBtn');
+  pill.classList.toggle('is-pass', status.ok);
+  pill.classList.toggle('is-fail', !status.ok);
+  document.getElementById('axisStatusLabel').textContent = status.msg;
+}
+
+function computeShotSolution(cam) {
+  const dx = cam.look_at[0] - cam.x, dy = cam.look_at[1] - cam.y;
+  const camAng = Math.atan2(dy, dx);
+  const hfov = computePhysicalHFOV(cam);
+  const inFrame = [];
+  spec.characters.forEach(ch => {
+    const cdx = ch.x - cam.x, cdy = ch.y - cam.y;
+    const dist = Math.hypot(cdx, cdy);
+    let rel = (Math.atan2(cdy, cdx) - camAng) * 180 / Math.PI;
+    while (rel > 180) rel -= 360;
+    while (rel < -180) rel += 360;
+    if (Math.abs(rel) <= hfov * 0.65 && dist <= (cam.cone_m || 6) * 1.45) {
+      const pos = rel < -hfov * 0.16 ? '画左' : (rel > hfov * 0.16 ? '画右' : '画中');
+      const faceDiff = (((ch.facing_deg || 0) - (camAng * 180 / Math.PI + 180) + 540) % 360) - 180;
+      const facingTxt = Math.abs(faceDiff) < 42 ? '偏正对镜头' : (Math.abs(faceDiff) > 138 ? '背对镜头' : (faceDiff > 0 ? '面向画左' : '面向画右'));
+      inFrame.push({ name: ch.name, rel, pos, dist: dist.toFixed(1), facingTxt });
+    }
+  });
+  inFrame.sort((a, b) => a.rel - b.rel);
+  return inFrame;
+}
+
+function buildReverseMarkdown() {
+  const model = CAMERA_MODELS[spec.camera_model || 'alexa_35'];
+  const lines = [
+    `# 空间站位与机位反推卡｜${spec.title}`,
+    `- 尺寸：${spec.width_m}m × ${spec.height_m}m｜画幅：${spec.aspect}｜机身：${model.label}`,
+    `- 基准朝向：${spec.base_orientation_note || ''}`,
+    `- 轴线校验：${checkAxisStatus().msg}`,
+    ''
+  ];
+  spec.cameras.forEach(cam => {
+    const sol = computeShotSolution(cam);
+    lines.push(`### ${cam.id}｜${cam.label} (${cam.focal_mm || 35}mm ${cam.aperture || 'f/2.8'} · ${HEIGHT_LABELS[cam.height] || '平视'} · ${RIG_LABELS[cam.rig] || '固定'})`);
+    lines.push(`- 物理水平视角 HFOV：${computePhysicalHFOV(cam).toFixed(1)}°`);
+    if (sol.length) {
+      lines.push(`- 画框从左到右：` + sol.map(s => `${s.name}(${s.pos}, ${s.dist}m, ${s.facingTxt})`).join(' → '));
+    } else {
+      lines.push(`- 当前视锥内暂无角色（可拖动机位瞄准目标）`);
+    }
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+function updateSolverPanel() {
+  const panel = document.getElementById('solverPanel');
+  const camCards = spec.cameras.map(cam => {
+    const sol = computeShotSolution(cam);
+    const order = sol.length ? sol.map(s => `<strong>${s.name}</strong>(${s.pos} · ${s.dist}m · ${s.facingTxt})`).join(' → ') : '<span style="color:var(--stone)">视锥内暂无人物，可拖动瞄准</span>';
+    return `<div class="solver-card">
+      <h4><span>${cam.id} · ${cam.label}</span><code>${cam.focal_mm || 35}mm ${cam.aperture || ''}</code></h4>
+      <p style="margin-bottom:4px;">HFOV <code>${computePhysicalHFOV(cam).toFixed(1)}°</code> · ${HEIGHT_LABELS[cam.height] || '平视'} · ${RIG_LABELS[cam.rig] || '固定'}</p>
+      <p>${order}</p>
+    </div>`;
+  }).join('');
+
+  const movesHtml = (spec.movements || []).map(mv => {
+    let d = 0;
+    for (let i = 1; i < mv.points.length; i++) d += Math.hypot(mv.points[i][0] - mv.points[i-1][0], mv.points[i][1] - mv.points[i-1][1]);
+    return `<div class="move-row"><span>${mv.shot || ''} ${mv.character} · ${mv.label}</span><strong style="color:var(--terracotta)">${d.toFixed(1)}m / >=${mv.duration_sec || 1.8}s</strong></div>`;
+  }).join('');
+
+  panel.innerHTML = `
+    <div class="solver-card">
+      <h4><span>大白话物理基准朝向</span><code>${spec.width_m}×${spec.height_m}m</code></h4>
+      <p>${spec.base_orientation_note || ''}</p>
+      ${movesHtml ? `<div style="margin-top:6px;">${movesHtml}</div>` : ''}
+    </div>
+    ${camCards}
+  `;
+}
+
+function renderCamBar() {
+  const bar = document.getElementById('camControlBar');
+  bar.innerHTML = spec.cameras.map((cam, idx) => {
+    const col = CAM_COLORS[idx % CAM_COLORS.length];
+    const hid = hiddenCams.has(cam.id);
+    return `<button type="button" class="cam-pill ${hid ? 'is-hidden' : ''}" data-toggle-cam="${cam.id}">
+      <span class="cam-dot" style="background:${col}"></span>
+      <span>${cam.id} ${cam.focal_mm || 35}mm</span>
+    </button>`;
+  }).join('');
+  bar.querySelectorAll('[data-toggle-cam]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.toggleCam;
+      if (hiddenCams.has(id)) hiddenCams.delete(id); else hiddenCams.add(id);
+      renderCamBar(); render();
+    });
+  });
+}
+
+function openInspector(sel) {
+  selected = sel;
+  const box = document.getElementById('inspectorFloat');
+  const title = document.getElementById('inspectorTitle');
+  const body = document.getElementById('inspectorBody');
+  if (!sel) { box.classList.remove('is-open'); render(); return; }
+  box.classList.add('is-open');
+  if (sel.type === 'char') {
+    const ch = spec.characters.find(c => c.id === sel.id);
+    title.textContent = `人物属性 · ${ch.name}`;
+    body.innerHTML = `
+      <div class="insp-row"><label>朝向角</label><input type="range" min="-180" max="180" value="${ch.facing_deg || 0}" id="inspFacing"><span style="font-family:var(--mono);font-size:11px;" id="inspFacingVal">${ch.facing_deg || 0}°</span></div>
+      <div class="insp-row"><label>坐标</label><span style="font-family:var(--mono);font-size:11px;">(${ch.x.toFixed(1)}m, ${ch.y.toFixed(1)}m)</span></div>
+    `;
+    document.getElementById('inspFacing').addEventListener('input', e => {
+      ch.facing_deg = Number(e.target.value);
+      document.getElementById('inspFacingVal').textContent = ch.facing_deg + '°';
+      render();
+    });
+  } else if (sel.type === 'camera') {
+    const cam = spec.cameras.find(c => c.id === sel.id);
+    title.textContent = `机位光学 · ${cam.id}`;
+    body.innerHTML = `
+      <div class="insp-row"><label>焦距 mm</label><input type="range" min="18" max="135" value="${cam.focal_mm || 35}" id="inspFocal"><span style="font-family:var(--mono);font-size:11px;" id="inspFocalVal">${cam.focal_mm || 35}mm</span></div>
+      <div class="insp-row"><label>视锥米数</label><input type="range" min="2" max="10" step="0.5" value="${cam.cone_m || 4.8}" id="inspCone"><span style="font-family:var(--mono);font-size:11px;" id="inspConeVal">${cam.cone_m || 4.8}m</span></div>
+      <div class="insp-row"><label>HFOV</label><span style="font-family:var(--mono);font-size:11px;color:var(--terracotta)" id="inspHfovVal">${computePhysicalHFOV(cam).toFixed(1)}°</span></div>
+    `;
+    document.getElementById('inspFocal').addEventListener('input', e => {
+      cam.focal_mm = Number(e.target.value);
+      document.getElementById('inspFocalVal').textContent = cam.focal_mm + 'mm';
+      document.getElementById('inspHfovVal').textContent = computePhysicalHFOV(cam).toFixed(1) + '°';
+      renderCamBar(); render();
+    });
+    document.getElementById('inspCone').addEventListener('input', e => {
+      cam.cone_m = Number(e.target.value);
+      document.getElementById('inspConeVal').textContent = cam.cone_m + 'm';
+      render();
+    });
+  }
+  render();
+}
+
+function hitTest(sx, sy) {
+  for (const ch of spec.characters) {
+    const [cx, cy] = m2s(ch.x, ch.y);
+    if (Math.hypot(sx - cx, sy - cy) <= 18) return { type: 'char', id: ch.id };
+  }
+  for (const cam of spec.cameras) {
+    if (hiddenCams.has(cam.id)) continue;
+    const [tx, ty] = m2s(cam.look_at[0], cam.look_at[1]);
+    if (Math.hypot(sx - tx, sy - ty) <= 12) return { type: 'cam_target', id: cam.id };
+    const [cx, cy] = m2s(cam.x, cam.y);
+    if (Math.hypot(sx - cx, sy - cy) <= 18) return { type: 'camera', id: cam.id };
+  }
+  return null;
+}
+
+canvas.addEventListener('pointerdown', e => {
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+  const hit = hitTest(sx, sy);
+  canvas.setPointerCapture(e.pointerId);
+  if (hit) {
+    dragState = { kind: hit.type, id: hit.id };
+    openInspector(hit.type === 'cam_target' ? { type: 'camera', id: hit.id } : hit);
+  } else {
+    dragState = { kind: 'pan', startX: sx, startY: sy, origOx: view.ox, origOy: view.oy };
+    openInspector(null);
+  }
+});
+
+canvas.addEventListener('pointermove', e => {
+  if (!dragState) return;
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+  const [mx, my] = s2m(sx, sy);
+  const cx = Math.max(0.2, Math.min(spec.width_m - 0.2, mx));
+  const cy = Math.max(0.2, Math.min(spec.height_m - 0.2, my));
+  if (dragState.kind === 'pan') {
+    view.ox = dragState.origOx + (sx - dragState.startX);
+    view.oy = dragState.origOy + (sy - dragState.startY);
+    render();
+  } else if (dragState.kind === 'char') {
+    const ch = spec.characters.find(c => c.id === dragState.id);
+    if (ch) { ch.x = cx; ch.y = cy; render(); }
+  } else if (dragState.kind === 'camera') {
+    const cam = spec.cameras.find(c => c.id === dragState.id);
+    if (cam) { cam.x = cx; cam.y = cy; render(); }
+  } else if (dragState.kind === 'cam_target') {
+    const cam = spec.cameras.find(c => c.id === dragState.id);
+    if (cam) { cam.look_at = [cx, cy]; render(); }
+  }
+});
+
+canvas.addEventListener('pointerup', () => { dragState = null; });
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+  view.scale = Math.max(20, Math.min(110, view.scale * factor));
+  document.getElementById('zoomReadout').textContent = Math.round((view.scale / 52) * 100) + '%';
+  render();
+}, { passive: false });
+
+function loadPreset(key) {
+  currentKey = key;
+  spec = JSON.parse(JSON.stringify(PRESETS[key]));
+  hiddenCams.clear();
+  selected = null;
+  document.getElementById('inspectorFloat').classList.remove('is-open');
+  document.getElementById('cameraModelSelect').value = spec.camera_model || 'alexa_35';
+  document.getElementById('aspectSelect').value = spec.aspect || '9:16';
+  document.getElementById('sceneDimBar').textContent = `${spec.width_m}m × ${spec.height_m}m · ${spec.characters.length} 角色 · ${spec.cameras.length} 机位`;
+  renderCamBar();
+  fitView(true);
+}
+
+// Init controls
+const sel = document.getElementById('presetSelect');
+Object.keys(PRESETS).forEach(k => {
+  const opt = document.createElement('option');
+  opt.value = k; opt.textContent = PRESETS[k].title;
+  sel.appendChild(opt);
+});
+sel.value = currentKey;
+sel.addEventListener('change', e => loadPreset(e.target.value));
+document.getElementById('cameraModelSelect').addEventListener('change', e => { spec.camera_model = e.target.value; render(); });
+document.getElementById('aspectSelect').addEventListener('change', e => { spec.aspect = e.target.value; render(); });
+document.getElementById('btnReset').addEventListener('click', () => { loadPreset(currentKey); toast('已恢复真实剧集原始坐标'); });
+document.getElementById('btnCopyMd').addEventListener('click', () => {
+  navigator.clipboard?.writeText(buildReverseMarkdown()).then(() => toast('已复制机位反推卡 Markdown'));
+});
+document.getElementById('btnExportPng').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.download = `${currentKey}_2d_blocking.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  toast('已导出 2D 站位蓝图 PNG');
+});
+document.getElementById('drawerToggleBtn').addEventListener('click', () => {
+  document.getElementById('solverDrawer').classList.toggle('is-collapsed');
+});
+document.getElementById('btnCloseDrawer').addEventListener('click', () => {
+  document.getElementById('solverDrawer').classList.add('is-collapsed');
+});
+document.getElementById('btnCloseInsp').addEventListener('click', () => openInspector(null));
+document.getElementById('btnZoomIn').addEventListener('click', () => { view.scale = Math.min(110, view.scale * 1.18); document.getElementById('zoomReadout').textContent = Math.round((view.scale/52)*100)+'%'; render(); });
+document.getElementById('btnZoomOut').addEventListener('click', () => { view.scale = Math.max(20, view.scale / 1.18); document.getElementById('zoomReadout').textContent = Math.round((view.scale/52)*100)+'%'; render(); });
+document.getElementById('btnFit').addEventListener('click', () => fitView(true));
+document.getElementById('btnAddChar').addEventListener('click', () => {
+  const n = spec.characters.length + 1;
+  spec.characters.push({ id: 'Char' + n, name: '新角色 ' + n, x: spec.width_m * 0.5, y: spec.height_m * 0.55, facing_deg: 0, posture: '可拖拽调整站位' });
+  render(); toast('已新增可拖拽角色');
+});
+document.getElementById('btnAddCam').addEventListener('click', () => {
+  const n = spec.cameras.length + 1;
+  spec.cameras.push({ id: 'Cam' + n, label: '自定义新增机位', focal_mm: 50, aperture: 'f/2.8', height: 'eye_stand', rig: 'gimbal', x: spec.width_m * 0.5, y: spec.height_m * 0.85, look_at: [spec.width_m * 0.5, spec.height_m * 0.45], cone_m: 4.5 });
+  renderCamBar(); render(); toast('已新增机位，拖过 180° 轴线可测试告警');
+});
+
+window.addEventListener('resize', resizeCanvas);
+loadPreset(currentKey);
+setTimeout(resizeCanvas, 40);
+</script>
+</body>
+</html>

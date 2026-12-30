@@ -238,29 +238,35 @@
     <div class="reel-progress-bar" id="reel-progress-bar"></div>
   </div>
 
-  <!-- Live 24fps SMPTE Cinema Timecode HUD -->
-  <div class="tc-hud" aria-hidden="true">
-    <span class="tc-rec-dot"></span>
-    <span class="tc-act" id="tc-act-label">ACT 01 · OPENING</span>
-    <span class="tc-sep">|</span>
-    <span>24FPS</span>
-    <span class="tc-sep">|</span>
-    <span id="tc-smpte-val">00:00:00:00</span>
-  </div>
-
-  <!-- Desktop Compact Vertical Chapter Rail -->
-  <nav class="chapter-rail" aria-label="滚动叙事章节导航">
-    <a href="#act-opening" class="active"><span>ACT 01 · OPENING</span><span class="rail-tick"></span></a>
-    <a href="#act-craft"><span>ACT 02 · METHOD</span><span class="rail-tick"></span></a>
-    <a href="#act-filmstrip"><span>REEL · 35MM STRIP</span><span class="rail-tick"></span></a>
-    <a href="#act-reel"><span>ACT 03 · SCREENING</span><span class="rail-tick"></span></a>
-    <a href="#act-agent-case"><span>CASE · FULL EPISODE</span><span class="rail-tick"></span></a>
-    <a href="#act-workflow"><span>ACT 04 · AGENTS &amp; LABS</span><span class="rail-tick"></span></a>
-    <a href="#act-director"><span>ACT 05 · SKILLS</span><span class="rail-tick"></span></a>
-    <a href="#act-career"><span>ACT 06 · TIMELINE</span><span class="rail-tick"></span></a>
+  <!-- Bottom-Center Floating Cinema Dock (Stink Films Inspired · Zero Chrome Collisions) -->
+  <nav class="cinema-dock" id="cinema-dock" aria-label="电影场记悬浮导航">
+    <a class="dock-link" href="#act-reel">放映厅</a>
+    <a class="dock-link" href="#act-agent-case">EP14 / 模版</a>
+    <a class="dock-link" href="#act-workflow">审片台 &amp; 8-Agent</a>
+    <a class="dock-link" href="#act-director">开源体系</a>
+    <span class="dock-divider dock-divider--tc" aria-hidden="true"></span>
+    <span class="dock-tc" aria-hidden="true"><span class="tc-rec-dot"></span><span>24FPS</span><span id="dock-smpte-val">00:00:00:00</span></span>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button type="button" class="dock-cmdk-btn" data-open-cmdk aria-label="打开全站片单索引">⌘K INDEX</button>
   </nav>
 
-  <!-- ACT 01 · FULL-BLEED CINEMA OPENING -->
+  <!-- ⌘K Director's Index Command Palette -->
+  <div class="cmdk-backdrop" id="cmdk-modal" role="dialog" aria-modal="true" aria-label="全站作品与工程模块快速索引">
+    <div class="cmdk-box">
+      <div class="cmdk-head">
+        <span class="mono" style="color:var(--terracotta-hi);font-size:11px;">⌘K INDEX</span>
+        <input type="text" class="cmdk-input" id="cmdk-input" placeholder="输入关键词直达：审片台 / EP14 / 2D站位板 / 3D预演 / 8-Agent / 16:9..." autocomplete="off">
+        <button type="button" id="cmdk-close" class="mono" style="color:var(--stone);font-size:11px;padding:4px 8px;border:1px solid var(--rule-dark);">ESC</button>
+      </div>
+      <div class="cmdk-list" id="cmdk-list"></div>
+      <div class="cmdk-foot">
+        <span>↑ ↓ 选择 · ENTER 直达 · ESC 关闭</span>
+        <span>CECIL ZHAO V4.1 · FILM &amp; AGENT INDEX</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT 01 · FULL-BLEED CINEMA OPENING (A24 / Division Subtraction + Rack Focus) -->
   <section class="hero" id="act-opening">
     <div class="hero-bg-layer" data-hero-parallax aria-hidden="true">
       <div class="hero-plate active" data-hero-plate="0">
@@ -282,30 +288,31 @@
 
     <div class="hero-center">
       <div class="wrap">
-        <div class="mono hero-eyebrow">CECIL ZHAO · 赵松杰 · AI FILM DIRECTOR &amp; AGENT / SKILL SYSTEMS ARCHITECT</div>
+        <div class="mono hero-eyebrow">CECIL ZHAO · 赵松杰 · AI FILM DIRECTOR &amp; MULTI-AGENT SYSTEMS ARCHITECT</div>
         <h1 class="hero-h1">故事先于技术。</h1>
-        <div class="hero-sub-en">Cinematic Craft, 3D/2D Previs &amp; Deterministic Multi-Agent Directing.</div>
-        <p class="hero-lead">
-          把传统电影的场面调度、物理实光与表演呼吸，编译为 <strong>24 Skills × 8 Isolated Subagents × 130 零 Token 确定性脚本</strong> 的工业导演系统。可左右拖拽审阅 35mm 胶片印样、在线放映最新 <strong>《我的乞丐丈夫》海底打戏</strong>、<strong>《一生相隔》欧洲电影模版全集</strong> 与 <strong>16:9 横屏成片</strong>，并直开 <strong>3D 光学预演器与量化上下文记忆面板</strong>。
+        <div class="hero-sub-en">Cinematic Craft, Visual Review Studio &amp; Deterministic 8-Agent Directing.</div>
+        <p class="hero-logline-clean">
+          把电影的场面调度、物理实光与表演呼吸，编译为 <strong>8 大隔离 Agent × ZXX 审片台 V6 × 2D/3D 光学预演 × 130 零 Token 脚本</strong> 的影视工业系统。
         </p>
         <div class="hero-cta-row">
-          <a class="btn-paper" href="#act-agent-case">查看最新整集 Agent 成片拆解 ↓</a>
-          <a class="btn-ghost-dark" href="#act-workflow">进入 Agent × Skill × 3D 预演台</a>
-          <button type="button" class="btn-ghost-dark" data-open-previs="assets/lab/lifetime_apart_3d_previs.html" data-previs-title="《一生相隔》EP07–EP10 全 19 段真实 3D 导演站位与光学预演">⚡ 启动真实 3D 预演</button>
+          <button type="button" class="btn-paper" data-open-previs="assets/lab/zxx_review_studio_demo.html" data-previs-title="ZXX 审片台 V6 · 《我的乞丐丈夫》EP14 实时批注与 AI 定点返修工作台">▶ 体验 ZXX 审片台 V6（EP14 实演）</button>
+          <a class="btn-ghost-dark" href="#act-agent-case">浏览 EP14 打戏与 8-Agent 架构 ↓</a>
+          <button type="button" class="btn-ghost-dark" data-open-previs="assets/lab/beggar_2d_blocking_board.html" data-previs-title="ZXX 导演交互式 2D 站位板 V2.0 · 《我的乞丐丈夫》实战站位">📐 启动 2D 站位板</button>
         </div>
-        <div class="hero-switcher" role="tablist" aria-label="切换片头横屏剧场实景">
-          <button type="button" class="plate-chip active" data-switch-hero="0">01 · SAY MY NAME EP06（16:9 霓虹餐馆）</button>
-          <button type="button" class="plate-chip" data-switch-hero="1">02 · HAWTHORNE NIGHT（庄园夜景改光）</button>
-          <button type="button" class="plate-chip" data-switch-hero="2">03 · SAY MY NAME EP05（16:9 海湾高空）</button>
-          <button type="button" class="plate-chip" data-switch-hero="3">04 · WATERFRONT NIGHT（16:9 暗夜倒影）</button>
+        <div class="hero-film-gate-bar" role="tablist" aria-label="切换片头横屏剧场实景（移焦切换）">
+          <span class="mono" style="color:var(--terracotta-hi);font-size:10px;margin-right:4px;">RACK FOCUS GATE</span>
+          <button type="button" class="gate-chip active" data-switch-hero="0">01 · NEON DINER (16:9)</button>
+          <button type="button" class="gate-chip" data-switch-hero="1">02 · HAWTHORNE NIGHT</button>
+          <button type="button" class="gate-chip" data-switch-hero="2">03 · MIAMI SKYLINE</button>
+          <button type="button" class="gate-chip" data-switch-hero="3">04 · WATERFRONT NOIR</button>
         </div>
       </div>
     </div>
 
     <div class="hero-rail">
       <div class="wrap hero-rail-inner mono">
-        <div><strong>24 SKILLS × 8 AGENTS</strong> · <strong>130 ZERO-TOKEN SCRIPTS</strong></div>
-        <div><strong>&lt;=4.5KB CAPSULE</strong> · <strong>1s EXPERIENCE DRAW</strong> · <strong>~30 TOKEN 3D PREVIS</strong></div>
+        <div><strong>8 ISOLATED AGENTS × 24 SKILLS</strong> · <strong>23 MCP TOOLS</strong></div>
+        <div><strong>EP14 98.5 S+</strong> · <strong>3.7KB CONTEXT CAPSULE</strong> · <strong>PRESS ⌘K FOR INDEX</strong></div>
         <div>SCROLL OR DRAG 35MM REEL ↓</div>
       </div>
     </div>
@@ -549,21 +556,122 @@
         </div>
 
         <div class="ep-showcase-tabs" role="tablist" aria-label="切换最新整集 Agent 实证案例" data-reveal>
-          <button type="button" class="ep-showcase-tab active" data-ep-tab="lifetime">模版 01 · 《一生相隔》EP09 完整一整集（欧洲古典质感 · 96.5 分）</button>
-          <button type="button" class="ep-showcase-tab" data-ep-tab="beggar">代表作 02 · 《我的乞丐丈夫》EP12 全集 &amp; EP15–17 海底打戏（99.5 分峰值）</button>
+          <button type="button" class="ep-showcase-tab active" data-ep-tab="beggar">代表作 01 · 《我的乞丐丈夫》EP14 圣殿水下打戏（98.5 S+）&amp; EP12 / EP15–17</button>
+          <button type="button" class="ep-showcase-tab" data-ep-tab="lifetime">模版 02 · 《一生相隔》EP09 完整一整集（欧洲古典质感 · 96.5 分）</button>
           <button type="button" class="ep-showcase-tab" data-ep-tab="widescreen">横屏 03 · 《这次叫我的名字》16:9 宽银幕完整成片（EP06 / EP05）</button>
         </div>
 
-        <!-- CASE 01: A Lifetime Apart EP09 Full Episode Template -->
-        <div class="ep-showcase-pane active" data-ep-pane="lifetime" data-reveal>
+        <!-- CASE 01 (DEFAULT ACTIVE): My Beggar Husband Commands the Seas (EP14 Action + EP15-17 + EP12) -->
+        <div class="ep-showcase-pane active" data-ep-pane="beggar" data-reveal>
           <div class="ep-case-grid">
             <div class="ep-player-col">
-              <div class="ep-video-frame">
-                <video id="vid-lifetime-ep09" controls playsinline preload="metadata" poster="assets/stills/lifetime-ep09-tears.jpg">
-                  <source src="assets/videos/lifetime-ep09-full.mp4" type="video/mp4">
-                </video>
+              <div class="dm-shell" data-dm-player>
+                <div class="dm-stage">
+                  <video id="vid-beggar-action" playsinline preload="metadata" poster="assets/stills/beggar-ep14-stab.jpg">
+                    <source src="assets/videos/beggar-ep14-action-full.mp4" type="video/mp4">
+                  </video>
+                  <div class="dm-vf">
+                    <div class="dm-vf-cross"></div>
+                    <div class="dm-vf-safe"><span>9:16 底部 18% UI 安全区</span></div>
+                  </div>
+                </div>
+                <div class="dm-bar">
+                  <div class="dm-scrub"><div class="dm-rail"><div class="dm-fill"></div><span class="dm-tick" style="left:35%" title="EP14-S04 尾鳍蹬壁"></span><span class="dm-tick" style="left:70%" title="EP14-S06 祭坛OS反转"></span></div></div>
+                  <div class="dm-ctrls">
+                    <div style="display:flex;gap:6px;align-items:center;">
+                      <button type="button" class="dm-btn" data-dm-play>▶ PLAY</button>
+                      <button type="button" class="dm-btn" data-dm-mute>SOUND</button>
+                      <span data-dm-tc>00:00 / 01:14</span>
+                    </div>
+                    <button type="button" class="dm-btn" data-dm-vf>⊞ 光学框线</button>
+                  </div>
+                </div>
               </div>
-              <div class="mono" style="color:var(--stone);font-size:10px;">CLICK BEAT TO JUMP · 点击高光节拍直接空降观看</div>
+              <div class="mono" style="color:var(--stone);font-size:10px;">SWITCH PLAYABLE CUT · 切换观看 EP14 / EP15–17 / EP12 三版高燃成片</div>
+              <div class="ep-beat-bar">
+                <button type="button" class="ep-beat-btn active" data-swap-vid="vid-beggar-action" data-swap-src="assets/videos/beggar-ep14-action-full.mp4" data-swap-poster="assets/stills/beggar-ep14-stab.jpg"><strong>EP14 圣殿水下打戏 ★新收录</strong>S03 双怪 × S04 尾鳍蹬壁(98.5) × S06 OS</button>
+                <button type="button" class="ep-beat-btn" data-swap-vid="vid-beggar-action" data-swap-src="assets/videos/beggar-action-reel.mp4" data-swap-poster="assets/stills/beggar-ep15-vortex.jpg"><strong>EP15–17 破门夺珠决战</strong>99.5 分峰值 × 金黑对峙</button>
+                <button type="button" class="ep-beat-btn" data-swap-vid="vid-beggar-action" data-swap-src="assets/videos/beggar-ep12-full.mp4" data-swap-poster="assets/stills/beggar-ep12-poster.jpg"><strong>EP12 完整 4 段成片</strong>《拿着断戟，也能赢你》</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" class="btn-ink" style="padding:11px 10px;font-size:11.5px;" data-open-previs="assets/lab/zxx_review_studio_demo.html" data-previs-title="ZXX 审片台 V6 · 《我的乞丐丈夫》EP14 实时批注与 AI 定点返修工作台">🎬 在审片台拆看 EP14</button>
+                <button type="button" class="btn-ghost-paper" style="padding:11px 10px;font-size:11.5px;" data-open-previs="assets/lab/beggar_2d_blocking_board.html" data-previs-title="ZXX 导演交互式 2D 站位板 V2.0 · 《我的乞丐丈夫》实战站位">📐 启动 2D 站位板</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="mono" style="color:var(--terracotta);margin-bottom:6px;">ACTION FLAGSHIP · 《我的乞丐丈夫，七海向他俯首》EP14 圣殿水下打戏 × EP12 / EP15–17</div>
+              <h3 class="serif-zh" style="font-size:28px;color:var(--ink);line-height:1.25;">海底人鱼高难奇幻打戏：尾鳍蹬壁翻背刺杀与 99.5 分峰值调度</h3>
+
+              <div class="ep-hero-metrics">
+                <div class="ep-hero-metric"><strong>98.5 / 99.5</strong><span>EP14-S04 (+2 Bonus) · EP15-S04 峰值</span></div>
+                <div class="ep-hero-metric"><strong>28 / 28</strong><span>Wave 1–2 全量独立盲审 真 P0 = 0</span></div>
+                <div class="ep-hero-metric"><strong>3,762 B</strong><span>EP14 实测单集导演喂料胶囊（-93%）</span></div>
+              </div>
+
+              <div class="ep-craft-list">
+                <div class="ep-craft-item">
+                  <div class="mono">01 / CONSISTENCY · 水下物理与多态道具零漂移</div>
+                  <h4>保留冻结台词 {Watch her feet.}，画面 100% 转译为人鱼尾鳍蹬壁</h4>
+                  <p>EP14-S04 在不改一字原声前提下，将动作重构为银尾鳍狠蹬左柱墙炸开白气泡、借反冲力飞跃 3.4m 翻背刺入海兽颈侧甲缝；A03 门禁同步锁死 Serena 掌伤染血战甲、新战戟三态重绘与 EP14-1 无气泡新制广场。</p>
+                </div>
+                <div class="ep-craft-item">
+                  <div class="mono">02 / AESTHETICS &amp; OS · 微距物理隔口与零发光眼克制美学</div>
+                  <h4>EP14-S06 纯微距指尖定格隔离反派嘴型，甩镜切冷蓝半脸</h4>
+                  <p>面对 Darian 柱影冷嘲 OS，镜04 画面严格仅容 Serena 微伤指尖与悬空净潮珠光，物理根除 AI 偷画嘴型穿帮；威压感全靠冰蓝冷光柱与悬浮金涡映亮眉骨，绝不写廉价发光眼。</p>
+                </div>
+                <div class="ep-craft-item">
+                  <div class="mono">03 / CINEMATOGRAPHY · ARRI ALEXA 35 动作快门 × 2D 轴线实算</div>
+                  <h4>90° 利落快门拍气泡炸裂，2D 蓝图提前锁死 180° 轴线与位移秒数</h4>
+                  <p>EP14-S04 经 2D 站位板机算 3.4m 飞跃留足 ≥2.4s 安全窗，EP15-S05 6.2m 破门疾掠给足 3.80s；全剧 23 张 2D 锚点卡轴线 100% 绿灯，已全部开放上方 2D 站位板与 ZXX 审片台实操。</p>
+                </div>
+              </div>
+
+              <details class="dit-drawer">
+                <summary>📂 展开 DIT 场记：EP14 调用的完整 Skill 链与实测数据</summary>
+                <div class="dit-drawer-body">
+                  <div class="skill-chain-pills">
+                    <span class="skill-chain-pill"><strong>0-zxx-script-doctor</strong>（EP14 16 条原声 SHA 冻结）</span>
+                    <span class="skill-chain-pill"><strong>zxx_a03 + xiaoice-copilot</strong>（无气泡广场新制 + 手搓真值）</span>
+                    <span class="skill-chain-pill"><strong>zxx_dp + 2D 站位板</strong>（02C 配方 + --dp-doc 0 毒词）</span>
+                    <span class="skill-chain-pill"><strong>context_compiler</strong>（EP14 导演包 3,762 B / 质检包 1,849 B）</span>
+                    <span class="skill-chain-pill"><strong>zxx_a04 · OC V3.8</strong>（6 段七栏直写 · qa_check 6/6 P0=0）</span>
+                    <span class="skill-chain-pill"><strong>zxx_a05 · 03 V4.9</strong>（EP14-S04 98.5 S+ · S06 97.0 S+）</span>
+                    <span class="skill-chain-pill"><strong>ZXX 审片台 V6</strong>（四联同步 + ROI 红框 + Targeted Return）</span>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- CASE 02: A Lifetime Apart EP09 Full Episode Template -->
+        <div class="ep-showcase-pane" data-ep-pane="lifetime">
+          <div class="ep-case-grid">
+            <div class="ep-player-col">
+              <div class="dm-shell" data-dm-player>
+                <div class="dm-stage">
+                  <video id="vid-lifetime-ep09" playsinline preload="metadata" poster="assets/stills/lifetime-ep09-tears.jpg">
+                    <source src="assets/videos/lifetime-ep09-full.mp4" type="video/mp4">
+                  </video>
+                  <div class="dm-vf">
+                    <div class="dm-vf-cross"></div>
+                    <div class="dm-vf-safe"><span>9:16 底部 18% UI 安全区</span></div>
+                  </div>
+                </div>
+                <div class="dm-bar">
+                  <div class="dm-scrub"><div class="dm-rail"><div class="dm-fill"></div><span class="dm-tick" style="left:21%"></span><span class="dm-tick" style="left:44%"></span><span class="dm-tick" style="left:82%"></span></div></div>
+                  <div class="dm-ctrls">
+                    <div style="display:flex;gap:6px;align-items:center;">
+                      <button type="button" class="dm-btn" data-dm-play>▶ PLAY</button>
+                      <button type="button" class="dm-btn" data-dm-mute>SOUND</button>
+                      <span data-dm-tc>00:00 / 02:20</span>
+                    </div>
+                    <button type="button" class="dm-btn" data-dm-vf>⊞ 光学框线</button>
+                  </div>
+                </div>
+              </div>
+              <div class="mono" style="color:var(--stone);font-size:10px;">CLICK BEAT TO JUMP · 点击高光节拍空降观看</div>
               <div class="ep-beat-bar">
                 <button type="button" class="ep-beat-btn active" data-seek-vid="vid-lifetime-ep09" data-seek-sec="0"><strong>00:00 · S01 厅堂续接</strong>零漂移接 EP08-S03 斗嘴转拥</button>
                 <button type="button" class="ep-beat-btn" data-seek-vid="vid-lifetime-ep09" data-seek-sec="30"><strong>00:30 · S02 98.0 S+</strong>2.6s 抽干声景捧脸无声落泪</button>
@@ -575,107 +683,46 @@
 
             <div>
               <div class="mono" style="color:var(--terracotta);margin-bottom:6px;">FULL-PIPELINE TEMPLATE · 《一生相隔 A LIFETIME APART》EP07–EP10（EP09 5 段 140s 全集）</div>
-              <h3 class="serif-zh" style="font-size:26px;color:var(--ink);line-height:1.28;margin-bottom:10px;">Agent 体系完整跑通的欧洲古典电影质感黄金模版</h3>
-              <p style="font-size:14px;line-height:1.8;color:var(--ink-2);">
-                该批次完整验证了 <strong>0-Token 剧本排雷 → A03 实图守门 → DP 四阶实景光色卡 → 19 段 3D 站位预演 → 4.5KB 集段胶囊直写 → V4.9 独立盲审（EP09–10 均分 96.22，零 P0/P1）</strong> 的全闭环生产。
-              </p>
+              <h3 class="serif-zh" style="font-size:28px;color:var(--ink);line-height:1.25;">Agent 体系完整跑通的欧洲古典电影质感黄金模版</h3>
 
-              <div class="ep-pillars">
-                <div class="ep-pillar">
-                  <div class="mono">01 / CONSISTENCY · 一致性如何解决</div>
-                  <h4>3D 坐标 + 实图双衣橱锁 + 跨集接缝零漂移</h4>
-                  <p><code>zxx_a03</code> 直读手搓原图锁定双衣橱（EP10-S01 深蓝披风 vs S02–04 蓝紫织锦 + <code>--forbid-terms</code> 屏蔽误绑披肩）；<strong>3D 预演 6 机位全守南侧 180° 轴线</strong>，<code>EP08-S03→EP09-S01</code> 四人位置、左臂抱姿与斜阳 100% 吻合；<code>A05</code> 外科修清内卧房拱门穿行 P0 与银灰手镜色差。</p>
+              <div class="ep-hero-metrics">
+                <div class="ep-hero-metric"><strong>96.5</strong><span>EP09 完整 5 段独立盲审均分（S02 98.0）</span></div>
+                <div class="ep-hero-metric"><strong>19 / 19</strong><span>全批 3D 预演轴线 + qa_check 零告警</span></div>
+                <div class="ep-hero-metric"><strong>1,817 B</strong><span>EP09–10 独立质检核查包实测体积</span></div>
+              </div>
+
+              <div class="ep-craft-list">
+                <div class="ep-craft-item">
+                  <div class="mono">01 / CONSISTENCY · 3D 坐标 + 双衣橱真值锁</div>
+                  <h4>跨集接缝零漂移，6 机位全守南侧 180° 轴线</h4>
+                  <p><code>zxx_a03</code> 直读手搓原图锁定双衣橱并用 <code>--forbid-terms</code> 屏蔽误绑披肩；<code>EP08-S03→EP09-S01</code> 四人位置、左臂抱姿与斜阳 100% 吻合。</p>
                 </div>
-                <div class="ep-pillar">
-                  <div class="mono">02 / AESTHETICS · 画面美感如何实现</div>
-                  <h4>14 世纪四阶物理真光，拒绝千剧一律平光</h4>
-                  <p><code>zxx_dp</code> 制定 <code>02C</code> 古典电影配方：按物理光源划分四阶（夜寝单支蜂蜡烛明暗 / 黎明拱窗冷青灰 / 清晨石厅斜阳微尘 / 地中海晴日宫堡），留住石灰岩凿痕与织锦经纬暗部层次，全员自然哑光肤质与写实虹膜零发光。</p>
+                <div class="ep-craft-item">
+                  <div class="mono">02 / AESTHETICS · 14 世纪四阶物理真光</div>
+                  <h4>单支蜂蜡烛明暗 × 清晨石厅斜阳微尘，拒绝平光</h4>
+                  <p><code>zxx_dp</code> 按真实物理光源划分夜寝烛火、黎明冷青灰、石厅斜阳与地中海晴日四阶影调，留住石灰岩凿痕与织锦经纬暗部层次。</p>
                 </div>
-                <div class="ep-pillar">
-                  <div class="mono">03 / CINEMATOGRAPHY · 摄影方式与韵律</div>
-                  <h4>ARRI Mini LF + Cooke S4 语法 + 必配无词反应镜</h4>
-                  <p><code>35–50mm</code> 守建筑框中框纵深，<code>85mm f/2.0</code> 凝视情绪与手部微距（仅全局声明机身/镜头防逐镜复读）；独创快慢双速韵律，强制每段配 <code>≥2</code> 处无词反应镜，<code>EP09-S02</code> 敢于抽干声景留 2.6s 无声落泪，<code>EP09-S05</code> 用贴地车轮升俯晨雾长街诗意收束。</p>
-                </div>
-                <div class="ep-pillar">
-                  <div class="mono">04 / QUANTIFIED RESULT · 实测质检与收益</div>
-                  <h4>V2 复审 9/9 全零告警，3 段 97.5–98.0 S+</h4>
-                  <p><code>qa_check.py V3.9</code> 19/19 全绿 <code>P0=0</code>；<code>EP09</code> 5 段均分 <strong>96.5</strong>（S02 <strong>98.0 S+</strong>、S05 <strong>97.5 S+</strong>），<code>EP10-S04</code> 肥猫破冰 <strong>98.0 S+</strong>；全批质检核查包仅 <strong>1,817 B</strong>（严控 &lt;=2,560 B）。</p>
+                <div class="ep-craft-item">
+                  <div class="mono">03 / CINEMATOGRAPHY · ARRI Mini LF + Cooke S4 呼吸韵律</div>
+                  <h4>2.6s 抽干声景无声落泪 + 贴地车轮升俯晨雾长街</h4>
+                  <p>强制每段配 <code>≥2</code> 处无词反应镜，在高频短剧里留出欧洲艺术片级别的停顿与诗意收束。</p>
                 </div>
               </div>
 
-              <div class="skill-chain-bar">
-                <div class="mono" style="color:var(--stone);">INVOKED SKILLS &amp; AGENTS · 本集实际调用的完整技能链</div>
-                <div class="skill-chain-pills">
-                  <span class="skill-chain-pill"><strong>0-zxx-script-doctor</strong>（原声冻结 + 01B/03B）</span>
-                  <span class="skill-chain-pill"><strong>zxx_a03</strong>（实图门禁 + 双衣橱锁）</span>
-                  <span class="skill-chain-pill"><strong>zxx_dp + zxx-3d-previs-lite</strong>（02C + 19 段 3D 预演）</span>
-                  <span class="skill-chain-pill"><strong>context_compiler + draw_experience</strong>（&lt;=4.5KB + 1s 抽卡）</span>
-                  <span class="skill-chain-pill"><strong>zxx_a04 · 1-zxx-director-oc V3.9</strong>（七栏直写 + qa_check）</span>
-                  <span class="skill-chain-pill"><strong>zxx_a05 · 03 独立质检 V4.9</strong>（均分 96.22 / 外科微修）</span>
-                  <span class="skill-chain-pill"><strong>zxx_a07 · 3-fast-video V2.5</strong>（1080p 幂等投产归档）</span>
+              <details class="dit-drawer">
+                <summary>📂 展开 DIT 场记：EP09 调用的完整 Skill 链与 V2 复审记录</summary>
+                <div class="dit-drawer-body">
+                  <div class="skill-chain-pills">
+                    <span class="skill-chain-pill"><strong>0-zxx-script-doctor</strong>（原声冻结 + 01B/03B）</span>
+                    <span class="skill-chain-pill"><strong>zxx_a03</strong>（实图门禁 + 双衣橱锁）</span>
+                    <span class="skill-chain-pill"><strong>zxx_dp + zxx-3d-previs-lite</strong>（02C + 19 段 3D 预演）</span>
+                    <span class="skill-chain-pill"><strong>context_compiler + draw_experience</strong>（&lt;=4.5KB + 1s 抽卡）</span>
+                    <span class="skill-chain-pill"><strong>zxx_a04 · 1-zxx-director-oc V3.9</strong>（七栏直写 + qa_check）</span>
+                    <span class="skill-chain-pill"><strong>zxx_a05 · 03 独立质检 V4.9</strong>（均分 96.22 / 外科微修）</span>
+                    <span class="skill-chain-pill"><strong>zxx_a07 · 3-fast-video V2.5</strong>（1080p 幂等投产归档）</span>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- CASE 02: My Beggar Husband Commands the Seas (EP12 + EP15-17 Action) -->
-        <div class="ep-showcase-pane" data-ep-pane="beggar">
-          <div class="ep-case-grid">
-            <div class="ep-player-col">
-              <div class="ep-video-frame">
-                <video id="vid-beggar-action" controls playsinline preload="metadata" poster="assets/stills/beggar-ep15-vortex.jpg">
-                  <source src="assets/videos/beggar-action-reel.mp4" type="video/mp4">
-                </video>
-              </div>
-              <div class="ep-beat-bar">
-                <button type="button" class="ep-beat-btn active" data-swap-vid="vid-beggar-action" data-swap-src="assets/videos/beggar-action-reel.mp4" data-swap-poster="assets/stills/beggar-ep15-vortex.jpg"><strong>EP15–17 打戏高燃集锦</strong>破门金戟 × 金黑对峙</button>
-                <button type="button" class="ep-beat-btn" data-swap-vid="vid-beggar-action" data-swap-src="assets/videos/beggar-ep12-full.mp4" data-swap-poster="assets/stills/beggar-ep12-poster.jpg"><strong>EP12 完整 4 段成片</strong>《拿着断戟，也能赢你》</button>
-              </div>
-              <button type="button" class="btn-ghost-paper" style="width:100%;" data-lightbox-img="assets/visual-studies/previs-2d-beggar-ep12.jpg" data-lightbox-title="《我的乞丐丈夫》EP12-S01 海底正殿石阶 2D 俯视站位与 180° 轴线反推图">查看本集真实 2D 站位与 180° 轴线图 ↗</button>
-            </div>
-
-            <div>
-              <div class="mono" style="color:var(--terracotta);margin-bottom:6px;">ACTION FLAGSHIP · 《我的乞丐丈夫，七海向他俯首》EP12 全集 + EP15–17 打戏代表作</div>
-              <h3 class="serif-zh" style="font-size:26px;color:var(--ink);line-height:1.28;margin-bottom:10px;">海底人鱼高难奇幻打戏：水下物理、三态武器与 99.5 分峰值调度</h3>
-              <p style="font-size:14px;line-height:1.8;color:var(--ink-2);">
-                高动作奇幻剧最容易在 AI 生成中崩坏人物形态、道具连戏与空间轴线。通过 <strong>23 张 2D 俯视站位图 + 三组道具/伤势状态阶梯 + 零发光眼光学转译</strong>，Wave 1–2 全 28 段达成 <strong>真 P0 = 0、均分 96.31</strong>。
-              </p>
-
-              <div class="ep-pillars">
-                <div class="ep-pillar">
-                  <div class="mono">01 / CONSISTENCY · 打戏一致性如何锁死</div>
-                  <h4>人鱼物理词表 + 三态战戟重绘 + 32 镜防双珠</h4>
-                  <p>全剧清除“双腿/脚位”，全部动作改写为摆尾滑游与尾鳍蹬壁翻跃；<code>Serena</code> 染血→掌伤→全伤、<code>新战戟</code> 完好→黑纹→断裂三态 A++ 同源重绘无缝衔接；<code>EP17</code> 取净潮珠后 32/32 镜全向锁画左碎门，彻底杜绝右后祭坛残留第二颗珠。</p>
-                </div>
-                <div class="ep-pillar">
-                  <div class="mono">02 / AESTHETICS · 画面美感与特效克制</div>
-                  <h4>流动焦散 + 液态金银对冲黑雾 + 零发光眼</h4>
-                  <p>利用海面斜下日光束与石面流动焦散衬托白珊瑚战甲珠光；严禁写廉价“眼睛发光”，<code>EP15-S04</code> 改以<strong>悬浮金涡迸出炽烈金辉斜映眉骨与自然虹膜表层</strong>，既保住深海王者威压又守住写实电影质感。</p>
-                </div>
-                <div class="ep-pillar">
-                  <div class="mono">03 / CINEMATOGRAPHY · 动作机位与秒数预算</div>
-                  <h4>21:9 拆 9:16 三区取景 + 位移物理安全窗</h4>
-                  <p><code>EP12-S01</code> 广角弧线跟移拍银蓝水环逆旋反缚；<code>EP15-S05</code> 2D 几何实算 6.2m 破门疾掠给足 <code>3.80s ≥ 2.2s</code>；<code>EP16-S04</code> 低位贴石越裂血护腕直望左阶母女纵深构图，以画面因果替代多余台词。</p>
-                </div>
-                <div class="ep-pillar">
-                  <div class="mono">04 / QUANTIFIED RESULT · 28/28 零 P0 实绩</div>
-                  <h4>EP15-S04 获 99.5 分，23 张 2D 轴线全绿</h4>
-                  <p>Wave 1（EP12–14，15 段）均分 <strong>95.53</strong>（EP14-S04 98.5 S+）；Wave 2（EP15–17，13 段）均分 <strong>96.31</strong>（EP15-S04 <strong>99.5 S+</strong>、EP16-S03 <strong>98.5 S+</strong>），EP17-S02/03/04 定向实片精修交付。</p>
-                </div>
-              </div>
-
-              <div class="skill-chain-bar">
-                <div class="mono" style="color:var(--stone);">INVOKED SKILLS &amp; AGENTS · 本作实际调用的完整技能链</div>
-                <div class="skill-chain-pills">
-                  <span class="skill-chain-pill"><strong>0-zxx-script-doctor</strong>（双波原声冻结）</span>
-                  <span class="skill-chain-pill"><strong>xiaoice-aigc-copilot + zxx_a03</strong>（无气泡广场新制 + 三态战戟）</span>
-                  <span class="skill-chain-pill"><strong>zxx_dp + make_floorplan.py</strong>（02C 配方 + 23 张 2D 站位图）</span>
-                  <span class="skill-chain-pill"><strong>1-zxx-director-oc V3.8</strong>（七栏直写 + used_recipes 防撞款）</span>
-                  <span class="skill-chain-pill"><strong>03 独立质检 V4.9</strong>（26 处外科微修 · 99.5 分峰值）</span>
-                  <span class="skill-chain-pill"><strong>3-fast-video + clip-frame-triage</strong>（1080p 超分 + EP17 实片精修）</span>
-                </div>
-              </div>
+              </details>
             </div>
           </div>
         </div>
@@ -684,10 +731,26 @@
         <div class="ep-showcase-pane" data-ep-pane="widescreen">
           <div class="ep-case-grid ep-case-grid--wide">
             <div class="ep-player-col">
-              <div class="ep-video-frame ep-video-frame--wide">
-                <video id="vid-smn-wide" controls playsinline preload="metadata" poster="assets/stills/saymyname-ep06-diner.jpg">
-                  <source src="assets/videos/saymyname-ep06-wide.mp4" type="video/mp4">
-                </video>
+              <div class="dm-shell dm-shell--wide" data-dm-player>
+                <div class="dm-stage">
+                  <video id="vid-smn-wide" playsinline preload="metadata" poster="assets/stills/saymyname-ep06-diner.jpg">
+                    <source src="assets/videos/saymyname-ep06-wide.mp4" type="video/mp4">
+                  </video>
+                  <div class="dm-vf">
+                    <div class="dm-vf-cross"></div>
+                  </div>
+                </div>
+                <div class="dm-bar">
+                  <div class="dm-scrub"><div class="dm-rail"><div class="dm-fill"></div></div></div>
+                  <div class="dm-ctrls">
+                    <div style="display:flex;gap:6px;align-items:center;">
+                      <button type="button" class="dm-btn" data-dm-play>▶ PLAY</button>
+                      <button type="button" class="dm-btn" data-dm-mute>SOUND</button>
+                      <span data-dm-tc>00:00 / 01:30</span>
+                    </div>
+                    <button type="button" class="dm-btn" data-dm-vf>⊞ 光学框线</button>
+                  </div>
+                </div>
               </div>
               <div class="ep-beat-bar">
                 <button type="button" class="ep-beat-btn active" data-swap-vid="vid-smn-wide" data-swap-src="assets/videos/saymyname-ep06-wide.mp4" data-swap-poster="assets/stills/saymyname-ep06-diner.jpg"><strong>EP06 16:9 完整成片 (90s)</strong>暗夜车厢 × 霓虹餐馆 × 血唇反转</button>
@@ -697,29 +760,22 @@
 
             <div>
               <div class="mono" style="color:var(--terracotta);margin-bottom:6px;">16:9 WIDESCREEN CINEMA · 《这次叫我的名字 SAY MY NAME THIS TIME》</div>
-              <h3 class="serif-zh" style="font-size:26px;color:var(--ink);line-height:1.28;margin-bottom:10px;">跨画幅电影感实证：1920×1080 横屏流媒体剧集完整交付</h3>
-              <p style="font-size:14px;line-height:1.8;color:var(--ink-2);">
-                验证导演系统绝不局限于 9:16 竖屏：在 16:9 宽银幕下切换为<strong>纵深双人同框、连续跟移与自然浅景深呼吸</strong>，配合精剪节奏与英文字幕交付高完成度横屏剧集成片。
-              </p>
-              <div class="ep-pillars">
-                <div class="ep-pillar">
-                  <div class="mono">01 / WIDESCREEN GRAMMAR</div>
-                  <h4>双人同框呼吸，拒绝竖屏碎切</h4>
-                  <p>利用 16:9 横向留白与前景遮挡构建人物心理距离：EP05 以迈阿密海湾中轴窗景分隔二人，EP06 以红丝绒晚礼服配美式餐馆汉堡制造强烈生活反差。</p>
-                </div>
-                <div class="ep-pillar">
-                  <div class="mono">02 / LIGHTING &amp; POST FINECUT</div>
-                  <h4>电影散景光比 + 音画分离精剪</h4>
-                  <p>夜车冷暗轮廓光、餐馆霓虹暖散景与血唇情绪特写自然衔接；后期经精细选版、内心独白音画前置与气口压缩，成品直达流媒体观感。</p>
-                </div>
+              <h3 class="serif-zh" style="font-size:28px;color:var(--ink);line-height:1.25;">跨画幅电影感实证：1920×1080 横屏流媒体完整精剪</h3>
+              <div class="ep-hero-metrics">
+                <div class="ep-hero-metric"><strong>16:9</strong><span>1920×1080 原生横屏双人纵深同框</span></div>
+                <div class="ep-hero-metric"><strong>90s / 108s</strong><span>EP06 &amp; EP05 完整精剪交付成片</span></div>
+                <div class="ep-hero-metric"><strong>4-Track</strong><span>音画分离前置 + 词级闪避混音</span></div>
               </div>
-              <div class="skill-chain-bar">
-                <div class="mono" style="color:var(--stone);">INVOKED SKILLS &amp; WORKFLOW</div>
-                <div class="skill-chain-pills">
-                  <span class="skill-chain-pill"><strong>16:9 横屏调度规范</strong></span>
-                  <span class="skill-chain-pill"><strong>zxx_dp 电影光色配方</strong></span>
-                  <span class="skill-chain-pill"><strong>3-fast-video 1080p 超分</strong></span>
-                  <span class="skill-chain-pill"><strong>zxx-drama-finecut 音画精剪</strong></span>
+              <div class="ep-craft-list">
+                <div class="ep-craft-item">
+                  <div class="mono">01 / WIDESCREEN GRAMMAR</div>
+                  <h4>双人同框呼吸，彻底拒绝照搬竖屏碎切</h4>
+                  <p>利用 16:9 横向留白与前景遮挡构建心理距离：EP05 以迈阿密海湾中轴窗景分隔二人，EP06 以红丝绒晚礼服配美式餐馆汉堡制造生活反差。</p>
+                </div>
+                <div class="ep-craft-item">
+                  <div class="mono">02 / LIGHTING &amp; FINECUT</div>
+                  <h4>电影散景光比 + 内心独白音画前置</h4>
+                  <p>夜车冷暗轮廓光、餐馆霓虹暖散景与血唇特写自然衔接，经精细选版与气口压缩直达流媒体观感。</p>
                 </div>
               </div>
             </div>
@@ -733,13 +789,13 @@
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <div>
-            <div class="mono kicker">ACT 04 / AGENT × SKILL × PLUGIN PRODUCTS × QUANTIFIED CONTEXT DECK</div>
-            <h2 class="h2-sec" style="color:var(--paper);">8-Agent 拓扑、Skill 思路、3D/2D 预演质检产品与量化上下文记忆</h2>
+            <div class="mono kicker">ACT 04 / 8-AGENT ARCHITECTURE × ZXX REVIEW STUDIO V6 × 2D/3D PREVIS</div>
+            <h2 class="h2-sec" style="color:var(--paper);">8 大隔离 Agent 深度架构、ZXX 审片台 V6、2D/3D 预演与量化记忆</h2>
           </div>
           <a class="link-underline" style="color:var(--paper);" href="ai-studio.html">进入完整 AI 工作室 →</a>
         </div>
-        <p style="font-size:15px;line-height:1.82;color:var(--ink-dark-2);max-width:860px;margin-bottom:28px;" data-reveal>
-          切换顶部 <strong>5 个交互控制台视图</strong>：<strong>01 实时 8-Agent 协同拓扑</strong>（点击检视 JSON 契约）、<strong>02 Agent × Skill 制作思路与三轨引擎</strong>、<strong>03 自研插件产品（在线直开 3D 预演 / 2D 站位图 / 4 桶辅助质检 / 17 MCP 工具）</strong>、<strong>04 反上下文膨胀与三层记忆量化实测</strong>、以及 <strong>05 V1 → V4.0 演进史</strong>。
+        <p style="font-size:15px;line-height:1.82;color:var(--ink-dark-2);max-width:880px;margin-bottom:28px;" data-reveal>
+          切换 <strong>5 个交互控制台</strong>：<strong>01 8-Agent 实时拓扑 &amp; 单集接力/异常返修模拟器</strong>、<strong>02 8 大 Agent 完整工程档案（禁区/痛点/四态）× 6 铁律</strong>、<strong>03 可直接操作的 ZXX 审片台 V6 + 暗房蓝图 2D 站位板 + 3D 预演 + 23 MCP</strong>、<strong>04 反上下文膨胀量化实测</strong>、以及 <strong>05 V1 → V4.1 演进史</strong>。
         </p>
 
         <div id="home-agent-viz" data-reveal></div>
@@ -907,33 +963,33 @@
     CecilUI.renderNav("home", "dark");
     CecilUI.renderFooter();
 
-    // Populate Interactive Left/Right Draggable 35mm Cinema Contact Strip BEFORE initAll()
+    // Populate Interactive Left/Right Draggable 35mm Cinema Contact Strip (Clean Frames, Kodak-Style Edge Codes)
     const stripFrames = [
-      { no: "01A", src: "assets/stills/lifetime-ep09-tears.jpg", tag: "LIFETIME EP09", badge: "98.0 S+", title: "一生相隔 EP09-S02 · 幼弟捧脸 2.6s 无声落泪（欧洲电影肖像）" },
-      { no: "02A", src: "assets/stills/lifetime-ep09-wagon.jpg", tag: "LIFETIME EP09", badge: "97.5 S+", title: "一生相隔 EP09-S05 · 粗麻布篷马车驶入晨雾城门长街" },
-      { no: "03A", src: "assets/stills/beggar-ep12-poster.jpg", tag: "BEGGAR EP12", badge: "97.0 S+", title: "我的乞丐丈夫 EP12 · 红发白珊瑚战甲人鱼断戟反杀" },
-      { no: "04A", src: "assets/stills/beggar-ep15-vortex.jpg", tag: "ACTION EP15", badge: "99.5 PEAK", title: "我的乞丐丈夫 EP15 · 液态金涡破门护妻海底打戏" },
-      { no: "05A", src: "assets/stills/beggar-ep15-trident.jpg", tag: "ACTION EP15", title: "我的乞丐丈夫 EP15-S05 · Kaelan 怀抱幼女凝金色三叉戟压场" },
-      { no: "06A", src: "assets/stills/beggar-ep17-morkan.jpg", tag: "ACTION EP17", title: "我的乞丐丈夫 EP17-S04 · 黑礁主穿碎门降临金黑对峙" },
-      { no: "07A", src: "assets/stills/saymyname-ep06-diner.jpg", tag: "16:9 WIDE", badge: "16:9", title: "这次叫我的名字 EP06 · 16:9 横屏霓虹美式餐馆电影质感" },
-      { no: "08A", src: "assets/stills/saymyname-ep06-closeup.jpg", tag: "16:9 WIDE", title: "这次叫我的名字 EP06 · 16:9 焦外散景血唇情绪特写" },
-      { no: "09A", src: "assets/stills/saymyname-ep05-miami.jpg", tag: "16:9 WIDE", title: "这次叫我的名字 EP05 · 16:9 迈阿密海湾高空对峙" },
-      { no: "10A", src: "assets/stills/lionking-ep11-poster.jpg", tag: "LION KING", title: "我嫁给受诅咒的狮王 EP11 · 巴洛克烛光星纱高定近景" },
-      { no: "11A", src: "assets/stills/lionking-ep16-lion.jpg", tag: "LION KING", title: "我嫁给受诅咒的狮王 EP16 · 极地雪庭实拍质感雄狮同框" },
-      { no: "12A", src: "assets/stills/lifetime-ep07-candle-still.jpg", tag: "LIFETIME EP07", badge: "96.0 S+", title: "一生相隔 EP07-S05B · 14 世纪单支蜂蜡烛古典油画明暗" },
-      { no: "13A", src: "assets/stills/lifetime-ep10-cat.jpg", tag: "LIFETIME EP10", badge: "98.0 S+", title: "一生相隔 EP10-S04 · 地中海晴日肥猫冷面破冰收官" },
-      { no: "14A", src: "assets/visual-studies/set-hawthorne-entrance-night.jpg", tag: "AI RELIGHT", title: "Hawthorne 庄园主宅入口 · AI 夜间喷泉与柱廊零漂移改光" }
+      { no: "01A", src: "assets/stills/beggar-ep14-tailkick.jpg", tag: "BEGGAR EP14-S04 · 98.5 S+", title: "我的乞丐丈夫 EP14-S04 · 银色人鱼尾鳍狠蹬左柱墙炸开气泡凌空翻背" },
+      { no: "02A", src: "assets/stills/beggar-ep14-stab.jpg", tag: "BEGGAR EP14-S04 · 98.5 S+", title: "我的乞丐丈夫 EP14-S04 · 双手握新战戟垂直猛刺海兽颈侧甲缝" },
+      { no: "03A", src: "assets/stills/beggar-ep14-victory.jpg", tag: "BEGGAR EP14-S04 · VICTORY", title: "我的乞丐丈夫 EP14-S04 · 巨兽轰塌扬尘，Serena 持戟悬停胜利剪影" },
+      { no: "04A", src: "assets/stills/beggar-ep14-pearl-os.jpg", tag: "BEGGAR EP14-S06 · 97.0 OS", title: "我的乞丐丈夫 EP14-S06 · 微距掌伤指尖近净潮珠，物理隔口承接柱影伏击" },
+      { no: "05A", src: "assets/stills/lifetime-ep09-tears.jpg", tag: "LIFETIME EP09 · 98.0 S+", title: "一生相隔 EP09-S02 · 幼弟捧脸 2.6s 无声落泪（欧洲电影肖像）" },
+      { no: "06A", src: "assets/stills/lifetime-ep09-wagon.jpg", tag: "LIFETIME EP09 · 97.5 S+", title: "一生相隔 EP09-S05 · 粗麻布篷马车驶入晨雾城门长街" },
+      { no: "07A", src: "assets/stills/beggar-ep15-vortex.jpg", tag: "BEGGAR EP15 · 99.5 PEAK", title: "我的乞丐丈夫 EP15 · 液态金涡破门护妻海底打戏" },
+      { no: "08A", src: "assets/stills/beggar-ep12-poster.jpg", tag: "BEGGAR EP12 · 97.0 S+", title: "我的乞丐丈夫 EP12 · 红发白珊瑚战甲人鱼断戟反杀" },
+      { no: "09A", src: "assets/stills/saymyname-ep06-diner.jpg", tag: "SAY MY NAME · 16:9 WIDE", title: "这次叫我的名字 EP06 · 16:9 横屏霓虹美式餐馆电影质感" },
+      { no: "10A", src: "assets/stills/saymyname-ep05-miami.jpg", tag: "SAY MY NAME · 16:9 WIDE", title: "这次叫我的名字 EP05 · 16:9 迈阿密海湾高空对峙" },
+      { no: "11A", src: "assets/stills/lionking-ep11-poster.jpg", tag: "LION KING EP11", title: "我嫁给受诅咒的狮王 EP11 · 巴洛克烛光星纱高定近景" },
+      { no: "12A", src: "assets/stills/lionking-ep16-lion.jpg", tag: "LION KING EP16", title: "我嫁给受诅咒的狮王 EP16 · 极地雪庭实拍质感雄狮同框" },
+      { no: "13A", src: "assets/stills/lifetime-ep07-candle-still.jpg", tag: "LIFETIME EP07 · 96.0 S+", title: "一生相隔 EP07-S05B · 14 世纪单支蜂蜡烛古典油画明暗" },
+      { no: "14A", src: "assets/stills/lifetime-ep10-cat.jpg", tag: "LIFETIME EP10 · 98.0 S+", title: "一生相隔 EP10-S04 · 地中海晴日肥猫冷面破冰收官" },
+      { no: "15A", src: "assets/visual-studies/set-hawthorne-entrance-night.jpg", tag: "HAWTHORNE · AI RELIGHT", title: "Hawthorne 庄园主宅入口 · AI 夜间喷泉与柱廊零漂移改光" }
     ];
     document.getElementById("filmstrip-mount").innerHTML = stripFrames.map((f, idx) => `
       <figure class="strip-cell vf-frame" role="group" aria-roledescription="slide" aria-label="${idx + 1} / ${stripFrames.length}" data-lightbox-group="contact-strip" data-lightbox-img="${f.src}" data-lightbox-title="${f.no} · ${f.title}">
-        ${f.badge ? `<span class="strip-cell-badge">${f.badge}</span>` : ""}
         <img src="${f.src}" alt="${f.title}" decoding="async" draggable="false">
         <figcaption class="strip-cell-cap"><strong>${f.no}</strong><span>${f.tag}</span></figcaption>
       </figure>
     `).join("");
 
     CecilScrolly.initAll();
-    CecilAgentViz.mount("home-agent-viz", { preset: "all", tab: "graph" });
+    CecilAgentViz.mount("home-agent-viz", { preset: "all", tab: "products" });
 
     // Hero Plate Switcher
     const heroPlates = Array.from(document.querySelectorAll("[data-hero-plate]"));
@@ -1002,11 +1058,10 @@
           <div class="cinema-card-pair">
             <a class="cinema-card-poster vf-frame" href="project.html?id=${p.id}">
               <img src="${p.poster}" alt="${p.title}" loading="lazy">
-              <span class="cinema-card-badge">0${idx + 1} · ${p.videos.length} PLAYABLE CUTS</span>
             </a>
             <div class="cinema-card-body">
               <div>
-                <div class="mono" style="color:var(--stone);">${p.year} · ${p.aspect} · ${p.nature.split("（")[0]}</div>
+                <div class="archival-cap-rail"><strong>0${idx + 1} · ${p.aspect}</strong><span>${p.videos.length} PLAYABLE CUTS · ${p.year}</span></div>
                 <a href="project.html?id=${p.id}">
                   <h3 class="cinema-card-title">${p.title}</h3>
                   <div class="cinema-card-zh">${p.titleZh}</div>
@@ -1026,15 +1081,15 @@
     document.getElementById("reel-quad-mount").innerHTML = quadIds.map((id, qIdx) => {
       const p = byId(id);
       if (!p) return "";
+      const isWide = p.aspect === "16:9";
       return `
         <article class="quad-card">
           <div>
             <a href="project.html?id=${p.id}">
-              <div class="quad-frame vf-frame">
+              <div class="quad-frame ${isWide ? "quad-frame--wide" : ""} vf-frame">
                 <img src="${p.poster}" alt="${p.title}" loading="lazy">
-                <span class="cinema-card-badge">0${qIdx + 3} · ${p.aspect} · ${p.videos.length} CUTS</span>
               </div>
-              <div class="mono" style="color:var(--terracotta);">${p.nature.split("（")[0]}</div>
+              <div class="archival-cap-rail"><strong>0${qIdx + 3} · ${p.aspect}</strong><span>${p.videos.length} CUTS · ${p.nature.split("（")[0]}</span></div>
               <h3 class="quad-title">${p.title}</h3>
               <div class="quad-zh">${p.titleZh}</div>
             </a>

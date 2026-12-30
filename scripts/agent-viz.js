@@ -1,10 +1,10 @@
-/* CECIL ZHAO V4.0 — Interactive Multi-Agent, Skill Architecture, Plugin Products & Quantified Context Command Deck
+/* CECIL ZHAO V4.1 — Deep 8-Agent Architecture, Interactive Relay Simulator, ZXX Review Station V6, 2D/3D Previs & Quantified Context Deck
  * 5 Switchable Tabs:
- *   01. 实时协同拓扑 (8-Agent × 三轨平级 × L0–L3 Compute Tiering & JSON Contract Inspector)
- *   02. Agent × Skill 设计思路与三轨平级引擎 (Philosophy, Skill vs Agent Matrix, 3-Track Switcher, 24 Skills)
- *   03. 自研插件与工程产品台 (Live 3D Previs, 2D Floorplan Math, 4-Bucket QA Triage, 17 MCP Tools & Resolve Bridge)
+ *   01. 实时协同拓扑 & 单集接力/异常闭环模拟器 (8-Agent SVG + Director Monitor Inspector + Golden/Exception Stepper)
+ *   02. 8 大隔离 Agent 完整技术档案 × 6 大工程铁律 × 三轨引擎 × 24 Skills
+ *   03. 自研工程产品台 (Live ZXX Review Station V6, Live 2D Blueprint Blocking Board, Live 3D Previs, 4-Bucket QA, 23 MCP Tools)
  *   04. 上下文防膨胀与三层记忆量化面板 (4 Anti-Bloat Bars + L1/L2/L3 Memory Visualizer)
- *   05. 系统演进史 (V1 → V2 → V4.0 最新黄金产线)
+ *   05. 系统演进史 (V1 → V2 → V4.1 黄金产线)
  */
 (function () {
   const NODES = [
@@ -17,29 +17,35 @@
       engine: "0-TOKEN 排雷 + 01B/03B 薄卡",
       kind: "flagship",
       x: 20, y: 22, w: 170, h: 68,
-      summary: "Lite 快排雷 / Full 电影精写双档分流：先跑 0-Token audit_script.py 核算语速与 R1–R9 雷区，在 100% 冻结原声台词前提下输出 01B 实图大白话物理拓扑与 03B 场间连续性薄卡。",
+      summary: "Lite 快排雷 / Full 电影精写双档分流：先跑 0-Token audit_script.py 核算语速与 R1–R9 雷区，在 100% 冻结原声台词（SHA-256 账本）前提下输出 01B 实图大白话物理拓扑与 03B 场间连续性薄卡。",
+      boundary: "严禁擅自篡改英文原声台词或核心剧情冲突；无实图支撑的细节必须标记待核验，绝不脑补。",
+      failuresSolved: "消灭长对白超速爆 30s、跨集角色服装记忆断裂、时钟黑话空间错位与台词漏词。",
       input: "原始双语剧本 + 既有资产表",
-      output: "01B_物理拓扑卡.json + 03B_场间薄卡.md + 冻结原声账本",
-      gate: "原声逐字零改动 · 超长台词自动顺延 · 门态/禁入区结构化锁定",
-      contract: { stage: "Stage 1", artifact: "01B_topology.json + frozen_ledger.json", gate: "audit_script.py (0-Token)" },
-      cmd: "python3 -B skills/0-zxx-script-doctor/scripts/audit_script.py --script EP09.docx --out-dir ./audit",
+      output: "EPxx_ledger.json（逐字原声账本）+ 01B_物理拓扑卡 + 03B_场间薄卡",
+      gate: "原声逐字 SHA-256 冻结 · 超长台词自动拆 A/B 段 · 门态/禁入区结构化锁定",
+      fourState: "STATUS: DONE | BLOCKED(01C_CONFLICT)",
+      contract: { stage: "Stage 1", artifact: "EP14_ledger.json + 01B/03B", gate: "audit_script.py (0-Token)" },
+      cmd: "python3 -B skills/0-zxx-script-doctor/scripts/audit_script.py --script EP14_raw.txt --out-dir ./audit",
       repoUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/0-zxx-script-doctor/SKILL.md"
     },
     {
       id: "a00",
       short: "A00 · LineProducer",
-      zh: "排程总控与波次调度",
+      zh: "制片排程与波次调度",
       sub: "zxx_a00 · 01-全流程总控 V2.2",
       tier: "STAGE 0 · ORCHESTRATOR",
-      engine: "波次并发 <=3-4集 · 三账防重",
+      engine: "波次并发 <=3–4集 · 三账防重",
       kind: "normal",
       x: 218, y: 22, w: 164, h: 68,
-      summary: "超 4 集强制走「每波 <=3–4 集、1 Agent = 1 整集」波次并发，配合 context_compiler.py 分配防撞款修辞与 <=4.5KB 单集胶囊，杜绝单窗口上下文塌方。",
-      input: "剧目进度台账 + 锁定导演轨 + 实图清单",
-      output: "波次派工单 · used_recipes.json（读写分离锁）· 复合 SHA-256 防重台账",
-      gate: "全剧锁一轨 · 异常响应挂 pending_reconcile 对账 · 绝不盲目重提",
+      summary: "纯制片排程官：基于 7 目录标准维护全局排程台账（文件锁原子写盘），执行副作用三问审计后按「每波 <=3–4 集、1 Agent = 1 整集」派发，开波前串行预分配 used_recipes.json 与 <=4,608 B 导演包。",
+      boundary: "严禁亲自撰写剧本、分镜提示词或参与艺术审美修改；仅在内容拍板与扣费/异常对账两类关口唤醒人类监制。",
+      failuresSolved: "消灭多剧并发覆写台账、同波次风格撞款、重复提交扣费以及把正常排队误判为报错的假警报。",
+      input: "剧目批次台账 + 锁定导演轨 + 实图门禁结果",
+      output: "波次派工单 · used_recipes.json（读写分离锁）· 复合 SHA-256 防重核验",
+      gate: "文件锁原子替换 · 副作用三问审计 · exitCode=3 正常排队自动异步轮询不打扰人类",
+      fourState: "DONE | BLOCKED | BUDGET_STOP(resume_cursor) | PENDING_RECONCILE",
       contract: { protocol: "ZXX-Artifact-Handoff/v2.5", wave_size: "3-4 EPs parallel", dedup: "composite_dedup_sha256" },
-      cmd: "python3 -B zxx_drama_bench/context_compiler.py --allocate-recipes --ep EP07-EP10",
+      cmd: "python3 -B zxx_drama_bench/context_compiler.py --allocate-recipes --ep EP12-EP14",
       repoUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills"
     },
     {
@@ -47,33 +53,39 @@
       short: "A03 · Asset Gate",
       zh: "前置美术与实图守门",
       sub: "zxx_a03 · --stage director",
-      tier: "STAGE 2.5 · L2 VISION GATE",
-      engine: "手搓优先 · 服装/门态真值锁",
+      tier: "STAGE 2.5 · HARD GATE",
+      engine: "手搓绝对优先 · 5 类冲突强拍板",
       kind: "normal",
       x: 410, y: 22, w: 168, h: 68,
-      summary: "卡死在导演动笔前的硬门禁：逐张直读高清实图锁定人物穿搭真值（如防跨集串服与随身件真值）、门洞通断与道具细节，缺陷先走 xiaoice-aigc-copilot 静态补修。",
-      input: "人设/场景/道具实图 + 剧本场次表",
-      output: "asset_audit_gate.json (FULL_PASS) + 01B 实图纠偏单 + --forbid-terms 禁用词",
-      gate: "手搓图绝对优先于机跑图 · 缺图或一致性冲突直接阻断下游写稿",
-      contract: { gate: "--stage director", status: "FULL_PASS", wardrobe_lock: "verified_against_handcrafted_refs" },
-      cmd: "python3 -B skills/xiaoice-aigc-copilot/scripts/asset_image_auditor.py --stage director",
+      summary: "严格卡在 DP 与三轨导演动笔前的硬门禁：0-Token 增量扫盘跳过未变 PASS 图，执行 8 项视觉实核（has_face 实核、昼夜脏底、大白话物理方位+5 项反打镜像、服装/性别年龄真值锁与核心道具缺口）。",
+      boundary: "遇 5 类一致性冲突（穿搭/性别年龄冲突、多套服选择、缺反打视角、修图改材质、道具缺失）严禁 AI 擅自拍板或降级 P1，必须置 PENDING_SIGNOFF 交用户拍板。",
+      failuresSolved: "消灭机跑覆盖手搓图、带脸图混入普通图槽被拦截、无门实墙写推门穿帮与跨集串服。",
+      input: "高清手搓人设/场景/道具实图 + 剧本场次表",
+      output: "asset_audit_gate.json + 01B 纠偏单 + actual_costume_truth + rejected 禁用清单",
+      gate: "P1 仅限纯亮度微调/边缘去杂物白名单 · 缺真值报 INCOMPLETE_TRUTH 严禁放行",
+      fourState: "DONE(PASS/READY_WITH_P1) | BLOCKED(PENDING_SIGNOFF / INCOMPLETE_TRUTH / P0_ASSET_FAIL)",
+      contract: { gate: "--stage director", priority: "handcrafted > auto", conflict_policy: "user_consistency_signoff" },
+      cmd: "python3 -B skills/xiaoice-aigc-copilot/scripts/asset_image_auditor.py check-gate --stage director --episode EP14",
       repoUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills"
     },
     {
       id: "dp",
-      short: "DP · Visual & 3D",
+      short: "DP · Visual & 2D/3D",
       zh: "风格定调与机位蓝图",
-      sub: "zxx_dp · 02C + 3D/2D 预演",
-      tier: "STAGE 2.5 · L3 CINEMATOGRAPHY",
-      engine: "光学配方卡 + 180° 轴线锁定",
+      sub: "zxx_dp · 02C + 2D/3D 预演",
+      tier: "STAGE 2.5 · CINEMATOGRAPHY",
+      engine: "母调 DNA + --dp-doc 禁词清零",
       kind: "flagship",
       x: 606, y: 22, w: 174, h: 68,
-      summary: "独立摄影指导角色：先出整剧 02C 视觉母调（实景光源、焦段语法、机身胶片成像基准），再出单集 DP 蓝图与 2D 俯视站位图 / 3D 光学预演 JSON，提前消灭越轴与物理穿帮。",
-      input: "01B 实图拓扑 + 剧目题材母调 + 08 电影学切片",
-      output: "02C_视觉风格卡.md + EPxx_dp_blueprint.md + 2D/3D 预演 JSON",
-      gate: "拒绝套模板打光 · 单集修辞防撞款 · 180° 轴线机算 100% 合规",
-      contract: { lens_kit: ["35mm", "50mm", "85mm"], axis_check: "100% PASS", previs: "3D_JSON + 2D_Floorplan" },
-      cmd: "python3 -B zxx-3d-previs-lite/scripts/make_3d_previs.py --scene ep07_table.json --artifact-dir ./previs",
+      summary: "独立前置摄影指导：整剧只定一次 <=1.5KB《02C 视觉风格卡》（首行锁死唯一导演轨 + 区分剧级母调与单集修辞），单集只出 <=2.5KB 机位蓝图 + 2D/3D 站位预演，交稿前强制过 qa_check --dp-doc 禁词清零。",
+      boundary: "绝不写正文分镜、绝不数字符、绝不当第二个质检员；严禁违背 actual_costume_truth，未勘景外景必须写入末尾 unverified 声明位。",
+      failuresSolved: "消灭跨集视觉跑偏、套模板打光黑脸、蓝图夹带毒词污染下游以及空间脑补越轴。",
+      input: "EPxx_director_pack (<=4,608 B) + 01B 真值 + 2 张联系表 + 08 电影学切片",
+      output: "02C_视觉风格卡.md (<=1.5KB) + EPxx_dp_blueprint.md (<=2.5KB) + 2D/3D 预演 JSON",
+      gate: "qa_check.py --dp-doc 禁词 0 违规 · 180° 轴线 100% PASS · 强制 unverified 声明",
+      fourState: "DONE | BLOCKED(missing_01B / dp_doc_violation)",
+      contract: { lens_kit: ["28mm", "35mm", "50mm", "85mm"], dp_doc_gate: "PASS (0 toxic terms)", previs: "2D_Floorplan + 3D_JSON" },
+      cmd: "python3 -B skills/1-zxx-director-oc/scripts/qa_check.py --dp-doc 05_分集提示词/EP14/EP14_dp_blueprint.md",
       repoUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills"
     },
     {
@@ -81,16 +93,19 @@
       short: "A04 · 3-Track Dir",
       zh: "三轨主力短剧导演",
       sub: "OC V3.9 / Next V4.0 / Cut V1.2",
-      tier: "STAGE 3 · L3 FLAGSHIP CORE",
-      engine: "单轮直写 + 1s 0-Token 抽卡",
+      tier: "STAGE 3 · FLAGSHIP CORE",
+      engine: "单轮直写 + 1s 抽卡 + 读写分离",
       kind: "flagship",
       x: 808, y: 22, w: 174, h: 68,
-      summary: "三轨平级自由锁定（七栏 / 纯净双文档 / 五段式+IR）：开写前 1 秒 0-Token 抽取 Top-5 ACTIVE 实片避坑卡，只吃 <=4.5KB 集段胶囊直写整集，写后立刻跑 qa_check / qa_next 毫秒硬检。",
-      input: "EPxx_director_pack.md (<=4,608B) + Top-5 经验卡 + DP 蓝图",
-      output: "逐段七栏 TXT / 物理双文档纯净正文 + segment_ip_map.json",
-      gate: "原声逐字冻结 · 零红眼/发光眼 · 大幅位移 >=1.80s · 单段参考 <=8",
-      contract: { tracks: ["1-zxx-director-oc", "zxx-director-next", "2-zxx-director-cut-v1"], capsule_bytes: "<=4608B" },
-      cmd: "python3 -B zxx_drama_bench/draw_experience.py EP09.txt --engine oc --top 5 && qa_check.py --strict-ledger",
+      summary: "全剧锁一轨单轮直写整集：只吃 <=4,608 B 单入口导演包与 *_anchor.md 文字锚点卡（禁读百 KB 原始 JSON），严格只读 used_recipes.json 防并发竞态，交稿前跑对应轨 0-Token 真源脚本清零真 P0。",
+      boundary: "绝不并发写入 used_recipes.json；Targeted Return 返修严守 scope/preserve 仅 edit_file 微修；发现共享上游根因立刻停手报 UPSTREAM_ROOT_CAUSE。",
+      failuresSolved: "消灭 >26KB 堆叠喂料导致的注意力坍塌、并发写冲突、返修误伤已过审高光镜与小段时码尾差。",
+      input: "EPxx_director_pack.md (<=4,608 B) + Top-5 经验卡 + EPxx_dp_blueprint + *_anchor.md",
+      output: "逐段七栏 TXT / 物理双文档纯净正文 + segment_ip_map.json + 0-Token 机检报告",
+      gate: "原声逐字冻结 · 零红眼/发光眼 · 弹性整秒 18–30s · 单段参考 <=8 · 返修必回流 03 --revision",
+      fourState: "DONE | BLOCKED(UPSTREAM_ROOT_CAUSE / ENV_FAILURE) | BUDGET_STOP",
+      contract: { tracks: ["1-zxx-director-oc", "zxx-director-next", "2-zxx-director-cut-v1"], capsule_bytes: "<=4608B", recipes_mode: "READ_ONLY" },
+      cmd: "python3 -B skills/1-zxx-director-oc/scripts/qa_check.py --dir EP14/txt --duration auto --asset-gate asset_audit_gate.json",
       repoUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills/blob/main/skills/1-zxx-director-oc/SKILL.md"
     },
     {
@@ -98,16 +113,19 @@
       short: "A05 · Surgical QA",
       zh: "独立盲审与外科微修",
       sub: "zxx_a05 · 03 独立质检 V4.9",
-      tier: "STAGE 4 · L3 ISOLATED QA",
-      engine: "写审物理隔离 · One-Pass 外科补丁",
+      tier: "STAGE 4 · ISOLATED QA",
+      engine: "写审隔离 + 9类<85封顶 + One-Pass",
       kind: "normal",
       x: 360, y: 144, w: 196, h: 68,
-      summary: "写审严格隔离上下文：仅吃 <=2.5KB 质检核查包 + 实图联系表 + 3D/2D 几何结论，执行五大盲区审计与 4 条 <85 硬封顶拦截；85–89.9 分直接落地 Diff-Only 外科微修放行。",
-      input: "待审提示词 + EPxx_qc_pack.md (<=2,560B) + 原声账本 + 实图联系表",
-      output: "One-Pass 评分表 (A/B/C 三支柱) + Diff-Only 外科补丁 + 跨代理交接卡",
-      gate: "4 条 <85 硬封顶 · prev_adopted_frame 接戏核验 · 真 P0=0 方放行",
-      contract: { verdict: "PASS / PASS_WITH_PATCH / FIX", qc_pack_cap: "<=2560B", scorecard: "v3_scorecard.py V4.9" },
-      cmd: "python3 -B skills/03-短剧独立导演质检/scripts/v3_scorecard.py evaluate --one-pass",
+      summary: "独立于创作的影视导演级三轨自适应终检官：只吃 <=2,560 B 质检包，执行三支柱评分（45+20+35+Bonus 0–3）、9 类实片 <85 硬封顶与五大脚本盲区肉眼必查；85–89.9 分直接签发 PASS_WITH_PATCH 精准补丁放行。",
+      boundary: "绝不拿形式琐事和报告字数卡流程；绝不 read_file 百 KB 源码；工具缺输入报 environment_failure 时直接 BLOCKED 绝不捏造评分。",
+      failuresSolved: "消灭运动员兼裁判的确认偏误、反复二轮全审拖慢排程、以及绕过复检直接重投导致的二次翻车。",
+      input: "待审提示词 + EPxx_qc_pack.md (<=2,560 B) + 2 张联系表 + prev_adopted_frame",
+      output: "One-Pass 评分卡 + PASS/PASS_WITH_PATCH/FIX 结论 + scope/preserve/rejected 精准 Diff",
+      gate: "五大盲区必查 · 9 类 <85 硬封顶 · 成片返修强制 --revision + prev_adopted_frame 闭环",
+      fourState: "DONE(PASS / PASS_WITH_PATCH / FIX) | BLOCKED(ENV_FAILURE)",
+      contract: { verdict: "PASS | PASS_WITH_PATCH | FIX", qc_pack_cap: "<=2560B", targeted_return: ["scope", "preserve", "rejected"] },
+      cmd: "python3 -B skills/03-短剧独立导演质检/scripts/v3_scorecard.py evaluate --one-pass --revision",
       repoUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills"
     },
     {
@@ -116,14 +134,17 @@
       zh: "疑难调度专项会诊",
       sub: "zxx_expert · 5% 极限镜头",
       tier: "STAGE L3 · ON-DEMAND",
-      engine: "08 电影学 + 42部案例库 + 3D",
+      engine: "08 电影学 + 42部病例 + Blender",
       kind: "normal",
       x: 606, y: 144, w: 174, h: 68,
-      summary: "平时零激活开销，仅在常规返修 2 轮未攻克的极限调度（海底人鱼打戏、多人群像越轴、雨夜镜面光学）时按需触发，输出最小 Diff 处方与防模型物理极限替代拍法。",
-      input: "2 轮未愈疑难段 + 抽帧联系表 + 案例库 <=300B 胶囊",
-      output: "最小 Diff 光学处方 / 2D-3D 重构方案 / 新经验卡候选",
-      gate: "定点返修绝不扩散他场 · 沉淀为 EXPERIENCE.md 实片条目",
-      contract: { trigger: "L3_ESCALATION_ONLY", casebook_capsule: "<=300B UTF-8" },
+      summary: "平时零激活开销，仅在多人高密群戏、窄空间穿模死结、返修停滞（Stall）或抽帧分诊为疑难 PROMPT_PATCH_ONLY 时激活；调用电影学智库、42 部病例库与 Blender 灰模实测输出最小 Diff 处方。",
+      boundary: "日常 R1/R2 集绝不常规调用；严禁推翻未受损镜号，严禁向模型正文带入片名/导演名/器材词；遇共享根因必须输出 root_cause_invalidation。",
+      failuresSolved: "攻克水下人鱼动作、窄空间多人穿模、连续返修死循环，并防止局部补丁掩盖全局上游错误。",
+      input: "疑难段 TXT + context_slice + dp_blueprint + triage_report 帧图",
+      output: "最小 edit_file Diff + scope/preserve + 邻镜接点影响面 + root_cause_invalidation",
+      gate: "按需触发零常驻消耗 · 必须核查前后邻镜接点 · 支持上游根因作废回溯",
+      fourState: "DONE(minimal_diff) | BLOCKED(root_cause_invalidation)",
+      contract: { trigger: "L3_STALL_OR_COMPLEX_ONLY", output_fields: ["scope", "preserve", "neighbor_impact", "root_cause_invalidation"] },
       cmd: "python3 -B skills/zxx-drama-casebook/scripts/search_cases.py --query \"跨轴\" --capsule",
       repoUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills"
     },
@@ -133,48 +154,57 @@
       zh: "幂等批投与 1080p 归档",
       sub: "zxx_a07 · Fast Video V2.5",
       tier: "STAGE 5 · L1 AUTOMATION",
-      engine: "CDP 并发锁 + Draft-First 防重",
+      engine: "CDP 心跳锁 + 三账防重 + 人工红线",
       kind: "normal",
       x: 20, y: 262, w: 220, h: 68,
-      summary: "0-Token 批量编译任务 JSON，通过本机 Chrome CDP 并发锁（fcntl.flock）与三账复合 SHA-256 防重实现 Draft-First 零误扣费投产，12 路 HTTP Range 断点续传并 ffprobe 严格验收 1080p。",
-      input: "A05 放行提示词 + segment_ip_map.json + 资产库",
-      output: "WFId 投产台账 + 1080p 超分视频归档 + ffprobe 完整性报告",
-      gate: "默认 dry_run=true · 禁止降级 480p · 带脸图强制 IP 槽防拦截",
-      contract: { lock: "cdp_browser.lock (fcntl.flock)", dedup: "composite_dedup_sha256", resolution: "strict_1080p" },
-      cmd: "node skills/3-zxx-xiaoice-fast-video/scripts/cdp_batch_submit.mjs --dry-run",
+      summary: "承担三轨兼容批量编译、投前审查、授权连发与 12 路 1080p Range 断点归档；本机 Chrome CDP 绝对优先（共享 OS 心跳锁 cdp_browser.lock），自动完成 ftyp + ffprobe 验收并联动抽帧分诊。",
+      boundary: "未获明确提交指令一律止步 Dry-Run；涉及【视频1】参考视频必须每次人工单独确认并显式传 --confirm-video-ref；状态不明记 PENDING_RECONCILE 绝不盲目二次点击。",
+      failuresSolved: "消灭误扣费、陈旧图错投（P0-8B）、参考超载 >10、480p 静默降级与双层目录套娃。",
+      input: "A05 放行提示词 + segment_ip_map.json + asset_audit_gate.json",
+      output: "batch_receipts.json（WFId 台账）+ 07_成片归档/1080p超分/ + ffprobe 验收",
+      gate: "Draft-First · --confirm-video-ref 人工红线 · >8 预警/>10 阻断 · P0-8B 陈旧图拦停",
+      fourState: "DONE | DONE(async_queued:exit3) | PENDING_RECONCILE(exit2) | BUDGET_STOP | BLOCKED",
+      contract: { lock: "cdp_browser.lock (heartbeat)", dedup: "composite_dedup_sha256", video_ref_gate: "--confirm-video-ref" },
+      cmd: "python3 -B skills/3-zxx-xiaoice-fast-video/scripts/xiaoice_oneclick.py --dir EP14 --duration auto --dry-run",
       repoUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-production-workflow"
     },
     {
       id: "fastcut",
-      short: "FASTCUT · Post",
-      zh: "抽帧分诊、快剪与达芬奇",
-      sub: "zxx_fastcut · Resolve Lua 桥",
-      tier: "STAGE 6 · POST & TRIAGE",
-      engine: "4 级成本分诊 + 多轨 FCPXML/Lua",
+      short: "FASTCUT · Post & Studio",
+      zh: "审片快剪与达芬奇多轨",
+      sub: "zxx_fastcut · 审片台 V6 + 6 MCP",
+      tier: "STAGE 6 · STANDALONE POST",
+      engine: "1集=1代理 · 原片只读 · 审片台直连",
       kind: "normal",
       x: 742, y: 262, w: 240, h: 68,
-      summary: "1 集 = 1 代理并行：FFmpeg 0-Token 自动抽取首尾/峰值联系表做 4 桶成本分诊，能 0 元剪辑/微缩放挽救绝不重抽；同步完成词级闪避 BGM 与达芬奇多轨 FCPXML/EDL/Lua 导出。",
-      input: "1080p 超分单集散片 + 冻结台词 + 审片红框时码",
-      output: "triage_manifest.json + 粗剪预览成片 + DaVinci Resolve 多轨工程",
-      gate: "4 桶成本阶梯（0元救→30s核实→底图修→5s局部补拍）· -16 LUFS 响度",
-      contract: { triage_buckets: ["FAST_CLIP", "VERIFY", "ASSET_FIX", "VIDEO_REVISION"], export: "FCPXML + EDL + Lua" },
-      cmd: "python3 -B plugins/zxx-ffmpeg-fastcut/scripts/fastcut_runner.py --export-resolve",
+      summary: "独立于 A00–A07 编制的离线快剪执行代理（1 集=1 代理并行）：0-Token 扫盘解码 + 4 步成片理解 + 6–8dB 词级闪避 BGM + V1/V2/A1–A3 达芬奇多轨导出，并与 ZXX 审片台 V6 的 6 大 MCP 工具双向联动。",
+      boundary: "原片目录绝对只读（所有中间产物隔离在 _fastcut/）；不越权调用收费生视频平台；最多返修 2 轮即按标准终止态止损上抛。",
+      failuresSolved: "消灭误砍原声字头字尾、接点黑帧跳变、盲目重抽烧算力与手动建达芬奇多轨低效。",
+      input: "1080p 超分单集散片 + 冻结台词账本 + ZXX 审片台实时批注",
+      output: "终版/纯净版预览成片 + joins_qc.jpg（0 黑帧）+ .fcpxml / .otio / .edl / .srt",
+      gate: "1080x1920 24fps CFR 0 黑帧 · joins_qc.jpg 目视终检 · Draft-First 转交工单",
+      fourState: "DONE | BUDGET_STOP(2轮上限) | BLOCKED(REGEN_REQUIRED)",
+      contract: { mcp_tools: ["studio_get_state", "studio_get_clip_context", "studio_apply_ops", "studio_undo", "studio_fast_preview", "studio_escalate_handoff"] },
+      cmd: "python3 -B plugins/zxx-ffmpeg-fastcut/scripts/render_preview.py EP14/_fastcut/cut_plan.json",
       repoUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-production-workflow"
     },
     {
       id: "l0-gate",
       short: "L0 · Deterministic Engine",
-      zh: "0-Token 确定性底座 × Harness² 三层记忆 × 17 MCP 工具",
-      sub: "130 确定性脚本 (121 Py + 9 Node) · 41 测试集 · context_compiler (<=4.5KB) · draw_experience (1s)",
+      zh: "0-Token 确定性底座 × Harness² 三层记忆 × 23 MCP 工具",
+      sub: "130 确定性脚本 · 41 测试集 · context_compiler (<=4.5KB) · draw_experience (1s) · 17 Studio + 6 Review MCP",
       tier: "L0 · 0-TOKEN DETERMINISTIC LAYER",
       engine: "CODEX × ANTIGRAVITY 全栈工程底座",
       kind: "l0",
       x: 20, y: 374, w: 962, h: 66,
-      summary: "把一切可确定性计算的规则、字节切片、几何轴线校验、经验抽卡、SHA-256 查重与 17 个 JSON-RPC MCP 工具全部下沉到 L0 零 Token 层，让大模型推理预算 100% 聚焦视听叙事与电影审美。",
-      input: "任意剧本 / 分镜表 / 提示词 / 实图拓扑 / 3D JSON / 成片视频",
-      output: "200ms 精确行号门禁报告 + <=4.5KB 编译胶囊 + Top-5 实片经验卡",
-      gate: "41 份自动化测试集 · 50 条实片经验（28 条实片验证）· 离线四步 Dreaming 维护",
-      contract: { scripts: "121 Python + 9 Node", test_suites: 41, mcp_tools: 17, services: 19 },
+      summary: "把一切可确定性计算的规则、字节切片、2D/3D 几何轴线校验、经验抽卡、三账 SHA-256 查重与 23 个 JSON-RPC MCP 工具（17 制片工作台 + 6 审片台）全部下沉到 L0 零 Token 层。",
+      boundary: "绝不靠大模型口头拼哈希、数字符或记忆 60 条细则；脚本环境异常返回 checks_executed=0 时强阻断上游。",
+      failuresSolved: "彻底根除模型幻觉漏检、长上下文注意力坍塌与重复返工成本失控。",
+      input: "任意剧本 / 实图拓扑 / 2D-3D 坐标 / 提示词 / 成片视频 / 审片批注",
+      output: "200ms 精确行号门禁 + <=4.5KB 胶囊 + Top-5 实片避坑卡 + MCP 原子事务",
+      gate: "41 份自动化回归测试集 · 50 条实片经验（28 条抽帧验证）· 离线四步 Dreaming",
+      fourState: "EXIT 0 (PASS) | EXIT 1 (P0_FAIL) | EXIT 2 (RECONCILE) | EXIT 3 (ASYNC_QUEUE)",
+      contract: { scripts: "121 Python + 9 Node", test_suites: 41, mcp_tools: "17 Studio + 6 Review", services: 19 },
       cmd: "python3 -B -m unittest discover -s skills/zxx-harness2-optimizer/tests -p \"test_*.py\"",
       repoUrl: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills"
     }
@@ -198,19 +228,131 @@
   ];
 
   const PRESETS = {
-    all: { label: "全链路总览 (10 节点)", activeNodes: NODES.map(n => n.id), defaultSelect: "dp" },
-    previs: { label: "前置门禁与 3D/2D 定调", activeNodes: ["script-doc", "a00", "a03", "dp", "a04", "l0-gate"], defaultSelect: "dp" },
+    all: { label: "全链路总览 (10 节点)", activeNodes: NODES.map(n => n.id), defaultSelect: "a05" },
+    previs: { label: "前置门禁与 2D/3D 定调", activeNodes: ["script-doc", "a00", "a03", "dp", "a04", "l0-gate"], defaultSelect: "dp" },
     director: { label: "三轨创作与独立盲审", activeNodes: ["dp", "a04", "a05", "expert", "l0-gate"], defaultSelect: "a05" },
-    post: { label: "幂等批投与四桶快剪", activeNodes: ["a05", "a07", "fastcut", "l0-gate"], defaultSelect: "fastcut" }
+    post: { label: "幂等批投与审片快剪", activeNodes: ["a05", "a07", "fastcut", "l0-gate"], defaultSelect: "fastcut" }
   };
+
+  /* Interactive Single-Episode Relay & Exception Recovery Simulator */
+  const RELAY_SCENARIOS = {
+    golden: {
+      title: "模式 A · 标准黄金流（《我的乞丐丈夫》EP14 实测全绿通关）",
+      steps: [
+        { node: "script-doc", status: "DONE", badge: "STAGE 1", title: "原声冻结与雷区排雷", detail: "EP14_raw.txt 0-Token 冻结 16 条英文原声（含 L08 {Watch her feet.} 与 L16 OS），生成 EP14_ledger.json（SHA-256 锁定）。", artifact: "EP14_ledger.json (72 words) · 01B/03B 薄卡" },
+        { node: "a00", status: "DONE", badge: "STAGE 0", title: "波次排程与单入口编译", detail: "zxx_a00 持文件锁排入 Wave 1（EP12–14 并发），串行运行 Context Compiler 预分配 used_recipes.json，生成 3,762 B 导演喂料包。", artifact: "EP14_director_pack.md (3,762 B <= 4,608 B)" },
+        { node: "a03", status: "DONE", badge: "GATE PASS", title: "实图守门与服装真值锁", detail: "核验手搓人设（Serena 掌伤染血战甲、Darian 护腕破裂、海兽）与无气泡广场新制底图，签发 --stage director 放行。", artifact: "asset_audit_gate.json (FULL_PASS · has_face→IP)" },
+        { node: "dp", status: "DONE", badge: "2D+02C", title: "蓝图定调与 2D 站位反推", detail: "zxx_dp 锁死 180° 轴线与 3.4m 尾鳍蹬壁安全窗（>=2.4s），产出 EP14_dp_blueprint.md 并过 qa_check --dp-doc 禁词 0 告警。", artifact: "EP14-S04_anchor.md · --dp-doc PASS" },
+        { node: "a04", status: "DONE", badge: "ONE-SHOT", title: "1s 抽卡单轮直写 6 段", detail: "zxx_a04 只读配方与 3,762 B 胶囊，1 秒 0-Token 抽取 Top-5 人鱼物理经验卡，单轮直写 EP14-S01..S06 七栏 TXT，qa_check P0=0。", artifact: "EP14-S01..S06.txt · qa_check 6/6 P0=0" },
+        { node: "a05", status: "DONE", badge: "98.5 S+", title: "写审隔离 One-Pass 终检", detail: "zxx_a05 仅吃 1,849 B 质检包盲审五大盲区与 9 类 <85 封顶：EP14-S04 尾鳍蹬壁获 98.5 S+ (+2 Bonus)，EP14-S06 获 97.0 S+。", artifact: "Wave1 均分 95.53 · EP14-S04 98.5 S+" },
+        { node: "a07", status: "DONE", badge: "1080P", title: "复合哈希防重与 1080p 归档", detail: "经复合 SHA-256 三账核对无重复扣费，本机 Chrome CDP 并发锁投产，12 路 HTTP Range 下载 6 段 1080p 成片并通过 ffprobe。", artifact: "EP14-S01..S06.mp4 (1080×1922 · ffprobe OK)" },
+        { node: "fastcut", status: "DONE", badge: "V1+A1-A3", title: "审片台复核与达芬奇导出", detail: "zxx_fastcut 在只读隔离区 _fastcut/ 完成 4 步理解、词级闪避 BGM 与多轨 FCPXML/SRT 导出，joins_qc.jpg 0 黑帧验收。", artifact: "EP14_timeline.fcpxml · joins_qc 0 黑帧" }
+      ]
+    },
+    exception: {
+      title: "模式 B · 真实异常拦截与 Targeted Return 外科返修闭环",
+      steps: [
+        { node: "a03", status: "BLOCKED", badge: "PENDING_SIGNOFF", title: "A03 拦截穿搭/底图冲突交人类拍板", detail: "检测到 EP14-1 合门前原广场图提前露出映影气泡 + 某角色多套服装歧义，zxx_a03 严禁擅改或降级 P1，立刻挂 BLOCKED 呈对比表等用户拍板。", artifact: "consistency_audit_status: PENDING_SIGNOFF → 用户确认新制无气泡底图" },
+        { node: "a05", status: "PATCH", badge: "PASS_WITH_PATCH", title: "A05 命中盲区签发精准外科补丁", detail: "某段初稿 88.5 分（非致命 P1 微瑕），zxx_a05 绝不打回重审，直接签发 PASS_WITH_PATCH 并输出结构化 scope / preserve / rejected 三清单。", artifact: "scope:[镜06] · preserve:[镜01-05,镜07] · 2行 edit_file Diff" },
+        { node: "fastcut", status: "HANDOFF", badge: "审片台 MCP", title: "ZXX 审片台 V6 实时批注回流", detail: "导演在审片台边看 1080p 成片边拖出 ROI 红框打点批注，一键调用 studio_escalate_handoff 打包 Targeted Return 工单（Draft-First 零扣费）。", artifact: "zxx_ai_inbox.json · roi_box + prev_adopted_frame" },
+        { node: "a04", status: "DONE", badge: "SURGICAL FIX", title: "A04 严守 preserve 微修不扩散", detail: "zxx_a04 锁定上段真实采用尾帧 prev_adopted_frame，仅用 edit_file 修改 scope 指定镜号并重验相邻切点接戏，零触碰已过审高光镜。", artifact: "edit_file minimal diff · qa_check P0=0" },
+        { node: "a05", status: "DONE", badge: "--REVISION", title: "强制回流 03 --revision 复检闭环", detail: "产线铁律禁止绕过质检直接重投：改稿强制回流 zxx_a05 执行 v3_scorecard.py --revision 复核实片尾帧与补丁清零后方予放行。", artifact: "v3_scorecard --revision: FULL_PASS (97.5 S+)" },
+        { node: "expert", status: "ESCALATE", badge: "L3 根因作废", title: "2 轮停滞升级 Expert 根因逃生口", detail: "若局部返修 2 轮仍 Stall 或暴露共享上游根因（如全集服装真值/门连通错），激活 zxx_expert 输出最小 Diff + root_cause_invalidation 回溯上游。", artifact: "root_cause_invalidation: 回溯 A03 修正后全链防污染" }
+      ]
+    }
+  };
+
+  const AGENT_DOSSIERS = [
+    {
+      id: "a00", code: "zxx_a00", group: "orch", name: "制片排程与队列调度官", en: "Line Producer & Wave Orchestrator",
+      tier: "STAGE 0 · ORCHESTRATOR",
+      boundary: "纯排程与资源调度官，严禁亲自写剧本、改分镜或参与审美干预；仅在内容一致性拍板或异常对账/扣费授权两类关口唤醒人类监制。",
+      failures: "根治多剧并发无锁覆写台账、同波次镜头风格撞款、盲目重复提交扣费、以及把云端正常排队（exitCode=3）误报为事故。",
+      ioBudget: "维护 global_production_queue.json（文件锁原子写盘）· 开波前串行分配 used_recipes.json 与 <=4,608 B 导演包 · 每波 <=3–4 集并发。",
+      gate: "副作用三问审计 · 三账合一复合 SHA-256 防重 · 【视频1】强制人工 --confirm-video-ref · 统一四态回传。",
+      tools: ["01-全流程总控 V2.2", "zxx_queue_dedup.py", "context_compiler.py", "cdp_browser.lock"]
+    },
+    {
+      id: "a03", code: "zxx_a03", group: "orch", name: "前置美术与实图守门员", en: "Pre-Director Asset & Continuity Gate",
+      tier: "STAGE 2.5 · HARD GATE",
+      boundary: "卡死在 DP 与三轨导演动笔前；遇 5 类一致性冲突严禁 AI 擅自决定或降级标 P1，必须置 PENDING_SIGNOFF 交人类拍板固化。",
+      failures: "根治机跑图覆盖手搓图、含人脸图混入普通图槽触发拦截、无门实墙穿模、配角性别/年龄与实图不符、跨集串服。",
+      ioBudget: "0-Token 增量扫描哈希未变 PASS 图 100% 跳过 · 只读联系表与高危原图 · 落盘 asset_audit_gate.json + 紧凑 01B。",
+      gate: "P1 严格白名单（仅纯亮度微调/边缘去杂物）· 缺拓扑或服装真值强报 INCOMPLETE_TRUTH 禁签 FULL_PASS。",
+      tools: ["xiaoice-aigc-copilot", "asset_image_auditor.py", "asset_fix_pipeline.py", "user_consistency_signoff"]
+    },
+    {
+      id: "dp", code: "zxx_dp", group: "creative", name: "视觉风格与镜头创意总监", en: "Visual Creative Director & DP",
+      tier: "STAGE 2.5 · CINEMATOGRAPHY",
+      boundary: "唯一使命是拉高成片审美天花板与物理空间确定性；绝不写正文分镜、绝不数字符、绝不当第二个质检员。",
+      failures: "根治跨集影调漂移、机械套固定打光模板导致暗调黑脸、蓝图夹带毒词污染下游、以及脑补未勘景外景。",
+      ioBudget: "整剧只定 1 次 <=1.5KB《02C 风格卡》· 单集只出 <=2.5KB 蓝图 · 消费 <=4,608 B 导演包 · 08 智库切片 <=2,400 B。",
+      gate: "交稿前必过 qa_check.py --dp-doc 禁词清零 · 强制末尾 unverified 声明位 · 2D 站位图 180° 轴线校验。",
+      tools: ["02C_视觉风格卡", "make_floorplan.py", "zxx-3d-previs-lite", "qa_check.py --dp-doc"]
+    },
+    {
+      id: "a04", code: "zxx_a04", group: "creative", name: "三轨主力短剧执行导演", en: "3-Track Flagship Drama Director",
+      tier: "STAGE 3 · FLAGSHIP CORE",
+      boundary: "全剧锁一轨禁混切；并发写稿时对 used_recipes.json 严格只读；返修严守 scope/preserve 仅微修，遇上游根因立刻停手报 UPSTREAM_ROOT_CAUSE。",
+      failures: "根治 >26KB 零散堆叠喂料致注意力塌方、并发写竞态、非整秒时码尾差致尾帧乱补、返修扩散破坏已过审镜头。",
+      ioBudget: "直吃 <=4,608 B 导演喂料包 + *_anchor.md 文字锚点卡（禁读百 KB 原始 JSON）· 1s 0-Token 抽卡 Top-5。",
+      gate: "弹性整秒 18–30s · 原声逐字冻结 · 零红眼/发光眼/直拍微距 UI · 单段参考 <=8 · 返修必回流 03 --revision。",
+      tools: ["1-zxx-director-oc V3.9", "zxx-director-next V4.0", "2-zxx-director-cut-v1", "draw_experience.py"]
+    },
+    {
+      id: "a05", code: "zxx_a05", group: "qa", name: "三轨自适应独立盲审官", en: "Isolated One-Pass Surgical QA",
+      tier: "STAGE 4 · ISOLATED QA",
+      boundary: "写审物理隔离上下文；绝不拿形式琐事和字数反复卡流程；绝不读百 KB 源码；脚本环境失败报 BLOCKED 绝不捏造分数。",
+      failures: "根治自写自审确认偏误、2 万字论文式慢审、以及高密水池群戏/站桩 >10s/漏绑 IP 等 9 类现代实片硬伤漏网。",
+      ioBudget: "只吃 <=2,560 B 质检核查包 + 2 张联系表（争议单抽 <=2 张原图）· 默认 3 集合审 + One-Pass 外科微修。",
+      gate: "三支柱 45+20+35+Bonus(0–3) · 9 类 <85 硬封顶 · 85–89.9 直放 PASS_WITH_PATCH · 返修强核 prev_adopted_frame。",
+      tools: ["03-短剧独立导演质检 V4.9", "v3_scorecard.py --one-pass", "--revision 闭环", "Targeted Return Diff"]
+    },
+    {
+      id: "expert", code: "zxx_expert", group: "qa", name: "复杂调度与疑难会诊导演", en: "L3 On-Demand Specialist Director",
+      tier: "STAGE L3 · ON-DEMAND (5%)",
+      boundary: "仅在多人高密群戏、窄空间穿模死结或返修 2 轮 Stall 时按需激活，日常 R1/R2 绝不调用；严禁推翻未受损镜号或泄入片名/器材词。",
+      failures: "攻克极端物理/光学死结、打破返修死循环，并以 root_cause_invalidation 防止局部补丁掩盖全局上游真值错误。",
+      ioBudget: "输入最小化：仅读疑难段 TXT + context_slice + dp_blueprint + 关联 triage 帧图，按需切片调用智库与病例胶囊（<=300 B）。",
+      gate: "强制输出 scope/preserve + 邻镜接点影响面 + root_cause_invalidation 上游作废标记。",
+      tools: ["08-电影学研究 read_research.py", "zxx-drama-casebook", "zxx-blender-previs", "draw_experience.py"]
+    },
+    {
+      id: "a07", code: "zxx_a07", group: "delivery", name: "幂等批投与 1080p 归档官", en: "Idempotent Producer & 1080p Archiver",
+      tier: "STAGE 5 · L1 AUTOMATION",
+      boundary: "未获明确提交指令一律止步 Dry-Run；涉及【视频1】必须每次人工同意并显式传 --confirm-video-ref；本机 Chrome CDP 绝对优先严禁私切未登录浏览器。",
+      failures: "根治误扣费、重复提交、拿修图前陈旧云端图提交（P0-8B）、参考超载 >10、480p 静默降级与套娃归档路径。",
+      ioBudget: "全剧只查一次库缓存 · 原生自动识别七栏/Next/五段式 · 12 路并发 HTTP Range 断点续传至 07_成片归档/1080p超分/。",
+      gate: "复合 SHA-256 三账防重 · cdp_browser.lock 心跳锁 · ftyp+ffprobe 严格 1080p · 退出码 0/2/3 精确映射四态。",
+      tools: ["3-zxx-xiaoice-fast-video V2.5", "fast_batch_compiler.py", "preflight_audit.py", "cdp_xiaoice_download.mjs"]
+    },
+    {
+      id: "fastcut", code: "zxx_fastcut", group: "delivery", name: "独立快剪与审片台协同代理", en: "Standalone Fastcut & Review Studio Agent",
+      tier: "STAGE 6 · POST & MCP STUDIO",
+      boundary: "独立于 A00–A07 编制，1 集=1 代理并行；原片目录绝对只读（产物隔离在 _fastcut/）；绝不越权收费生视频，最多返修 2 轮止损。",
+      failures: "根治误砍台词字头字尾、接点黑帧/错位、花哨转场毁戏感、以及能 0 元剪辑救却盲目重抽烧算力。",
+      ioBudget: "0-Token 扫盘复用 whisper_cache.json · 联系表 <=3 张 · 词级闪避 BGM 6–8 dB · 一键出终版 + 无字纯净版。",
+      gate: "1080x1920 24fps CFR 0 黑帧 · joins_qc.jpg 目视终检 · 与 ZXX 审片台 V6 6 大 MCP 工具实时 SSE 联动。",
+      tools: ["zxx-ffmpeg-fastcut", "studio_server.py V6", "zxx_studio_mcp.py (6 Tools)", "export_otio.py → DaVinci"]
+    }
+  ];
+
+  const AGENT_LAWS = [
+    { no: "LAW 01", title: "写审物理隔离", desc: "A04 写稿与 A05 盲审彻底拆分为独立上下文窗口，杜绝“运动员兼裁判”的自我合理化盲区。" },
+    { no: "LAW 02", title: "读写分离防竞态", desc: "开波前由 A00/DP 串行预分配 used_recipes.json，并发 A04 严格只读，彻底消灭多集并行写冲突。" },
+    { no: "LAW 03", title: "字节硬控抗塌方", desc: "单入口 Context Compiler 硬控导演包 <=4,608 B、质检包 <=2,560 B、病例胶囊 <=300 B，不靠暴力截尾。" },
+    { no: "LAW 04", title: "四态终止防死循环", desc: "全线统一 DONE / BLOCKED / BUDGET_STOP / PENDING_RECONCILE；环境故障与正常排队精确分流，绝不盲重试。" },
+    { no: "LAW 05", title: "Draft-First 零误扣", desc: "收费平台默认 dry_run + 三账复合 SHA-256 防重 + 【视频1】每次人工显式 --confirm-video-ref 授权。" },
+    { no: "LAW 06", title: "Targeted Return 外科返修", desc: "审片台与 A05 强制携带 scope / preserve / rejected 与 prev_adopted_frame，绝不因修 1 镜毁掉整集高光。" }
+  ];
 
   const TRACKS = {
     oc: {
       code: "TRACK A · 主力默认轨",
       name: "1-zxx-director-oc（V3.9 七栏主力轨）",
       bestFor: "高密对白连集量产 · 电影质感剧集 · 如《一生相隔》《我的乞丐丈夫》实战全集",
-      architecture: "全局视觉基调（机身/镜头/胶片/实景光源）+ 逐段七栏表（镜号 / 时码 / 景别焦段 / 画面与动作 / 冻结原声 / 声画接点 / 资产锚点）",
-      metrics: ["qa_check.py V3.9 毫秒级硬检", "全剧锁一轨防串风", "22–30s 严格整秒弹性段长", "3D/2D 预演坐标直驱"],
+      architecture: "全局视觉基调（机身/镜头/胶片/实景光源）+ 逐段七栏表（场景 / 人设 / 道具 / 站位 / 摄影与灯光 / 精准时间码与表演 / 硬性生成约束）",
+      metrics: ["qa_check.py V3.9 毫秒级硬检", "全剧锁一轨防串风", "22–30s 严格整秒弹性段长", "2D/3D 预演坐标直驱"],
       guardrails: ["原声逐字逐标点 SHA 核验", "坐站大幅位移 >= 1.80s 安全窗", "9:16 竖屏定向单人反打防叠脸", "单段参考严格 <= 8 项防串角"]
     },
     next: {
@@ -232,21 +374,21 @@
   };
 
   const SKILLS_CATALOG = [
-    { cat: "core", code: "S01", name: "01-短剧全流程制作总控 V2.2", scripts: "9 脚本 · 8 单测", desc: "波次并发协议、跨轨 parity 校验与三账合一调度状态机" },
+    { cat: "core", code: "S01", name: "01-短剧全流程制作总控 V2.2", scripts: "9 脚本 · 8 单测", desc: "波次并发协议、副作用三问、跨轨 parity 校验与三账合一调度状态机" },
     { cat: "core", code: "S02", name: "0-zxx-script-doctor V2.5", scripts: "6 脚本 · 2 单测", desc: "0-Token 剧本排雷、原声冻结、01B 实图物理拓扑与 03B 薄卡" },
     { cat: "previs", code: "S03", name: "xiaoice-aigc-copilot", scripts: "11 脚本 · 5 单测", desc: "--stage director 实图门禁、手搓优先校验与静态补修闭环" },
     { cat: "previs", code: "S04", name: "zxx-3d-previs-lite V2.0", scripts: "3 脚本 · 2 单测", desc: "~30 Token 注册 685KB 离线 Three.js 3D 光学预演器 + JSON 反写" },
     { cat: "previs", code: "S05", name: "zxx-blender-previs V1.0", scripts: "4 脚本 · 1 单测", desc: "高精度白模空间、真实传感器景深与 180° 轴线几何实测" },
-    { cat: "director", code: "S06", name: "1-zxx-director-oc V3.9", scripts: "8 脚本 · 5 单测", desc: "主力七栏导演轨：五定锚、整集拆镜、2D 站位图与 qa_check 硬检" },
+    { cat: "director", code: "S06", name: "1-zxx-director-oc V3.9", scripts: "8 脚本 · 5 单测", desc: "主力七栏导演轨：五定锚、整集拆镜、2D 站位板与 qa_check 硬检" },
     { cat: "director", code: "S07", name: "zxx-director-next V4.0", scripts: "5 脚本 · 3 单测", desc: "电影级纯净正文物理双文档导演轨（A 级 8 红线 × B 级自由区）" },
     { cat: "director", code: "S08", name: "2-zxx-director-cut-v1 V1.2", scripts: "6 脚本 · 3 单测", desc: "五段式直写 + 可选 Director IR 确定性编译与实图门禁审计" },
     { cat: "director", code: "S09", name: "14-专业影视自由导演", scripts: "2 脚本 · 1 单测", desc: "摆脱竖屏模板，面向 16:9 电影短片、TVC、MV 与预告片自由调度" },
-    { cat: "qa", code: "S10", name: "03-短剧独立导演质检 V4.9", scripts: "7 脚本 · 3 单测", desc: "三轨自适应 One-Pass 外科盲审、4 条 <85 硬封顶与 Bonus 机制" },
+    { cat: "qa", code: "S10", name: "03-短剧独立导演质检 V4.9", scripts: "7 脚本 · 3 单测", desc: "三轨自适应 One-Pass 外科盲审、9 类 <85 硬封顶与 Bonus 机制" },
     { cat: "qa", code: "S11", name: "zxx-harness2-optimizer V2.1", scripts: "9 脚本 · 2 单测", desc: "1 秒 0-Token 经验抽卡 + 离线四步 Dreaming + 沙盒同题双盲考场" },
     { cat: "qa", code: "S12", name: "zxx-drama-casebook V1.1", scripts: "3 脚本 · 42+ 剧", desc: "42+ 部实战病例与 23 份拉片诊断，<=300B 胶囊摘要极速检索" },
-    { cat: "post", code: "S13", name: "3-zxx-xiaoice-fast-video V2.5", scripts: "14 脚本 · 2 单测", desc: "复合 SHA-256 三账防重、CDP 有界锁连发与 12 路 1080p 断点归档" },
+    { cat: "post", code: "S13", name: "3-zxx-xiaoice-fast-video V2.5", scripts: "14 脚本 · 2 单测", desc: "复合 SHA-256 三账防重、CDP 心跳锁连发与 12 路 1080p 断点归档" },
     { cat: "post", code: "S14", name: "zxx-clip-frame-triage & t2v-review", scripts: "9 脚本 · 2 单测", desc: "FFmpeg 自动联系表抽帧 + 精确时码定位 + 4 桶成本分诊胶囊派发" },
-    { cat: "post", code: "S15", name: "zxx-ffmpeg-fastcut & Resolve 桥", scripts: "18 脚本 · 达芬奇", desc: "词级闪避 BGM、静音压缩、Zoom 避穿帮与 FCPXML/EDL/Lua 多轨导出" },
+    { cat: "post", code: "S15", name: "zxx-ffmpeg-fastcut & ZXX 审片台 V6", scripts: "18 脚本 · 6 MCP", desc: "审片台 V6 实时批注、词级闪避 BGM、0 黑帧快剪与达芬奇多轨导出" },
     { cat: "core", code: "S16", name: "08-电影学智库 & UI 艺术指导", scripts: "10 脚本 · 24 总技能", desc: "UTF-8 专题字节切片检索 + DESIGN.md 契约 + 4 代理软件研发工坊" }
   ];
 
@@ -258,7 +400,7 @@
       share: "优先拦截 ~45% 轻微瑕疵",
       when: "尾帧 0.3–0.5s 眼神微漂、动作气口偏松、9:16 底部 18% UI 安全区轻微遮挡、段末多余呼吸帧。",
       action: "直接走 FFmpeg 精确帧点硬切、静音气口压缩或 1.06× 轻度缩放抬升构图重心，0 元挽救绝不触发 GPU 重抽。",
-      diff: "- trim_end: 00:00:28:00 (672f)\n+ trim_end: 00:00:27:10 (658f)  # 0元裁净尾帧漂移\n+ ffmpeg_vf: scale=iw*1.06:-1,crop=1080:1920:32:18"
+      diff: "- trim_end: 00:00:26:00 (624f)\n+ trim_end: 00:00:25:14 (614f)  # 0元裁净尾帧微漂\n+ ffmpeg_vf: scale=iw*1.06:-1,crop=1080:1920:32:18"
     },
     verify: {
       code: "BUCKET 02 · VERIFY_OR_PUSHBACK",
@@ -267,7 +409,7 @@
       share: "拦截 ~20% 误判返工",
       when: "审片怀疑背景反光、门窗光位、服饰细节或接戏方向异常，经对照 01B 实图拓扑与 prev_adopted_frame 实为物理真实连贯。",
       action: "自动打包首尾帧联系表 + 01B 物理拓扑锚点作为客观证据说明，建议保留避免破坏前后段连续性。",
-      diff: "# VERIFY_OR_PUSHBACK\nstatus: NO_CHANGE_RECOMMENDED\nevidence: contact_sheet_f054 matches 01B_topology & prev_adopted_frame"
+      diff: "# VERIFY_OR_PUSHBACK\nstatus: NO_CHANGE_RECOMMENDED\nevidence: EP14-S06_f364 matches 01B_topology & hand_scar_truth"
     },
     asset: {
       code: "BUCKET 03 · ASSET_FIX",
@@ -280,33 +422,33 @@
     },
     video: {
       code: "BUCKET 04 · VIDEO_REVISION",
-      title: "5 秒局部补拍 / 外科最小 Diff 返修",
+      title: "5 秒局部补拍 / Targeted Return 最小 Diff",
       cost: "精准局部 GPU · 绝不推倒整段",
       share: "仅 ~20% 真正进入定向补拍",
-      when: "核心表演力度不足、动作接触穿模或需单镜情绪加紧（如《我的乞丐丈夫》EP17-S02/S03/S04 修改后镜头）。",
-      action: "锁定 prev_adopted_frame 与原声逐字账本，只向所锁导演轨下发 3–5 行最小 Diff（preserve / scope / rejected 三清单），零扩散修改其他镜头。",
-      diff: "  [preserve]: 冻结原声 / 珍珠白珊瑚甲 / 左碎门强海光\n- [shot_03]: 50mm 平视中景\n+ [shot_03]: 85mm 贴近景缓推 (1.9s 安全窗)，聚焦沾血指尖反应"
+      when: "核心表演力度不足、动作接触穿模或需单镜光比加紧（如 ZXX 审片台打点批注并打包 studio_escalate_handoff 工单）。",
+      action: "锁定 prev_adopted_frame 与原声逐字账本，只向所锁导演轨下发 scope / preserve / rejected 三清单最小 Diff，改后强制回流 03 --revision 复检。",
+      diff: "  [preserve]: 镜01-05 & 镜07 胜利剪影 / 冻结原声 {Watch her feet.}\n- [scope: 镜06]: 中景直刺\n+ [scope: 镜06]: 中近景斜俯抓拍，冷光柱精准打亮新战戟珊瑚粉纹路"
     }
   };
 
   const MEMORY_LAYERS = {
     l1: {
       code: "LAYER 01 · WORKING MEMORY",
-      name: "短期态：集段编译胶囊与场间薄卡",
+      name: "短期态：单入口集段编译胶囊与场间薄卡",
       ttl: "单集 / 单波次（波次结束即归档，零污染下一波）",
       budget: "Director Pack <= 4,608 B · QC Pack <= 2,560 B",
-      ratio: "53 KB 脏上下文 → <= 4.5 KB（压缩 91%）",
-      script: "context_compiler.py（优先级配额拼装，严禁暴力截尾）",
-      desc: "彻底告别把整本 28KB 原剧本、14 轮历史返修废话和全量资产表灌进对话的做法。<code>context_compiler.py</code> 以 0-Token 优先配额机制，将单集喂料硬控在 <strong>4.5KB</strong> 以内，并为 A05 独立编译 <code>&lt;=2.5KB</code> 质检核查包。",
+      ratio: "53 KB 脏上下文 → 3.7 KB（EP14 实测压缩 93%）",
+      script: "context_compiler.py（优先级配额拼装 + used_recipes 读写分离锁）",
+      desc: "彻底告别把整本 28KB 原剧本、14 轮历史返修废话和全量资产表灌进对话的做法。以《我的乞丐丈夫》EP14 为例，<code>context_compiler.py</code> 编译出的 <code>EP14_director_pack.md</code> 仅 <strong>3,762 B</strong>，<code>EP14_qc_pack.md</code> 仅 <strong>1,849 B</strong>。",
       before: [
         { k: "全量原始剧本 + 备注", v: "28.4 KB" },
         { k: "多轮修改对话历史", v: "18.8 KB" },
         { k: "未裁剪全剧资产大表", v: "6.2 KB" }
       ],
       after: [
-        { k: "01B 实图物理方位与门态", v: "1.1 KB" },
-        { k: "03B 场间服装/情绪薄卡", v: "0.9 KB" },
-        { k: "本集原声冻结清单 + 修辞卡", v: "1.8 KB" }
+        { k: "EP14_director_pack.md（实测）", v: "3.7 KB" },
+        { k: "EP14_qc_pack.md（独立盲审包）", v: "1.8 KB" },
+        { k: "EP14-S04_anchor.md（2D 坐标卡）", v: "1.7 KB" }
       ]
     },
     l2: {
@@ -314,7 +456,7 @@
       name: "活跃态：1 秒 0-Token 实战经验抽卡",
       ttl: "跨剧常驻 · 仅抽取 ACTIVE Top-5",
       budget: "<= 1.8 KB / 次 · 耗时 < 1 秒 · 0 LLM Token",
-      ratio: "36 KB 全库（50 条实片经验）→ 1.8 KB Top-5（压缩 95%）",
+      ratio: "36 KB 全库（50 条实片经验）→ 1.6 KB Top-5（压缩 95%）",
       script: "draw_experience.py（lifecycle_status + engine 防火墙 + REAL-CLIP-VERIFIED 加权）",
       desc: "目前 <code>EXPERIENCE.md</code> 沉淀了 <strong>50 条结构化实片经验</strong>（<code>45 ACTIVE</code> + <code>5 COMPILED_TO_QA</code>，其中 <strong>28 条经真实成片抽帧验证</strong>）。一线写稿前只需 1 秒 0-Token 抽卡，按题材/镜头精准抽出 Top-5；已下沉为机检脚本的规则标 <code>COMPILED_TO_QA</code> 自动退让，绝不占上下文名额。",
       before: [
@@ -335,7 +477,7 @@
       budget: "哈希无变化 0-Token 秒退 · 沙盒 Diff 同题盲测审批",
       ratio: "高频坑升格为 0-Token 机检，废旧补丁自动退场",
       script: "dream_memory.py（Orient → Gather → Consolidate → Prune）+ skill_optimizer.py",
-      desc: "防止经验库越积越胖变“规则垃圾场”：离线运行四步 Dreaming——<code>Orient</code>（<code>.dream_snapshot.json</code> 哈希门控零变更秒退）→ <code>Gather</code>（零重复 ID、100% 规范标签、源病例删除传播检查）→ <code>Consolidate</code>（重复 &gt;=3 次坑点升格下沉为 <code>qa_*.py</code>）→ <code>Prune</code>（备份原子写盘 + 沙盒同题盲测验收）。",
+      desc: "防止经验库越积越胖变“规则垃圾场”：离线运行四步 Dreaming——<code>Orient</code>（哈希门控零变更秒退）→ <code>Gather</code>（零重复 ID、规范标签、删除传播检查）→ <code>Consolidate</code>（重复 &gt;=3 次坑点升格下沉为 <code>qa_*.py</code>）→ <code>Prune</code>（原子写盘 + 沙盒同题双盲验收）。",
       before: [
         { k: "零散重复的旧模型踩坑记录", v: "跨剧发散" },
         { k: "凭体感直接修改线上 SKILL.md", v: "易引发退化" },
@@ -382,26 +524,28 @@
         { v: "82→99", k: "独立质检提分实证" }
       ],
       snapshotTitle: "第二代反思：警惕“形式合规通胀”扼杀电影表达",
-      snapshotBody: "过度僵化的固定胶片壳与长篇论文式质检报告反而束缚了不同题材的光学美学，直接催生了第三/四代「三轨平级 + 轻胶囊 + 离线 Dreaming」重构。"
+      snapshotBody: "过度僵化的固定胶片壳与长篇论文式质检报告反而束缚了不同题材的光学美学，直接催生了第三/四代「三轨平级 + 轻胶囊 + 审片台闭环」重构。"
     },
     v4: {
-      ver: "GENERATION 03 / 04 · 2026.12 最新黄金产线（V4.0）",
-      title: "24 Skills × 8 Agents × 三轨平级 × 3D/2D 预演 × Harness² 三层记忆",
-      summary: "将 Codex 确定性底座与 Antigravity 多代理编排彻底融合：新增 zxx_dp 独立摄影指导、~30 Token 离线 3D 光学预演器、2D 俯视站位反推、<=4.5KB 集段胶囊编译器、1 秒 0-Token 经验抽卡、4 桶成本分诊与 17 工具 MCP 全栈工作台。",
+      ver: "GENERATION 04 · 2026.12 最新黄金产线（V4.1 闭环版）",
+      title: "8 隔离 Agent × ZXX 审片台 V6 × 2D/3D 预演 × Harness² 三层记忆",
+      summary: "将 Codex 确定性底座与 Antigravity 多代理编排彻底融合并完成前端工具产品化：打造 ZXX 审片台 V6（33 API + 6 MCP 实时批注回流 Targeted Return）、暗房蓝图 2D 站位板、~30 Token 3D 光学预演器、<=4.5KB 单入口胶囊与 8 大严格边界子代理。",
       bottlenecks: [
-        "上下文防膨胀量化闭环：context_compiler 硬控 <=4.5KB 胶囊 + 130 零 Token 脚本（省 ~42% 规则 Token）+ UTF-8 专题切片（-78%）+ 1 秒 0-Token Top-5 抽卡。",
-        "真实最新代表作验证：《一生相隔》EP07–10 全 19 段 3D 预演 + 欧洲古典电影质感 V2 均分 96.22（P0=0）；《我的乞丐丈夫》EP12–17 海底人鱼打戏 28/28 真 P0=0、EP15-S04 达 99.5 分！",
-        "端到端产品化闭环：3D/2D 预演 + 03 V4.9 One-Pass 外科微修 + CDP 并发锁幂等批投 + FFmpeg 四桶分诊快剪 + DaVinci Resolve Lua 多轨导出。"
+        "8 大 Agent 职责与禁区彻底硬化：四态终止契约、used_recipes 读写分离锁、A03 五类冲突强拍板、A05 9 类 <85 硬封顶与 --revision 强制闭环。",
+        "真实最新代表作验证：《我的乞丐丈夫》EP14-S04 尾鳍蹬壁获 98.5 S+、EP15-S04 获 99.5 S+（28/28 真 P0=0）；《一生相隔》EP07–10 全 19 段 3D 预演均分 96.22。",
+        "端到端可视化闭环：ZXX 审片台 V6（视频×剧本×提示词×手搓资产同步高亮 + ROI 红框）直连 AI 外科微修与达芬奇多轨工程。"
       ],
       metrics: [
         { v: "24×8", k: "模块化 Skills × 隔离 Agents" },
-        { v: "130 / 41", k: "0-Token 脚本 / 自动化测试集" },
-        { v: "<=4.5KB", k: "单集胶囊硬控 · 1s 0-Token 抽卡" }
+        { v: "23 MCP", k: "17 制片工具 + 6 审片台工具" },
+        { v: "3.7KB", k: "EP14 实测单集导演包体积" }
       ],
-      snapshotTitle: "最新一代标志：从“写提示词”进化为“可验证的影视工业操作系统”",
-      snapshotBody: "导演专注戏剧张力、实景光学与表演呼吸；空间几何交给 3D/2D 预演，硬规交给 130 个 0-Token 脚本，跨集防漂移交给 <=4.5KB 胶囊与三层记忆，成本控制交给 Draft-First 与 4 桶分诊。"
+      snapshotTitle: "最新一代标志：从“写提示词”进化为“全链路可视化的 AI 电影工业系统”",
+      snapshotBody: "导演专注戏剧张力、实景光学与表演呼吸；空间几何交给 2D/3D 预演，硬规交给 130 个 0-Token 脚本，审片返修交给 ZXX 审片台 V6 与 Targeted Return 闭环。"
     }
   };
+
+  const instances = [];
 
   function mount(containerId, opts) {
     const el = document.getElementById(containerId);
@@ -411,21 +555,20 @@
 
     el.innerHTML = `
       <div class="agent-viz-wrap">
-        <!-- 5-Tab Engineering Command Deck Header -->
         <div class="deck-tabs" role="tablist" aria-label="Agent 与 Skill 工程控制台切换">
-          <button type="button" class="deck-tab ${initialTab === "graph" ? "active" : ""}" data-deck-tab="graph">01 · 实时协同拓扑 (8-AGENT)</button>
-          <button type="button" class="deck-tab ${initialTab === "philosophy" ? "active" : ""}" data-deck-tab="philosophy">02 · AGENT × SKILL 思路与三轨引擎</button>
-          <button type="button" class="deck-tab ${initialTab === "products" ? "active" : ""}" data-deck-tab="products">03 · 3D/2D 预演 × 辅助质检 × MCP 产品</button>
-          <button type="button" class="deck-tab ${initialTab === "context" ? "active" : ""}" data-deck-tab="context">04 · 上下文防膨胀 × 三层记忆（量化）</button>
-          <button type="button" class="deck-tab ${initialTab === "evolution" ? "active" : ""}" data-deck-tab="evolution">05 · V1 → V4.0 演进史</button>
+          <button type="button" class="deck-tab ${initialTab === "graph" ? "active" : ""}" data-deck-tab="graph">01 · 8-AGENT 拓扑与模拟器</button>
+          <button type="button" class="deck-tab ${initialTab === "philosophy" ? "active" : ""}" data-deck-tab="philosophy">02 · 8-AGENT 档案 × 三轨引擎</button>
+          <button type="button" class="deck-tab ${initialTab === "products" ? "active" : ""}" data-deck-tab="products">03 · 审片台 V6 × 2D/3D × MCP</button>
+          <button type="button" class="deck-tab ${initialTab === "context" ? "active" : ""}" data-deck-tab="context">04 · 反膨胀 × 三层记忆(量化)</button>
+          <button type="button" class="deck-tab ${initialTab === "evolution" ? "active" : ""}" data-deck-tab="evolution">05 · V1 → V4.1 演进史</button>
         </div>
 
-        <!-- TAB 01: Interactive 10-Node SVG Pipeline -->
+        <!-- TAB 01: Interactive 10-Node SVG Pipeline + Relay Simulator -->
         <div class="deck-pane ${initialTab === "graph" ? "active" : ""}" data-deck-pane="graph">
           <div class="agent-viz-toolbar">
             <div>
-              <div class="mono" style="color:var(--terracotta-hi);margin-bottom:4px;">LIVE TOPOLOGY · 8 SUBAGENTS × 24 SKILLS × L0–L3 COMPUTE TIERING</div>
-              <div style="font-size:13px;color:var(--ink-dark-2);">点击任意节点查看隔离上下文边界、结构化 JSON 交接契约（ZXX-Artifact-Handoff/v2.5）与校验脚本</div>
+              <div class="mono" style="color:var(--terracotta-hi);margin-bottom:4px;">LIVE TOPOLOGY · 8 ISOLATED SUBAGENTS × 24 SKILLS × L0–L3 TIERING</div>
+              <div style="font-size:13px;color:var(--ink-dark-2);">点击拓扑节点检视「角色禁区 / 消灭的失控痛点 / 字节硬限 / 四态终止码」，或在下方单步推演正常流与异常返修闭环</div>
             </div>
             <div class="agent-viz-filters" role="tablist" aria-label="工作流视图筛选">
               ${Object.entries(PRESETS).map(([k, p]) => `
@@ -433,6 +576,7 @@
               `).join("")}
             </div>
           </div>
+
           <div class="agent-viz-body">
             <div class="agent-viz-canvas-pane">
               <svg class="agent-viz-svg" viewBox="0 0 1002 456" role="img" aria-label="赵小惜 8-Agent 与 24-Skill 协同架构图">
@@ -445,16 +589,16 @@
                   </marker>
                 </defs>
                 <rect class="viz-lane-bg" x="10" y="10" width="982" height="104"/>
-                <text class="viz-lane-label" x="20" y="106">STAGE 0–3 · 前置审计 / 排程 / 实图守门 / DP 视觉与 3D 预演 / 三轨平级直写</text>
+                <text class="viz-lane-label" x="20" y="106">STAGE 0–3 · 剧本冻结 / A00 波次调度 / A03 实图硬门禁 / DP 风格与 2D·3D 预演 / A04 三轨单轮直写</text>
 
                 <rect class="viz-lane-bg" x="10" y="126" width="982" height="104"/>
-                <text class="viz-lane-label" x="20" y="222">STAGE 4 &amp; L3 · 写审物理隔离独立盲审 (A05) × 5% 疑难调度专项会诊 (EXPERT)</text>
+                <text class="viz-lane-label" x="20" y="222">STAGE 4 &amp; L3 · 写审物理隔离独立盲审 (A05 · One-Pass 外科补丁) × 5% 疑难调度专项会诊 (EXPERT)</text>
 
                 <rect class="viz-lane-bg" x="10" y="242" width="982" height="104"/>
-                <text class="viz-lane-label" x="20" y="338">STAGE 5–6 · CDP 并发锁幂等批投 (A07) → 4 桶成本分诊快剪与达芬奇多轨桥 (FASTCUT)</text>
+                <text class="viz-lane-label" x="20" y="338">STAGE 5–6 · CDP 心跳锁幂等批投 (A07 · 1080p 归档) → ZXX 审片台 V6 × 独立快剪与达芬奇多轨 (FASTCUT)</text>
 
                 <rect class="viz-lane-bg" x="10" y="358" width="982" height="90"/>
-                <text class="viz-lane-label" x="20" y="440">L0 DETERMINISTIC LAYER · 130 零 TOKEN 脚本 / 41 测试集 / <=4.5KB 胶囊编译器 / 17 MCP 工具</text>
+                <text class="viz-lane-label" x="20" y="440">L0 DETERMINISTIC LAYER · 130 零 TOKEN 脚本 / 41 测试集 / <=4.5KB 胶囊编译器 / 23 MCP 工具</text>
 
                 <g data-edges>
                   ${EDGES.map(e => `
@@ -473,74 +617,69 @@
                   `).join("")}
                 </g>
               </svg>
+
+              <!-- Interactive Episode Relay & Targeted Return Simulator -->
+              <div class="relay-sim-box">
+                <div class="relay-sim-head">
+                  <div>
+                    <div class="mono" style="color:var(--terracotta-hi);margin-bottom:3px;">EPISODE RELAY &amp; TARGETED RETURN SIMULATOR · 单集接力与异常闭环推演</div>
+                    <div style="font-size:12.5px;color:var(--ink-dark-2);" data-relay-subtitle></div>
+                  </div>
+                  <div class="agent-viz-filters">
+                    <button type="button" class="viz-filter-btn active" data-relay-mode="golden">模式 A · EP14 黄金流 (8 步)</button>
+                    <button type="button" class="viz-filter-btn" data-relay-mode="exception">模式 B · 异常拦截与外科返修 (6 步)</button>
+                    <button type="button" class="viz-filter-btn" data-relay-play style="border-color:var(--terracotta-hi);color:var(--paper);">▶ 自动推演</button>
+                  </div>
+                </div>
+                <div class="relay-steps-row" data-relay-steps></div>
+                <div class="relay-detail-bar" data-relay-detail></div>
+              </div>
             </div>
             <aside class="agent-viz-inspector" data-inspector aria-live="polite"></aside>
           </div>
         </div>
 
-        <!-- TAB 02: Agent x Skill Philosophy, Separation Matrix, 3-Track Engine & 24 Skills -->
+        <!-- TAB 02: Deep 8-Agent Engineering Dossiers + 6 Laws + 3-Track Engine + 24 Skills -->
         <div class="deck-pane ${initialTab === "philosophy" ? "active" : ""}" data-deck-pane="philosophy">
           <div class="deck-section-pad">
-            <div class="mono" style="color:var(--terracotta-hi);margin-bottom:6px;">DESIGN PHILOSOPHY · 为什么拆成 SKILL × AGENT 两层，而不是堆砌巨型 PROMPT？</div>
-            <h3 class="serif-zh" style="font-size:24px;color:var(--paper);margin-bottom:18px;">把影视导演的隐性判断，工程化为可编排、低漂移、可验证的确定性系统</h3>
-
-            <div class="phil-grid">
-              <article class="phil-card">
-                <div class="phil-top"><span class="mono" style="color:var(--terracotta-hi);">01 / DETERMINISTIC GUARDRAILS</span><span class="phil-chip">0-Token 硬门禁</span></div>
-                <h4>能用确定性代码校验的，绝不交给 LLM 祈祷</h4>
-                <p>把格式、原声冻结、时码连续、红眼/发光眼禁用词、180° 轴线几何与 SHA-256 查重全部下沉至 130 个本地脚本，让大模型推理预算 100% 聚焦视听美学与表演呼吸。</p>
-              </article>
-              <article class="phil-card">
-                <div class="phil-top"><span class="mono" style="color:var(--terracotta-hi);">02 / DECOUPLED LAYERS</span><span class="phil-chip">24 Skills × 8 Agents</span></div>
-                <h4>Skill 定义能力资产，Agent 承载隔离上下文</h4>
-                <p>Skill 是无状态、可单测、跨轨复用的领域能力包（规范 + 脚本 + 切片参考）；Agent 是带独立窗口与工具白名单的运行时执行体，双方经结构化 JSON/Artifact 契约握手。</p>
-              </article>
-              <article class="phil-card">
-                <div class="phil-top"><span class="mono" style="color:var(--terracotta-hi);">03 / ANTI-DRIFT SURVIVAL</span><span class="phil-chip"><=4.5KB 胶囊硬控</span></div>
-                <h4>反上下文膨胀不是省钱技巧，而是抗漂移生命线</h4>
-                <p>通过物理双文档分离、UTF-8 专题切片、写审物理隔离与离线 Dreaming 记忆维护，杜绝长剧连写时历史废话稀释注意力，让第 12 集保持第 1 集的锐度。</p>
-              </article>
-              <article class="phil-card">
-                <div class="phil-top"><span class="mono" style="color:var(--terracotta-hi);">04 / FINOPS COST LADDER</span><span class="phil-chip">4 级成本阶梯</span></div>
-                <h4>面向真实商业 ROI 的成本阶梯产品观</h4>
-                <p>收费平台强制 Draft-First（默认 dry_run）与三账复合哈希防重；审片先走「0 元剪辑救 / 30s 核实」再走「底图修 / 5s 局部补拍」，把每一分算力花在刀刃上。</p>
-              </article>
+            <div class="subdeck-head" style="margin-top:0;">
+              <div>
+                <div class="mono" style="color:var(--terracotta-hi);margin-bottom:4px;">8 ISOLATED SUBAGENTS · 现役 8 大子代理完整工程档案（源自真实生产规范）</div>
+                <h3 class="serif-zh" style="font-size:24px;color:var(--paper);">每个 Agent 都有不可逾越的职责禁区、字节上限、专属门禁与四态终止契约</h3>
+              </div>
+              <div class="agent-viz-filters" role="tablist" aria-label="按职能筛选 8 大 Agent">
+                <button type="button" class="viz-filter-btn active" data-ag-filter="all">全部 8 代理</button>
+                <button type="button" class="viz-filter-btn" data-ag-filter="orch">排程与守门 (A00/A03)</button>
+                <button type="button" class="viz-filter-btn" data-ag-filter="creative">审美与创作 (DP/A04)</button>
+                <button type="button" class="viz-filter-btn" data-ag-filter="qa">盲审与会诊 (A05/Expert)</button>
+                <button type="button" class="viz-filter-btn" data-ag-filter="delivery">批投与审片快剪 (A07/Fastcut)</button>
+              </div>
             </div>
 
-            <!-- Skill vs Agent Matrix -->
-            <div class="matrix-box">
-              <div class="matrix-row matrix-row--head mono">
-                <div>架构维度</div>
-                <div>SKILL（静态领域能力包）</div>
-                <div>AGENT（隔离上下文执行体）</div>
+            <div class="agent-dossier-grid" data-dossier-grid></div>
+
+            <!-- 6 Multi-Agent Engineering Laws -->
+            <div class="subdeck-head" style="margin-top:28px;">
+              <div>
+                <div class="mono" style="color:var(--terracotta-hi);">WHY 8 ISOLATED AGENTS INSTEAD OF 1 GIANT PROMPT · 六大防失控工程铁律</div>
+                <h4 class="serif-zh" style="font-size:19px;color:var(--paper);margin-top:4px;">把电影工业的“分岗制衡与场记交接”，编译为防幻觉、防竞态、防误扣费的多代理协议</h4>
               </div>
-              <div class="matrix-row">
-                <div class="mono" style="color:var(--terracotta-hi);">核心定位</div>
-                <div>声明式 SOP + 确定性 scripts/ + UTF-8 切片 references/ + tests/</div>
-                <div>独立上下文窗口 + 最小权限工具集 + 动态挂载所需 Skill</div>
-              </div>
-              <div class="matrix-row">
-                <div class="mono" style="color:var(--terracotta-hi);">生命周期</div>
-                <div>无状态、版本化、跨轨道共享（3 条导演轨共用同一实图门禁与词表）</div>
-                <div>按任务波次拉起与销毁（单段主对话直做；>4 集每波 3–4 集并发）</div>
-              </div>
-              <div class="matrix-row">
-                <div class="mono" style="color:var(--terracotta-hi);">质量保障</div>
-                <div>41 份自动化回归单测 + 0-Token CLI 校验器 + Harness² 沙盒盲测</div>
-                <div>写审物理隔离（A04 写稿绝不自审，A05 冷启动盲审 + 外科微修）</div>
-              </div>
-              <div class="matrix-row">
-                <div class="mono" style="color:var(--terracotta-hi);">上下文控制</div>
-                <div>按需读取专题切片（--max-bytes 4096），严禁启动全量灌入</div>
-                <div>只接收编译好的 <=4.5KB 集段胶囊 + 1 秒 0-Token 经验 Top-5</div>
-              </div>
+            </div>
+            <div class="laws-grid">
+              ${AGENT_LAWS.map(l => `
+                <article class="law-card">
+                  <div class="mono" style="color:var(--terracotta-hi);margin-bottom:4px;">${l.no}</div>
+                  <h5>${l.title}</h5>
+                  <p>${l.desc}</p>
+                </article>
+              `).join("")}
             </div>
 
             <!-- Interactive 3-Track Switcher -->
-            <div class="subdeck-head">
+            <div class="subdeck-head" style="margin-top:28px;">
               <div>
                 <div class="mono" style="color:var(--terracotta-hi);">THREE-TRACK DIRECTOR ENGINE · 全剧锁一轨 · 三轨平级自由调用</div>
-                <h4 class="serif-zh" style="font-size:19px;color:var(--paper);margin-top:4px;">同一套资产门禁、预演与独立质检底座，按题材灵活选择导演协议</h4>
+                <h4 class="serif-zh" style="font-size:19px;color:var(--paper);margin-top:4px;">同一套资产门禁、2D/3D 预演与独立质检底座，按题材灵活选择导演协议</h4>
               </div>
               <div class="agent-viz-filters" role="tablist" aria-label="切换三轨导演引擎">
                 <button type="button" class="viz-filter-btn active" data-track-btn="oc">轨 A · 七栏主力 OC</button>
@@ -558,51 +697,94 @@
               </div>
               <div class="agent-viz-filters" role="tablist" aria-label="筛选 Skill 模块">
                 <button type="button" class="viz-filter-btn active" data-skill-cat="all">全部模块 (24)</button>
-                <button type="button" class="viz-filter-btn" data-skill-cat="previs">资产与 3D/2D 预演</button>
+                <button type="button" class="viz-filter-btn" data-skill-cat="previs">资产与 2D/3D 预演</button>
                 <button type="button" class="viz-filter-btn" data-skill-cat="director">三轨导演引擎</button>
                 <button type="button" class="viz-filter-btn" data-skill-cat="qa">质检与 Harness² 记忆</button>
-                <button type="button" class="viz-filter-btn" data-skill-cat="post">批投快剪与达芬奇</button>
+                <button type="button" class="viz-filter-btn" data-skill-cat="post">批投审片与达芬奇</button>
               </div>
             </div>
             <div class="skill-chip-grid" data-skill-grid></div>
           </div>
         </div>
 
-        <!-- TAB 03: Plugin Products (3D Previs, 2D Floorplan, QA 4-Bucket Triage, MCP Studio) -->
+        <!-- TAB 03: Flagship Self-Built Products (Review Station V6 + 2D Blocking + 3D Previs + 4-Bucket QA + MCP) -->
         <div class="deck-pane ${initialTab === "products" ? "active" : ""}" data-deck-pane="products">
           <div class="deck-section-pad">
-            <div class="prod-tabs" role="tablist" aria-label="切换自研插件产品">
-              <button type="button" class="prod-tab active" data-prod-tab="previs3d">
-                <span class="mono">PRODUCT 01</span>
-                <strong>离线 3D 光学预演器</strong>
-                <span>~30 Token 注册 · 可在线交互</span>
+            <div class="prod-tabs prod-tabs--5" role="tablist" aria-label="切换自研工程产品">
+              <button type="button" class="prod-tab active" data-prod-tab="review">
+                <span class="mono">PRODUCT 01 · NEW</span>
+                <strong>ZXX 审片台 V6（实时批注）</strong>
+                <span>视频×剧本×提示词×资产→AI返修</span>
               </button>
               <button type="button" class="prod-tab" data-prod-tab="previs2d">
-                <span class="mono">PRODUCT 02</span>
-                <strong>2D 俯视站位与轴线反推</strong>
-                <span>0-Token 视锥几何 · 180° 硬检</span>
+                <span class="mono">PRODUCT 02 · LIVE</span>
+                <strong>交互式 2D 导演站位板 V2.0</strong>
+                <span>可拖拽物理视锥 · 180° 轴线校验</span>
+              </button>
+              <button type="button" class="prod-tab" data-prod-tab="previs3d">
+                <span class="mono">PRODUCT 03 · 3D</span>
+                <strong>离线 3D 光学预演器 V2.0</strong>
+                <span>~30 Token · 《一生相隔》19 段</span>
               </button>
               <button type="button" class="prod-tab" data-prod-tab="qa">
-                <span class="mono">PRODUCT 03</span>
+                <span class="mono">PRODUCT 04 · QA</span>
                 <strong>辅助质检与 4 桶分诊台</strong>
                 <span>200ms 机检 · 0 元剪辑优先救</span>
               </button>
               <button type="button" class="prod-tab" data-prod-tab="mcp">
-                <span class="mono">PRODUCT 04</span>
-                <strong>Drama Studio × 17 MCP 工具</strong>
-                <span>19 服务 · Draft-First · 达芬奇桥</span>
+                <span class="mono">PRODUCT 05 · MCP</span>
+                <strong>Drama Studio × 23 MCP 工具</strong>
+                <span>19 服务 · 6 审片 MCP · 达芬奇桥</span>
               </button>
             </div>
 
-            <!-- Product 01: 3D Previs -->
-            <div class="prod-pane active" data-prod-pane="previs3d">
+            <!-- Product 01: Live Interactive ZXX Review Station V6 -->
+            <div class="prod-pane active" data-prod-pane="review">
+              <div class="live-embed-head">
+                <div>
+                  <div class="mono" style="color:var(--terracotta-hi);margin-bottom:4px;">ZXX 审片台 V6 · STUDIO_SERVER.PY (33 APIS) × ZXX_STUDIO_MCP (6 TOOLS)</div>
+                  <h3 class="serif-zh" style="font-size:22px;color:var(--paper);">边看 1080p 成片，边同步对照剧本、七栏提示词与手搓资产图，实时画框批注直发 AI 外科返修</h3>
+                </div>
+                <button type="button" class="btn-paper" style="padding:9px 16px;font-size:11.5px;white-space:nowrap;" data-open-previs="assets/lab/zxx_review_studio_demo.html" data-previs-title="ZXX 审片台 V6 · 《我的乞丐丈夫》EP14 实时批注与 AI 定点返修工作台">⛶ 全屏剧场模式打开审片台</button>
+              </div>
+              <div class="live-embed-shell">
+                <iframe src="assets/lab/zxx_review_studio_demo.html" title="ZXX 审片台 V6 交互演示" loading="lazy" class="live-embed-iframe live-embed-iframe--review"></iframe>
+              </div>
+              <div class="prod-kpi-row" style="margin-top:14px;">
+                <div><strong>四联实时同步</strong><span>播放自动高亮当前镜号、冻结台词与出镜手搓资产图</span></div>
+                <div><strong>ROI 红框 + Cue Pin</strong><span>暂停画框记录归一化坐标，回车钉入时间轴并自动路由 4 桶</span></div>
+                <div><strong>Targeted Return 工单</strong><span>一键封装 scope/preserve/prev_adopted_frame，Draft-First 零扣费</span></div>
+              </div>
+            </div>
+
+            <!-- Product 02: Live Interactive 2D Blocking Board V2.0 -->
+            <div class="prod-pane" data-prod-pane="previs2d">
+              <div class="live-embed-head">
+                <div>
+                  <div class="mono" style="color:var(--terracotta-hi);margin-bottom:4px;">ZXX 导演交互式 2D 站位板 V2.0 · 建筑暗房制图台（预载 EP14 / EP12 / EP15 真实 6 场）</div>
+                  <h3 class="serif-zh" style="font-size:22px;color:var(--paper);">拖拽角色与机位，实时重算 ARRI 物理视锥、180° 轴线校验与机位反推锚点卡</h3>
+                </div>
+                <button type="button" class="btn-paper" style="padding:9px 16px;font-size:11.5px;white-space:nowrap;" data-open-previs="assets/lab/beggar_2d_blocking_board.html" data-previs-title="ZXX 导演交互式 2D 站位板 V2.0 · 《我的乞丐丈夫》EP14/EP12/EP15 实战站位">⛶ 全屏打开 2D 站位板</button>
+              </div>
+              <div class="live-embed-shell">
+                <iframe src="assets/lab/beggar_2d_blocking_board.html" title="ZXX 导演交互式 2D 站位板 V2.0" loading="lazy" class="live-embed-iframe live-embed-iframe--2d"></iframe>
+              </div>
+              <div class="prod-kpi-row" style="margin-top:14px;">
+                <div><strong>5 款电影机传感器</strong><span>ALEXA 35 / Mini LF / VENICE 2 / V-RAPTOR 物理重算 HFOV</span></div>
+                <div><strong>180° 轴线即时红警</strong><span>将任意机位拖过双人主轴即刻标红预警，拉回安全半区 PASS</span></div>
+                <div><strong>直出 *_anchor.md</strong><span>自动反推画左→画右站位顺序、米数与位移秒数安全窗直喂 A04</span></div>
+              </div>
+            </div>
+
+            <!-- Product 03: 3D Previs -->
+            <div class="prod-pane" data-prod-pane="previs3d">
               <div class="prod-split">
                 <div class="prod-media-box">
                   <img src="assets/visual-studies/previs-3d-studio-ui.jpg" alt="ZXX 离线 3D 光学预演工作台界面" class="prod-img" data-lightbox-img="assets/visual-studies/previs-3d-studio-ui.jpg" data-lightbox-title="ZXX 3D PREVIS STUDIO · 685KB 零依赖离线单文件工作台">
                   <div class="prod-media-bar">
                     <span class="mono" style="color:var(--stone);">THREE.JS SINGLE-FILE · 685KB · ZERO EXTERNAL NETWORK</span>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                      <button type="button" class="btn-paper" style="padding:8px 14px;font-size:11px;" data-open-previs="assets/lab/lifetime_apart_3d_previs.html" data-previs-title="《一生相隔》EP07–EP10 全 19 段真实 3D 导演站位与光学预演">⚡ 启动《一生相隔》EP07–10 真实 3D 预演</button>
+                      <button type="button" class="btn-paper" style="padding:8px 14px;font-size:11px;" data-open-previs="assets/lab/lifetime_apart_3d_previs.html" data-previs-title="《一生相隔》EP07–EP10 全 19 段真实 3D 导演站位与光学预演">⚡ 启动《一生相隔》19 段真实 3D 预演</button>
                       <button type="button" class="btn-ghost-dark" style="padding:8px 14px;font-size:11px;" data-open-previs="assets/lab/previs_3d_public.html" data-previs-title="ZXX 3D PREVIS LITE · 通用导演 3D 光学预演工作台">⚡ 启动通用 3D 工作台</button>
                     </div>
                   </div>
@@ -617,56 +799,26 @@
                     <div><strong>19 段</strong><span>《一生相隔》全量实测</span></div>
                   </div>
                   <ul class="scrolly-step-list">
-                    <li><strong>实战拦截穿帮案例</strong>：《一生相隔》EP07 桌戏经 3D 预演机算测出桌宽 1.25m、双人相距 1.50m，精准提前要求 50mm 双人抚头镜显式上身前倾，消灭 AI 畸形拉臂。</li>
+                    <li><strong>实战拦截穿帮案例</strong>：《一生相隔》EP07 桌戏经 3D 预演测出桌宽 1.25m、双人相距 1.50m，精准提前要求 50mm 双人抚头镜显式上身前倾，消灭 AI 畸形拉臂。</li>
                     <li><strong>双向闭环零污染</strong>：仅做导演内部空间决策，严禁将白模词写入正式提示词；手调完点「复制 JSON」即可定点同步回七栏文本。</li>
                   </ul>
                 </div>
               </div>
             </div>
 
-            <!-- Product 02: 2D Floorplan -->
-            <div class="prod-pane" data-prod-pane="previs2d">
-              <div class="prod-split">
-                <div class="prod-media-box">
-                  <div class="floorplan-switcher">
-                    <button type="button" class="viz-filter-btn active" data-fp-img="assets/visual-studies/previs-2d-beggar-ep12.jpg" data-fp-cap="《我的乞丐丈夫》EP12-S01 海底正殿石阶 2D 站位与 180° 轴线反推图（点击放大）">实案 01 · 《我的乞丐丈夫》EP12 海底打戏</button>
-                    <button type="button" class="viz-filter-btn" data-fp-img="assets/visual-studies/previs-2d-ep15-blocking.jpg" data-fp-cap="《真假千金》EP15 会议室对峙 2D 俯视站位与 9:16 光学视锥图（点击放大）">实案 02 · EP15 会议室多机位对峙</button>
-                  </div>
-                  <img src="assets/visual-studies/previs-2d-beggar-ep12.jpg" alt="2D 俯视站位与 180° 轴线反推图" class="prod-img prod-img--light" data-fp-target data-lightbox-img="assets/visual-studies/previs-2d-beggar-ep12.jpg" data-lightbox-title="《我的乞丐丈夫》EP12-S01 海底正殿石阶 2D 站位与 180° 轴线反推图">
-                  <div class="prod-media-bar">
-                    <span class="mono" style="color:var(--stone);" data-fp-label>《我的乞丐丈夫》EP12-S01 海底正殿石阶 2D 站位与 180° 轴线反推图（点击放大）</span>
-                  </div>
-                </div>
-                <div class="prod-copy">
-                  <div class="mono" style="color:var(--terracotta-hi);margin-bottom:6px;">MAKE_FLOORPLAN.PY · 0-TOKEN 2D 几何反推引擎</div>
-                  <h3 class="serif-zh">用数学视锥自动算出每个机位的“画左、画右与身后地标”</h3>
-                  <p>AI 导演写正反打最常犯的错不是文采差，而是“切反打时左右写反、人物身后背景地标倒置、位移距离塞不进 1.5 秒”。<code>make_floorplan.py</code> 读取空间坐标与机位朝向，0-Token 自动绘制 2D 俯视视锥图并输出文字锚点卡（<code>*_anchor.md</code>）直喂 A04 导演与 A05 质检。</p>
-                  <div class="prod-kpi-row">
-                    <div><strong>0 Token</strong><span>本地几何与视锥生成</span></div>
-                    <div><strong>100%</strong><span>180° 轴线机算拦截</span></div>
-                    <div><strong>23 张</strong><span>《我的乞丐丈夫》全绿</span></div>
-                  </div>
-                  <ul class="scrolly-step-list">
-                    <li><strong>直接输出分镜真值</strong>：自动计算 <code>Cam1..Cam5</code> 的 <code>左→右</code> 站位顺序、人物朝向与身后实景地标，避免靠人脑空间想象出错。</li>
-                    <li><strong>位移秒数物理预算</strong>：自动核算每步走位/游弋距离所需最低秒数（如《我的乞丐丈夫》EP15-S05 6.2m 破门疾掠精准预算 <code>3.80s ≥ 2.2s</code>）。</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Product 03: QA & 4-Bucket Triage -->
+            <!-- Product 04: QA & 4-Bucket Triage -->
             <div class="prod-pane" data-prod-pane="qa">
               <div class="triage-layout">
                 <div>
                   <div class="mono" style="color:var(--terracotta-hi);margin-bottom:6px;">03 独立质检 V4.9 × ZXX-CLIP-FRAME-TRIAGE × ZXX-T2V-REVIEW</div>
                   <h3 class="serif-zh" style="font-size:22px;color:var(--paper);margin-bottom:10px;">写前机检 + 独立盲审 + 审片四桶成本分诊闭环</h3>
                   <p style="font-size:13.5px;line-height:1.78;color:var(--ink-dark-2);margin-bottom:18px;">
-                    <strong>产前</strong>由 <code>qa_check.py V3.9</code> 200ms 拦截硬伤 + A05 独立盲审执行 4 条 <code>&lt;85</code> 硬封顶与 85–89.9 单次外科微修直放；<strong>产后</strong>由 FFmpeg 0-Token 自动拼合 <code>&lt;=2–3</code> 张联系表，结合 T2V 审片精确时码把每条反馈归入 4 级成本桶（点击右侧按钮体验真实分诊处方）：
+                    <strong>产前</strong>由 <code>qa_check.py V3.9</code> 200ms 拦截硬伤 + A05 独立盲审执行 9 类 <code>&lt;85</code> 硬封顶与 85–89.9 单次外科微修直放；<strong>产后</strong>由 FFmpeg 0-Token 自动拼合联系表，结合审片台精准时码把每条反馈归入 4 级成本桶：
                   </p>
                   <div class="qa-gate-pills">
                     <div class="qa-pill"><strong>200ms</strong><span>qa_check 0-Token 校验</span></div>
-                    <div class="qa-pill"><strong>4 条 &lt;85</strong><span>V4.9 不可妥协硬封顶</span></div>
-                    <div class="qa-pill"><strong>96.22 / 96.31</strong><span>最新双剧实测均分</span></div>
+                    <div class="qa-pill"><strong>9 类 &lt;85</strong><span>V4.9 实片不可妥协封顶</span></div>
+                    <div class="qa-pill"><strong>98.5 / 99.5</strong><span>EP14 &amp; EP15 实测峰值</span></div>
                     <div class="qa-pill"><strong>0 元优先</strong><span>四桶成本分诊阶梯</span></div>
                   </div>
                 </div>
@@ -675,31 +827,31 @@
                     <button type="button" class="triage-btn active" data-triage-key="fast"><strong>桶 01</strong><span>0 元剪辑救</span></button>
                     <button type="button" class="triage-btn" data-triage-key="verify"><strong>桶 02</strong><span>30s 核实沟通</span></button>
                     <button type="button" class="triage-btn" data-triage-key="asset"><strong>桶 03</strong><span>静态底图修</span></button>
-                    <button type="button" class="triage-btn" data-triage-key="video"><strong>桶 04</strong><span>5s 局部补拍</span></button>
+                    <button type="button" class="triage-btn" data-triage-key="video"><strong>桶 04</strong><span>局部外科返修</span></button>
                   </div>
                   <div class="triage-card" data-triage-detail></div>
                 </div>
               </div>
             </div>
 
-            <!-- Product 04: MCP & Resolve Bridge -->
+            <!-- Product 05: MCP & Resolve Bridge -->
             <div class="prod-pane" data-prod-pane="mcp">
               <div class="mcp-grid">
                 <div class="mcp-summary">
-                  <div class="mono" style="color:var(--terracotta-hi);margin-bottom:6px;">ZXX DRAMA STUDIO × JSON-RPC 2.0 MCP × DAVINCI RESOLVE BRIDGE</div>
-                  <h3 class="serif-zh" style="font-size:22px;color:var(--paper);margin-bottom:10px;">19 项 FastAPI 服务 + 17 个标准 MCP 工具 + 达芬奇自动建轨</h3>
-                  <p style="font-size:13.5px;line-height:1.8;color:var(--ink-dark-2);margin-bottom:16px;">自研本地全栈制片工作台通过标准 stdio MCP 协议与 IDE Agent 双向打通：所有外部收费平台操作在协议层默认强制 <code>dry_run=true</code>（Draft-First），并通过 <code>fcntl.flock</code> 并发锁与 <code>composite_dedup_sha256</code> 三账查重根除重复扣费；后期一键生成达芬奇多轨工程（V1 画面 / A1 原声 / A2 词级闪避 BGM / A3 SFX）。</p>
+                  <div class="mono" style="color:var(--terracotta-hi);margin-bottom:6px;">ZXX DRAMA STUDIO × ZXX 审片台 MCP × DAVINCI RESOLVE BRIDGE</div>
+                  <h3 class="serif-zh" style="font-size:22px;color:var(--paper);margin-bottom:10px;">19 项 FastAPI 服务 + 23 个标准 MCP 工具（17 制片 + 6 审片）+ 达芬奇多轨桥</h3>
+                  <p style="font-size:13.5px;line-height:1.8;color:var(--ink-dark-2);margin-bottom:16px;">纯标准库 JSON-RPC 2.0 stdio MCP 协议双向打通 Antigravity / Codex 与本地审片台、制片台：写操作自带 30 步 Undo/Redo 与实时 SSE 同步，所有外部收费操作强制 <code>dry_run=true</code>（Draft-First），后期直出达芬奇多轨工程。</p>
                   <div class="prod-kpi-row">
                     <div><strong>19</strong><span>FastAPI 领域服务</span></div>
-                    <div><strong>17</strong><span>JSON-RPC MCP 工具</span></div>
-                    <div><strong>12 路</strong><span>1080p Range 并发归档</span></div>
+                    <div><strong>17 + 6</strong><span>制片 + 审片台 MCP</span></div>
+                    <div><strong>30 步</strong><span>时间线原子 Undo/Redo</span></div>
                   </div>
                 </div>
                 <div class="mcp-list">
-                  <div class="mcp-item"><span class="mono mcp-tag">READ_ONLY</span><code>zxx_get_studio_status / zxx_list_projects / zxx_review_segment</code><p>实时探测工作台、19 项服务状态、0-Token 规则评分与 A05 盲审结论。</p></div>
-                  <div class="mcp-item"><span class="mono mcp-tag">LOCAL_WRITE</span><code>zxx_ingest_script_and_assets / zxx_generate_segment_prompt / zxx_apply_review_suggestions</code><p>结构化摄取实图与剧本、编译 <=4.5KB 集段提示词并应用最小 Diff 润色。</p></div>
-                  <div class="mcp-item"><span class="mono mcp-tag mcp-tag--warn">DRAFT_FIRST</span><code>zxx_run_skill_automation (dry_run=true) + cdp_batch_submit.mjs</code><p>收费平台强制默认干跑预览 + 三账复合 SHA-256 防重，未获明确授权零扣费。</p></div>
-                  <div class="mcp-item"><span class="mono mcp-tag">RESOLVE LUA</span><code>resolve_timeline_bridge.lua + FCPXML 1.8 / EDL / OTIO</code><p>自动建 9:16 24fps 时间线、挂接 1080p 成片、-16 LUFS 对白与 -24dB 词级闪避 BGM。</p></div>
+                  <div class="mcp-item"><span class="mono mcp-tag">REVIEW MCP · 6</span><code>studio_get_state / studio_get_clip_context / studio_apply_ops / studio_undo / studio_fast_preview / studio_escalate_handoff</code><p>审片台直连 Agent：读取 ±10s Whisper 词级台词、原子批事务改剪辑单、±2.5s 切点秒渲与 Draft-First 返修工单派发。</p></div>
+                  <div class="mcp-item"><span class="mono mcp-tag">STUDIO MCP · 17</span><code>zxx_ingest_script_and_assets / zxx_generate_segment_prompt / zxx_review_segment</code><p>结构化摄取实图与剧本、编译 <=4.5KB 集段提示词并执行 0-Token 规则评分与 A05 盲审。</p></div>
+                  <div class="mcp-item"><span class="mono mcp-tag mcp-tag--warn">DRAFT_FIRST</span><code>zxx_run_skill_automation (dry_run=true) + cdp_batch_submit.mjs</code><p>收费平台强制默认干跑预览 + 三账复合 SHA-256 防重 + 【视频1】人工确认门禁。</p></div>
+                  <div class="mcp-item"><span class="mono mcp-tag">RESOLVE LUA</span><code>resolve_timeline_bridge.lua + FCPXML 1.8 / EDL / OTIO / SRT</code><p>自动建 9:16 24fps 时间线、挂接 1080p 成片、-16 LUFS 对白与 6–8dB 词级闪避 BGM。</p></div>
                 </div>
               </div>
             </div>
@@ -723,13 +875,13 @@
                 <div class="ce-head"><span class="mono">CE-02 · UTF-8 切片</span><strong class="ce-big">-78%</strong></div>
                 <h4>知识与案例检索体积压缩</h4>
                 <div class="ce-bar"><div class="ce-bar-fill" style="width:78%"></div></div>
-                <p>严禁整篇灌入 08 电影学与 42+ 部案例库：统一走 <code>--max-bytes 4096</code> UTF-8 安全边界切片与 <code>&lt;=300 B</code> 案例胶囊摘要。</p>
+                <p>严禁整篇灌入 08 电影学与 42+ 部案例库：统一走 <code>--max-bytes 2400/4096</code> UTF-8 安全边界切片与 <code>&lt;=300 B</code> 案例胶囊摘要。</p>
               </article>
               <article class="ce-card">
-                <div class="ce-head"><span class="mono">CE-03 · 胶囊硬控</span><strong class="ce-big">53KB→4.5KB</strong></div>
+                <div class="ce-head"><span class="mono">CE-03 · 胶囊硬控</span><strong class="ce-big">53KB→3.7KB</strong></div>
                 <h4>单集胶囊硬控 + 双文档分离</h4>
-                <div class="ce-bar"><div class="ce-bar-fill" style="width:91%"></div></div>
-                <p><code>context_compiler.py</code> 强制 <strong>Director Pack &lt;= 4,608 B</strong>、<strong>QC Pack &lt;= 2,560 B</strong>（常规常驻降 <strong>72%</strong>、峰值降 <strong>91%</strong>），纯净正文与工作稿物理分离。</p>
+                <div class="ce-bar"><div class="ce-bar-fill" style="width:93%"></div></div>
+                <p><code>context_compiler.py</code> 强制 <strong>Director Pack &lt;= 4,608 B</strong>（EP14 实测仅 3,762 B）、<strong>QC Pack &lt;= 2,560 B</strong>（EP14 实测 1,849 B），峰值压缩 <strong>93%</strong>。</p>
               </article>
               <article class="ce-card">
                 <div class="ce-head"><span class="mono">CE-04 · 写审隔离</span><strong class="ce-big">-67%</strong></div>
@@ -739,14 +891,13 @@
               </article>
             </div>
 
-            <!-- Interactive 3-Layer Context Memory Visualizer -->
             <div class="subdeck-head" style="margin-top:28px;">
               <div>
                 <div class="mono" style="color:var(--terracotta-hi);">THREE-LAYER CONTEXT MEMORY · 短期胶囊 × 活跃秒抽 × 离线 DREAMING</div>
                 <h4 class="serif-zh" style="font-size:19px;color:var(--paper);margin-top:4px;">点击切换 L1 / L2 / L3 记忆层，对照“压缩前脏历史”与“编译后高密度记忆”</h4>
               </div>
               <div class="agent-viz-filters" role="tablist" aria-label="切换三层上下文记忆">
-                <button type="button" class="viz-filter-btn active" data-mem-btn="l1">L1 · 短期胶囊 (&lt;=4.5KB)</button>
+                <button type="button" class="viz-filter-btn active" data-mem-btn="l1">L1 · 短期胶囊 (EP14 实测 3.7KB)</button>
                 <button type="button" class="viz-filter-btn" data-mem-btn="l2">L2 · 1s 0-Token 抽卡 (50条)</button>
                 <button type="button" class="viz-filter-btn" data-mem-btn="l3">L3 · 离线四步 Dreaming</button>
               </div>
@@ -755,7 +906,7 @@
           </div>
         </div>
 
-        <!-- TAB 05: System Evolution V1 -> V2 -> V4.0 -->
+        <!-- TAB 05: System Evolution V1 -> V2 -> V4.1 -->
         <div class="deck-pane ${initialTab === "evolution" ? "active" : ""}" data-deck-pane="evolution">
           <div class="evo-board">
             <div class="evo-stepper" role="tablist" aria-label="选择系统演进代际">
@@ -770,9 +921,9 @@
                 <span class="tag">86 单测 · EP01 双盲 +20.4 分 · 仍存单轨通胀</span>
               </button>
               <button type="button" class="evo-step-btn active" data-evo-ver="v4">
-                <span class="ver">最新版 · V4.0（2026.12 黄金产线）</span>
-                <span class="nm">24 Skills × 8 Agents × 3D/2D × Harness²</span>
-                <span class="tag">130 脚本 · 41 测试集 · &lt;=4.5KB 胶囊 · 96.3 分实证</span>
+                <span class="ver">最新版 · V4.1（2026.12 完整闭环）</span>
+                <span class="nm">8 隔离 Agent × ZXX 审片台 V6 × 2D/3D 预演</span>
+                <span class="tag">130 脚本 · 23 MCP 工具 · EP14 3.7KB 实证</span>
               </button>
             </div>
             <div class="evo-detail-grid" data-evo-detail></div>
@@ -780,9 +931,9 @@
         </div>
 
         <div class="agent-viz-legend">
-          <span>■ 陶土红框 = 核心引擎节点（ScriptDoctor / DP+3D / 三轨主力导演）</span>
-          <span>24 SKILLS × 8 ISOLATED SUBAGENTS × 130 ZERO-TOKEN SCRIPTS</span>
-          <span>VERIFIED ON REAL PRODUCTIONS:《一生相隔》96.22 ·《我的乞丐丈夫》96.31</span>
+          <span>■ 陶土红框 = 核心引擎节点（ScriptDoctor / DP+2D·3D / 三轨主力导演）</span>
+          <span>8 ISOLATED SUBAGENTS × 24 SKILLS × 23 MCP TOOLS × 130 ZERO-TOKEN SCRIPTS</span>
+          <span>LIVE VERIFIED:《我的乞丐丈夫》EP14 98.5 S+ · EP15 99.5 S+ ·《一生相隔》96.22</span>
         </div>
       </div>
     `;
@@ -790,13 +941,11 @@
     // 1. Main 5-Tab Switcher
     const deckTabs = Array.from(el.querySelectorAll("[data-deck-tab]"));
     const deckPanes = Array.from(el.querySelectorAll("[data-deck-pane]"));
-    deckTabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        const key = tab.dataset.deckTab;
-        deckTabs.forEach(t => t.classList.toggle("active", t.dataset.deckTab === key));
-        deckPanes.forEach(p => p.classList.toggle("active", p.dataset.deckPane === key));
-      });
-    });
+    function switchDeckTab(key) {
+      deckTabs.forEach(t => t.classList.toggle("active", t.dataset.deckTab === key));
+      deckPanes.forEach(p => p.classList.toggle("active", p.dataset.deckPane === key));
+    }
+    deckTabs.forEach(tab => tab.addEventListener("click", () => switchDeckTab(tab.dataset.deckTab)));
 
     // 2. Graph Inspector & Presets
     const inspector = el.querySelector("[data-inspector]");
@@ -822,18 +971,16 @@
           <div class="inspector-code">${n.short} · ${n.sub}</div>
           <p class="inspector-desc">${n.summary}</p>
           <div class="inspector-io">
-            <div class="inspector-row"><strong>INPUT · 上游输入</strong>${n.input}</div>
-            <div class="inspector-row"><strong>OUTPUT · 核心交付物</strong>${n.output}</div>
+            <div class="inspector-row"><strong style="color:var(--terracotta-hi);">ROLE BOUNDARY · 严格角色禁区</strong>${n.boundary}</div>
+            <div class="inspector-row"><strong>FAILURES SOLVED · 消灭的失控痛点</strong>${n.failuresSolved}</div>
+            <div class="inspector-row"><strong>INPUT → OUTPUT · 契约与产物</strong>${n.input} → ${n.output}</div>
             <div class="inspector-row"><strong>HARD GATE · 红线门禁</strong>${n.gate}</div>
+            <div class="inspector-row"><strong>4-STATE CONTRACT · 标准终止态</strong><code>${n.fourState}</code></div>
           </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
           <div>
-            <div class="mono" style="color:var(--stone);margin-bottom:5px;">JSON HANDOFF CONTRACT</div>
-            <pre class="inspector-cmd">${JSON.stringify(n.contract, null, 2)}</pre>
-          </div>
-          <div>
-            <div class="mono" style="color:var(--stone);margin-bottom:5px;">CLI / SCRIPT INTERFACE</div>
+            <div class="mono" style="color:var(--stone);margin-bottom:4px;">CLI / SCRIPT INTERFACE</div>
             <div class="inspector-cmd">$ ${n.cmd}</div>
           </div>
           <a class="link-underline" style="color:var(--paper);align-self:flex-start;" href="${n.repoUrl}" target="_blank" rel="noopener">在 GitHub 查看规范源码 ↗</a>
@@ -859,7 +1006,112 @@
     filterBtns.forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
     applyPreset(initialPreset);
 
-    // 3. Three-Track Director Switcher
+    // 2B. Episode Relay & Exception Simulator
+    const relayModeBtns = Array.from(el.querySelectorAll("[data-relay-mode]"));
+    const relayStepsBox = el.querySelector("[data-relay-steps]");
+    const relayDetailBox = el.querySelector("[data-relay-detail]");
+    const relaySub = el.querySelector("[data-relay-subtitle]");
+    const relayPlayBtn = el.querySelector("[data-relay-play]");
+    let relayMode = "golden";
+    let relayIdx = 0;
+    let relayTimer = null;
+
+    function stopRelayAuto() {
+      if (relayTimer) { clearInterval(relayTimer); relayTimer = null; }
+      if (relayPlayBtn) relayPlayBtn.textContent = "▶ 自动推演";
+    }
+
+    function renderRelayStep(idx) {
+      const sc = RELAY_SCENARIOS[relayMode];
+      relayIdx = Math.max(0, Math.min(sc.steps.length - 1, idx));
+      const st = sc.steps[relayIdx];
+      relayStepsBox.querySelectorAll(".relay-step-pill").forEach((b, i) => {
+        b.classList.toggle("active", i === relayIdx);
+        b.classList.toggle("done", i < relayIdx);
+      });
+      const stCls = st.status === "BLOCKED" ? "st-warn" : (st.status === "PATCH" || st.status === "HANDOFF" || st.status === "ESCALATE" ? "st-terra" : "st-ok");
+      relayDetailBox.innerHTML = `
+        <div class="relay-detail-top">
+          <span class="relay-status-tag ${stCls}">STATUS: ${st.status} · ${st.badge}</span>
+          <strong style="color:var(--paper);font-size:13.5px;">0${relayIdx + 1} · ${st.title}</strong>
+          <span class="mono" style="color:var(--terracotta-hi);margin-left:auto;">${st.artifact}</span>
+        </div>
+        <p style="font-size:12.5px;line-height:1.7;color:var(--ink-dark-2);margin-top:6px;">${st.detail}</p>
+      `;
+      renderInspector(st.node);
+    }
+
+    function renderRelayMode(mode) {
+      stopRelayAuto();
+      relayMode = mode;
+      const sc = RELAY_SCENARIOS[mode];
+      relayModeBtns.forEach(b => b.classList.toggle("active", b.dataset.relayMode === mode));
+      if (relaySub) relaySub.textContent = sc.title;
+      relayStepsBox.innerHTML = sc.steps.map((s, i) => `
+        <button type="button" class="relay-step-pill" data-relay-step="${i}">
+          <span class="mono">0${i + 1} · ${s.badge}</span>
+          <strong>${s.title}</strong>
+        </button>
+      `).join("");
+      relayStepsBox.querySelectorAll("[data-relay-step]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stopRelayAuto();
+          renderRelayStep(Number(btn.dataset.relayStep));
+        });
+      });
+      renderRelayStep(0);
+    }
+
+    relayModeBtns.forEach(b => b.addEventListener("click", () => renderRelayMode(b.dataset.relayMode)));
+    if (relayPlayBtn) {
+      relayPlayBtn.addEventListener("click", () => {
+        if (relayTimer) { stopRelayAuto(); return; }
+        relayPlayBtn.textContent = "❚❚ 停止推演";
+        relayTimer = setInterval(() => {
+          const sc = RELAY_SCENARIOS[relayMode];
+          renderRelayStep((relayIdx + 1) % sc.steps.length);
+        }, 2100);
+      });
+    }
+    renderRelayMode("golden");
+
+    // 3. Deep 8-Agent Dossiers (Tab 02)
+    const agFilterBtns = Array.from(el.querySelectorAll("[data-ag-filter]"));
+    const dossierGrid = el.querySelector("[data-dossier-grid]");
+    function renderDossiers(group) {
+      agFilterBtns.forEach(b => b.classList.toggle("active", b.dataset.agFilter === group));
+      const list = group === "all" ? AGENT_DOSSIERS : AGENT_DOSSIERS.filter(a => a.group === group);
+      dossierGrid.innerHTML = list.map(a => `
+        <article class="agent-dossier-card">
+          <div class="ad-head">
+            <div>
+              <span class="mono ad-code">${a.code}</span>
+              <span class="mono ad-tier">${a.tier}</span>
+            </div>
+            <button type="button" class="ad-jump-btn" data-jump-node="${a.id}">在拓扑高亮 ↗</button>
+          </div>
+          <h4>${a.name} <span>${a.en}</span></h4>
+          <div class="ad-rows">
+            <div><strong class="ad-lbl ad-lbl--warn">角色禁区</strong><p>${a.boundary}</p></div>
+            <div><strong class="ad-lbl">消灭痛点</strong><p>${a.failures}</p></div>
+            <div><strong class="ad-lbl">输入与字节硬控</strong><p>${a.ioBudget}</p></div>
+            <div><strong class="ad-lbl">硬门禁与四态</strong><p>${a.gate}</p></div>
+          </div>
+          <div class="ad-tools">${a.tools.map(t => `<span>${t}</span>`).join("")}</div>
+        </article>
+      `).join("");
+      dossierGrid.querySelectorAll("[data-jump-node]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchDeckTab("graph");
+          applyPreset("all");
+          renderInspector(btn.dataset.jumpNode);
+        });
+      });
+    }
+    agFilterBtns.forEach(b => b.addEventListener("click", () => renderDossiers(b.dataset.agFilter)));
+    renderDossiers("all");
+
+    // 4. Three-Track Director Switcher
     const trackBtns = Array.from(el.querySelectorAll("[data-track-btn]"));
     const trackBox = el.querySelector("[data-track-detail]");
     function renderTrack(key) {
@@ -886,7 +1138,7 @@
     trackBtns.forEach(b => b.addEventListener("click", () => renderTrack(b.dataset.trackBtn)));
     renderTrack("oc");
 
-    // 4. Filterable 24-Skill Catalog
+    // 5. Filterable 24-Skill Catalog
     const skillCatBtns = Array.from(el.querySelectorAll("[data-skill-cat]"));
     const skillGrid = el.querySelector("[data-skill-grid]");
     function renderSkills(cat) {
@@ -903,32 +1155,14 @@
     skillCatBtns.forEach(b => b.addEventListener("click", () => renderSkills(b.dataset.skillCat)));
     renderSkills("all");
 
-    // 5. Product Sub-Tabs (3D / 2D / QA / MCP)
+    // 6. Product Sub-Tabs (Review V6 / 2D / 3D / QA / MCP)
     const prodTabs = Array.from(el.querySelectorAll("[data-prod-tab]"));
     const prodPanes = Array.from(el.querySelectorAll("[data-prod-pane]"));
-    prodTabs.forEach(btn => {
-      btn.addEventListener("click", () => {
-        const k = btn.dataset.prodTab;
-        prodTabs.forEach(t => t.classList.toggle("active", t.dataset.prodTab === k));
-        prodPanes.forEach(p => p.classList.toggle("active", p.dataset.prodPane === k));
-      });
-    });
-
-    // 2D Floorplan image switcher
-    const fpBtns = Array.from(el.querySelectorAll("[data-fp-img]"));
-    const fpTarget = el.querySelector("[data-fp-target]");
-    const fpLabel = el.querySelector("[data-fp-label]");
-    fpBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        fpBtns.forEach(b => b.classList.toggle("active", b === btn));
-        if (fpTarget) {
-          fpTarget.src = btn.dataset.fpImg;
-          fpTarget.setAttribute("data-lightbox-img", btn.dataset.fpImg);
-          fpTarget.setAttribute("data-lightbox-title", btn.dataset.fpCap);
-        }
-        if (fpLabel) fpLabel.textContent = btn.dataset.fpCap;
-      });
-    });
+    function switchProdTab(k) {
+      prodTabs.forEach(t => t.classList.toggle("active", t.dataset.prodTab === k));
+      prodPanes.forEach(p => p.classList.toggle("active", p.dataset.prodPane === k));
+    }
+    prodTabs.forEach(btn => btn.addEventListener("click", () => switchProdTab(btn.dataset.prodTab)));
 
     // 4-Bucket Triage Explorer
     const triageBtns = Array.from(el.querySelectorAll("[data-triage-key]"));
@@ -951,7 +1185,7 @@
     triageBtns.forEach(b => b.addEventListener("click", () => renderTriage(b.dataset.triageKey)));
     renderTriage("fast");
 
-    // 6. 3-Layer Context Memory Switcher
+    // 7. 3-Layer Context Memory Switcher
     const memBtns = Array.from(el.querySelectorAll("[data-mem-btn]"));
     const memBox = el.querySelector("[data-mem-detail]");
     function renderMem(key) {
@@ -982,7 +1216,7 @@
     memBtns.forEach(b => b.addEventListener("click", () => renderMem(b.dataset.memBtn)));
     renderMem("l1");
 
-    // 7. Evolution Stepper
+    // 8. Evolution Stepper
     const evoBtns = Array.from(el.querySelectorAll("[data-evo-ver]"));
     const evoDetail = el.querySelector("[data-evo-detail]");
     function renderEvo(ver) {
@@ -1009,7 +1243,17 @@
     }
     evoBtns.forEach(b => b.addEventListener("click", () => renderEvo(b.dataset.evoVer)));
     renderEvo("v4");
+
+    instances.push({ containerId, switchDeckTab, switchProdTab, renderInspector, applyPreset });
   }
 
-  window.CecilAgentViz = { mount };
+  function focusDeck(tabKey, subKey) {
+    instances.forEach(inst => {
+      if (tabKey) inst.switchDeckTab(tabKey);
+      if (tabKey === "products" && subKey) inst.switchProdTab(subKey);
+      if (tabKey === "graph" && subKey) { inst.applyPreset("all"); inst.renderInspector(subKey); }
+    });
+  }
+
+  window.CecilAgentViz = { mount, focusDeck };
 })();

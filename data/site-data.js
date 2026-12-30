@@ -19,9 +19,9 @@ window.CECIL_SITE = {
     githubProfile: "https://github.com/zhaoxiaoxi0917-spec",
     stats: [
       { value: "24 × 8", label: "垂直领域 Skills × 隔离 Subagents", source: "三轨平级导演引擎 · 写审物理隔离 · 130 个 0-Token 确定性脚本" },
-      { value: "<=4.5KB", label: "单集上下文胶囊硬控（-72%~91%）", source: "context_compiler 硬控 + 1 秒 0-Token 经验抽卡（50 条实片经验）" },
-      { value: "96.31", label: "最新双剧独立盲审实测均分", source: "《我的乞丐丈夫》EP15-S04 99.5 分 · 《一生相隔》EP09-10 均分 96.22" },
-      { value: "~100 部", label: "海外 AI 真人短剧参与规模", source: "覆盖 9:16 竖屏 & 16:9 横屏 · 欧洲古典 / 海底奇幻打戏 / 精品现实" }
+      { value: "3.7 KB", label: "EP14 实测单集导演喂料胶囊（-93%）", source: "context_compiler 硬控 <=4.5KB + 1 秒 0-Token 经验抽卡" },
+      { value: "98.5–99.5", label: "《我的乞丐丈夫》EP14/15 盲审峰值", source: "EP14-S04 尾鳍蹬壁 98.5 S+ · EP15-S04 99.5 S+ · 《一生相隔》96.22" },
+      { value: "23 MCP", label: "ZXX 审片台 V6 × 制片台全栈工具", source: "17 制片 MCP + 6 审片台 MCP · 交互式 2D/3D 预演 · Draft-First" }
     ]
   },
 
@@ -179,40 +179,42 @@ window.CECIL_SITE = {
       id: "beggar-husband-seas",
       num: "01",
       title: "My Beggar Husband Commands the Seas",
-      titleZh: "我的乞丐丈夫，七海向他俯首 · EP12 全集与 EP15–17 海底人鱼打戏代表作",
+      titleZh: "我的乞丐丈夫，七海向他俯首 · EP14 圣殿打戏、EP12 全集与 EP15–17 夺珠决战",
       year: "2026.12",
       type: "海外 AI 短剧",
-      format: "9:16 竖屏 · EP12 完整 4 段成片 + EP15–17 高燃海底打戏集锦",
+      format: "9:16 竖屏 · EP14 圣殿高燃打戏 + EP15–17 夺珠决战 + EP12 全集",
       aspect: "9:16",
-      role: "独立 AI 导演 / 海底打戏调度 / 2D 站位预演与 1080p 交付",
+      role: "独立 AI 导演 / 海底打戏调度 / 2D 站位预演与 ZXX 审片台精修",
       roleFilter: "AI 导演",
-      nature: "最新打戏代表作（EP12–17 · 28/28 真 P0=0 · EP15-S04 达 99.5 分）",
+      nature: "最新打戏代表作（EP14-S04 98.5 S+ · EP15-S04 99.5 S+ · 28/28 真 P0=0）",
       featured: true,
-      poster: "assets/stills/beggar-ep12-poster.jpg",
+      poster: "assets/stills/beggar-ep14-stab.jpg",
       gallery: [
-        { src: "assets/stills/beggar-ep12-poster.jpg", caption: "EP12-S01 · 红发白珊瑚战甲人鱼女王 Serena 断戟反杀特写（97.0 S+）" },
+        { src: "assets/stills/beggar-ep14-tailkick.jpg", caption: "EP14-S04（98.5 S+ +2 Bonus）· 银色人鱼尾鳍狠蹬左柱墙炸开气泡凌空翻背" },
+        { src: "assets/stills/beggar-ep14-stab.jpg", caption: "EP14-S04（98.5 S+）· 双手紧握新战戟垂直猛刺入独角重甲海兽颈侧甲缝" },
+        { src: "assets/stills/beggar-ep14-victory.jpg", caption: "EP14-S04（98.5 S+）· 巨兽轰然倾塌尘雾翻涌，Serena 持戟悬停胜利剪影" },
+        { src: "assets/stills/beggar-ep14-pearl-os.jpg", caption: "EP14-S06（97.0 S+ +1 Bonus）· 掌伤微距指尖定格，物理隔口承接左柱影 OS 伏击" },
         { src: "assets/stills/beggar-ep15-vortex.jpg", caption: "EP15-S05 · 液态金涡护体破门疾掠，水下焦散与珍珠战甲质感（97.0 S+）" },
-        { src: "assets/stills/beggar-ep15-trident.jpg", caption: "EP15-S05 · Kaelan 怀抱幼女 Naya 逆光凝金色三叉戟压场" },
-        { src: "assets/stills/beggar-ep17-morkan.jpg", caption: "EP17-S04 修改定版 · 黑礁主 Morkan 穿碎裂圣殿石门降临对峙" },
-        { src: "assets/stills/beggar-ep12-palace.jpg", caption: "EP12-S04 · 海底王宫石阶冷暖心理温差与三方纵深站位（96.0 S+）" },
-        { src: "assets/visual-studies/previs-2d-beggar-ep12.jpg", caption: "2D 俯视站位与 180° 轴线反推图 · EP12-S01（23 张锚点卡 100% 合格）" }
+        { src: "assets/stills/beggar-ep12-poster.jpg", caption: "EP12-S01 · 红发白珊瑚战甲人鱼女王 Serena 断戟反杀特写（97.0 S+）" },
+        { src: "assets/visual-studies/previs-2d-beggar-ep12.jpg", caption: "2D 俯视站位与 180° 轴线反推图（EP12–EP17 共 23 张锚点卡 100% 合格）" }
       ],
       videos: [
-        { label: "EP15–17 海底人鱼打戏代表作高燃集锦（1080p 精选）", src: "assets/videos/beggar-action-reel.mp4", poster: "assets/stills/beggar-ep15-vortex.jpg" },
+        { label: "EP14 圣殿水下高燃打戏连切（S03 双怪+重甲 × S04 98.5分尾鳍蹬壁 × S06 柱影OS）", src: "assets/videos/beggar-ep14-action-full.mp4", poster: "assets/stills/beggar-ep14-stab.jpg" },
+        { label: "EP15–17 海底人鱼打戏高燃集锦（破门金戟 × 金黑对峙 · 99.5 分峰值）", src: "assets/videos/beggar-action-reel.mp4", poster: "assets/stills/beggar-ep15-vortex.jpg" },
         { label: "EP12 完整 4 段成片《拿着断戟，也能赢你》（1080p 全集）", src: "assets/videos/beggar-ep12-full.mp4", poster: "assets/stills/beggar-ep12-poster.jpg" }
       ],
-      summary: "2026 年 12 月最新海底奇幻动作代表作：攻克全员无双腿人鱼水下物理、断戟三态同源重绘、金银液态法术对冲黑蛇水雾及 EP17 防双珠穿帮铁律。Wave 1–2 共 28 段真 P0=0、均分 96.31，EP15-S04 拿下 99.5 全场最高分。",
+      summary: "2026 年 12 月最新海底奇幻动作代表作：EP14 将冻结原声 {Watch her feet.} 转译为纯人鱼银尾蹬左柱墙凌空翻背刺颈（98.5 S+），配合 EP14-S06 祭坛微距物理隔口 OS（97.0 S+）与 EP15-S04 99.5 分峰值，28/28 段真 P0=0。",
       sections: {
-        opening: "《我的乞丐丈夫，七海向他俯首》（EP12–EP17）完整跑通新一代 8-Agent 黄金产线，集中体现 AI 高难奇幻打戏的物理自洽、多态道具一致性与水下实景光效控制。",
-        scriptNarrative: "从 EP12 Serena 持断戟在王宫石阶逆旋反杀，到 EP15–17 试炼圣殿战戟崩断、Kaelan 破门凝金戟护妻压伏 Darian、黑礁领主 Morkan 破雾降临的连续三集动作大高潮。",
-        directorStatement: "海底人鱼打戏绝不能套陆地打斗词：全剧强制将“跑/踩/踹”重写为“摆尾滑游、尾鳍蹬壁翻跃、纯液态金流缠腕压伏”，并把“眼睛发光”硬禁改写为“悬浮金涡辉光斜映眉骨与自然虹膜”，格调瞬间跃升至院线奇幻大片。",
-        visualAesthetics: "21:9 宽幅海底宫殿与深海圣殿按三区（左蓝/中黄/右绿）紧裁 9:16 竖屏：日外靠斜下海面日光束+石面流动焦散衬白珊瑚甲珠光；圣殿内冷幽深海叠加碎门强日光柱与液态金/暗紫黑雾对冲。",
-        visualAssets: "A03 前置门禁锁死三组状态跃迁（Serena 染血→掌伤→全伤；新战戟完好→黑纹→断裂 A++ 同源重绘；Darian 护腕破裂→渗血），新制无气泡试炼广场消除底图干扰，配 23 张 2D 站位锚点卡。",
+        opening: "《我的乞丐丈夫，七海向他俯首》（EP12–EP17）完整跑通新一代 8-Agent 黄金产线，尤以 EP14 试炼圣殿单挑双章鱼与重甲独角海兽、以及 EP15–17 破门夺珠决战最为惊艳。",
+        scriptNarrative: "EP12 断戟逆旋反杀 → EP14 划掌启门独闯圣殿，在映影气泡双空间交叉剪辑下以尾鳍蹬壁反杀海兽，却在伸手近珠瞬息遭左柱影 Darian OS 伏击 → EP15–17 Kaelan 破门凝金戟护妻与黑礁主降临。",
+        directorStatement: "海底人鱼打戏绝不能套陆地双腿词：EP14-S04 保留冻结英文原声 {Watch her feet.}，画面却用 100% 人鱼物理——银尾鳍重蹬画左石柱炸开白气泡借反冲力飞跃 3.4m 翻背刺颈；EP14-S06 用微距指尖+珠光实现物理隔口 OS，绝不让 AI 偷画反派张嘴。",
+        visualAesthetics: "21:9 宽幅海底宫殿与深海圣殿按三区（左蓝/中黄/右绿）紧裁 9:16 竖屏：广场日光束+气泡虹彩 vs 圣殿冰蓝冷光柱打亮炸裂气泡与尘雾；威压靠悬浮金涡映亮眉骨，全片零廉价发光眼。",
+        visualAssets: "A03 前置门禁锁死三组状态跃迁（Serena 染血→掌伤→全伤；新战戟完好→黑纹→断裂；Darian 护腕破裂→渗血），新制无气泡试炼广场消除合门前穿帮，配 23 张交互式 2D 站位锚点卡，已全量接入 ZXX 审片台 V6 实演。",
         shots: [
-          { no: "EP12-S01", tc: "97.0 S+", size: "低角斜仰 + 广角弧线跟移", focal: "35mm → 50mm", motion: "银蓝水环逆旋反缚", action: "断戟淡红血丝顺水飘过焦散光斑，银蓝水环兜转黑蛇反缠压阶，断戟尖稳停喉前。", sound: "水下低频暗涌 + 兵刃相击闷响" },
+          { no: "EP14-S04", tc: "98.5 S+ (+2)", size: "35mm 低仰急跟 → 40mm 斜俯", focal: "ARRI ALEXA 35 · 90°快门", motion: "尾鳍蹬左柱 3.4m 凌空翻背", action: "承接冻结台词 {Watch her feet.}，银尾重蹬石柱炸白气泡翻过兽角，双手抽戟直刺颈侧甲缝轰塌扬尘。", sound: "尾鳍闷爆 + 水波震荡 + 巨兽倒塌" },
+          { no: "EP14-S06", tc: "97.0 S+ (+1)", size: "微距指尖定格 → 高速甩镜", focal: "180° 标准悬疑快门", motion: "物理隔口 OS + 甩镜露柱影", action: "长吐气泡卸防近珠，画内仅拍指尖与珠光承接 Darian 画外冷嘲，猛回头甩镜露左柱影持刃现身。", sound: "水下静寂 → 贴耳冷嘲 OS → 刃鸣" },
           { no: "EP15-S04", tc: "99.5 S+", size: "悬石死寂接金涡映面", focal: "85mm → 28mm", motion: "双涡轰碎圣殿石门", action: "零发光眼纯靠悬浮金涡辉光映亮眉骨与自然虹膜，金银双流轰碎巨门炸开日光柱。", sound: "水压骤停死寂 → 低频轰鸣破门" },
-          { no: "EP15-S05", tc: "97.0 S+", size: "6.2m 逆光破门疾掠", focal: "35mm → 85mm", motion: "3.80s 物理安全窗", action: "Kaelan 怀抱幼女逆光疾掠凝金色三叉戟停喉前三寸，柔金流托稳全伤妻子刚柔并济。", sound: "水流破空 + 金流环绕清鸣" },
-          { no: "EP17-S04", tc: "修改精修版", size: "低角逆光金戟撞黑蛇", focal: "35mm → 65mm", motion: "32/32 镜左碎门避双珠", action: "金戟下压与黑蛇轰撞炸浪，Morkan 穿碎裂石门横挡父子间，黑水倒卷聚回定格。", sound: "深海巨浪震荡 + 冻结英文原声" }
+          { no: "EP12-S01", tc: "97.0 S+", size: "低角斜仰 + 广角弧线跟移", focal: "35mm → 50mm", motion: "银蓝水环逆旋反缚", action: "断戟淡红血丝顺水飘过焦散光斑，银蓝水环兜转黑蛇反缠压阶，断戟尖稳停喉前。", sound: "水下低频暗涌 + 兵刃相击闷响" }
         ],
         promptTitle: "02C 海底人鱼物理与零发光眼配方节选",
         promptRaw: "全员人鱼尾无双腿，动作走水下悬浮游弋、摆尾蓄力、尾鳍蹬壁翻跃与水流阻尼；凯澜金流呈通透液态金光，黑礁黑蛇呈浓墨暗紫粘稠水雾；威压仅用悬浮金涡辉光映照眼表与面庞，严禁写眼睛发光或金眸。取珠后 32/32 镜全向锁画左碎裂石门与中段石柱，彻底规避右后祭坛原悬珠。",
