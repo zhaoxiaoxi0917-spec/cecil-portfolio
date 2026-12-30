@@ -67,15 +67,15 @@ window.CECIL_SITE = {
     {
       period: "2026.06 – 至今",
       org: "北京红棉小冰科技有限公司",
-      role: "AIGC 短剧制作（AI 影视导演方向）",
+      role: "AIGC 短剧制作（AI 影视导演 / Agent 工作流架构师）",
       category: "CORE",
-      short: "独立负责海外真人 AI 短剧全流程导演、前 10 集一卡攻坚、资产一致性与流程标准化。",
+      short: "独立负责海外真人 AI 短剧全流程导演、前 10 集一卡定调、2D/3D 空间预演与 8-Agent 工业化工作流研发。",
       highlights: [
-        "承担多部海外商业短剧（Seedance 2.5 · 9:16 竖屏 · 30 秒/段）从英文读本、三维调度、七栏分镜编译、视觉资产与 AI 改光精修到 1080p 超分精剪成片交付的完整链路（累计参与近百部，重点把控前 10 集「一卡」视觉定调与核心钩子，交付 97s 团宠 EP05 与 80s OMT EP10 等完整单集成片）。",
-        "建立可追溯至原稿与实图锚点的独立质检和抽帧返修闭环（涵盖《One More Tomorrow》EP10 动态实光、《Four Campus Kings》EP05 直升机与超跑转场、《A Vow Under Fire》EP22 动作硬切与压光精修及《Bow Down》EP15 3D 预演 97/100 闭环）。",
-        "跨 Codex × Antigravity 双平台开源沉淀 0-zxx-script-doctor V1.1 与 1-zxx-director-oc V3.0（105/105 单测全绿），结合 12 路并发 1080p 超分投产与达芬奇 FCPXML 1.8 自动精剪，全面推进 AI 短剧工业标准化。"
+        "累计参与近百部海外真人 AI 短剧制作（覆盖 9:16 竖屏与 16:9 横屏），主控前 10 集「一卡」视觉定调与高难打戏/电影质感攻坚，代表作《我的乞丐丈夫》EP14-S04 获 98.5 S+ / EP15-S04 达 99.5 峰值（28/28 真 P0=0），《一生相隔》EP09–10 独立盲审均分 96.22，《这次叫我的名字》交付 16:9 宽银幕完整精剪。",
+        "建立手搓优先资产门禁（A03）、交互式 2D 物理视锥站位板（ARRI/RED 传感器 HFOV + 180° 轴线校验）与离线 3D 光学预演器，前置根除多人越轴、跨集串服与位移穿帮。",
+        "跨 Codex × Antigravity 自研 24 Skills × 8 隔离 Agent 产线、130 个 0-Token 确定性脚本、ZXX 审片台 V6（33 API + 6 审片 MCP 实时批注回流 Targeted Return 外科微修）与 Harness² 三层上下文记忆（EP14 实测单集喂料 53KB→3.7KB 压缩 93%）。"
       ],
-      relatedProjects: ["one-more-tomorrow", "campus-kings-ep05", "typhon-unleashed", "a-vow-under-fire", "bow-down-real-heiress"]
+      relatedProjects: ["beggar-husband-seas", "a-lifetime-apart", "say-my-name-widescreen", "cursed-lion-king", "one-more-tomorrow"]
     },
     {
       period: "2025.12 – 2026.06",
@@ -1023,42 +1023,40 @@ Seedance 2.5，真人 9:16，全段 30.00 秒、11 镜，逐窗硬切，每镜�
   aiStudioRepos: [
     {
       name: "ai-drama-director-skills",
-      zh: "AI 影视导演与剧本医生 Skill 套件（含双旗舰最新 V1.1 + V3.0）",
+      zh: "8 隔离 Agent × 24 Skills 短剧导演工业体系（V4.1 黄金产线）",
       url: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-director-skills",
-      status: "已实现并全绿发布",
+      status: "已实测落地 · 41 测试集",
       statusKey: "live",
-      metrics: "10 套核心 Skill · 9-Agent 规范 · 105/105 自动化单元测试全部通过",
+      metrics: "24 Skills · 8 隔离 Subagents · 130 个 0-Token 脚本 · EP14 实测胶囊 3.7KB (-93%)",
       highlights: [
-        "【NEW】0-zxx-script-doctor V1.1（剧本医生与风格圣经工坊：0-Token 自动统计排雷脚本、零改剧情与英文原声、补全跳步与实图缺陷诊断）",
-        "【NEW】1-zxx-director-oc V3.0（大师级导演工作台：A/B/C/D 四级规则治理、shot_table_check.py 状态机防跳变、动态实光与 5-3 电影直写、15 专题按需读章、19/19 单测全绿）",
-        "01/02/03-七栏导演 V5.0 + 独立导演质检 + 总控状态机（60 + 12 + 14 = 86 项校验与队列回归测试全绿）",
-        "04/05-场景与静态图像资产工程（四层真值、单责防污染、180° 反打与 TARGET/CHANGE/PROTECTED 局部返修）"
-      ]
-    },
-    {
-      name: "zhao-xiaoxi-director-25",
-      zh: "赵小惜导演台 2.5（九栏分镜与电影视听研究）",
-      url: "https://github.com/zhaoxiaoxi0917-spec/zhao-xiaoxi-director-25",
-      status: "已实现 · 公开维护",
-      statusKey: "live",
-      metrics: "v1.14 · 20 份参考模块 · 164 项视听技法 · 19 类场景调度 · 12 部作品美学研究",
-      highlights: [
-        "完整覆盖读本分段、三维调度、摄影光影、微表演、声音视点与九栏编译规范",
-        "内置 164 项可调用电影视听技法（机制、用途、执行骨架与误用边界）",
-        "含完整 30 秒 8 镜原创文字预演教学案例《一张没有签过的文件》"
+        "8 大隔离 Agent 严格分岗：排程 A00 / 实图硬门禁 A03 / 摄影总监 DP / 三轨导演 A04 / 写审隔离盲审 A05 / L3 会诊 Expert / 幂等批投 A07 / 独立快剪 Fastcut，执行统一四态终止与读写分离锁",
+        "三轨平级导演引擎：1-zxx-director-oc V3.9（七栏主力）、zxx-director-next V4.0（物理双文档纯净正文）、2-zxx-director-cut-v1（五段式 + Director IR），共享同一资产门禁与红线词表",
+        "Harness² 三层上下文记忆：单入口 context_compiler 硬控 <=4.5KB（EP14 实测 3,762 B）、1 秒 0-Token 实战经验抽卡（50 条经验 / 28 条实片验证）与离线四步 Dreaming 维护"
       ]
     },
     {
       name: "ai-drama-production-workflow",
-      zh: "AI 短剧自动化投产与 ZXX Drama Studio 本地工作台",
+      zh: "ZXX 审片台 V6 × 交互式 2D/3D 预演 × 23 MCP 全栈工作台",
       url: "https://github.com/zhaoxiaoxi0917-spec/ai-drama-production-workflow",
-      status: "自动化已实测 · 工作台为本地原型",
-      statusKey: "proto",
-      metrics: "123 文件 · 36/36 Python 语法 & 19/19 JS 单测通过 · 实测 6–12 秒/段",
+      status: "已在线交互实演",
+      statusKey: "live",
+      metrics: "33 REST API + 6 审片 MCP + 17 制片 MCP · 19 FastAPI 服务 · 达芬奇多轨桥",
       highlights: [
-        "10/11/12 视频自动化引擎：全剧单次抓库缓存 + 0-Token 秒级 P0/P1 防错审查（SHA-256 防重扣费、带人脸图强制分流 IP 槽）",
-        "主备双引擎：方案 A 单标签页剪贴板 JSON 连发（6–12s/段），方案 B 本机 127.0.0.1 便携桥接页（~23s/段支持断点续传）",
-        "ZXX Drama Studio（本地原型）：FastAPI 19 服务模块 + React 前端 + Chrome MV3 扩展 + 17 工具 MCP Server（默认 dry_run 防误扣费）"
+        "ZXX 审片台 V6：本地 0-Token 审片与粗剪工作台，支持视频×剧本×七栏提示词×手搓资产四联实时同步、ROI 红框标注、4 桶成本分诊、一键打包 AI Targeted Return 工单与 FCPXML/EDL/SRT 导出",
+        "交互式 2D 导演站位板 V2.0（ARRI/RED 物理传感器视锥 + 180° 轴线红绿校验）与 685KB 离线 Three.js 3D 光学预演器（~30 Token 注册，《一生相隔》19 段全量实测）",
+        "幂等批投引擎：收费平台协议层默认 Draft-First（dry_run=true）、三账复合 SHA-256 防重、Chrome CDP 心跳锁与 12 路 1080p Range 断点归档"
+      ]
+    },
+    {
+      name: "zhao-xiaoxi-director-25",
+      zh: "赵小惜影视导演知识体系 × 42+ 实战病例库",
+      url: "https://github.com/zhaoxiaoxi0917-spec/zhao-xiaoxi-director-25",
+      status: "已实现 · 公开维护",
+      statusKey: "live",
+      metrics: "20 模块 · 164 项电影视听技法 · 42+ 部拉片实战病例 · UTF-8 切片检索 (-78%)",
+      highlights: [
+        "结构化沉淀 1,500+ 阅片与近百部海外 AI 真人短剧实片复盘，覆盖空间调度、物理实光、微表演与声音视点",
+        "全面接入 UTF-8 安全边界专题切片（--max-bytes 2400/4096）与 <=300 B 病例胶囊摘要，避免长文本污染大模型上下文"
       ]
     }
   ],
