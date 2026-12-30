@@ -18,10 +18,10 @@ window.CECIL_SITE = {
     personalQuote: "看一部好剧、听一首好歌，期待有一天我也可以创作出来，享受它。",
     githubProfile: "https://github.com/zhaoxiaoxi0917-spec",
     stats: [
-      { value: "1,500+", label: "电影、剧集与综艺阅片量", source: "2025 个人作品集实证（单平台 900+ · 听歌 2w 首）" },
-      { value: "~100 部", label: "海外 AI 真人短剧参与规模", source: "主力前 10 集「一卡」核心定调 · 覆盖现实/古堡奇幻/希腊神话/都市悬疑多题材" },
-      { value: "105/105", label: "开源导演脚本自动化单测", source: "0-ScriptDoctor V1.1 · 1-DirectorOC V3.0 · V5.0 · 质检 · 总控状态机全绿" },
-      { value: "10 Skills", label: "9-Agent × L0–L3 导演工程", source: "3 大公开 GitHub 仓库 · 双旗舰工作流现已脱敏上线" }
+      { value: "24 × 8", label: "垂直领域 Skills × 隔离 Subagents", source: "三轨平级导演引擎 · 写审物理隔离 · 130 个 0-Token 确定性脚本" },
+      { value: "<=4.5KB", label: "单集上下文胶囊硬控（-72%~91%）", source: "context_compiler 硬控 + 1 秒 0-Token 经验抽卡（50 条实片经验）" },
+      { value: "96.31", label: "最新双剧独立盲审实测均分", source: "《我的乞丐丈夫》EP15-S04 99.5 分 · 《一生相隔》EP09-10 均分 96.22" },
+      { value: "~100 部", label: "海外 AI 真人短剧参与规模", source: "覆盖 9:16 竖屏 & 16:9 横屏 · 欧洲古典 / 海底奇幻打戏 / 精品现实" }
     ]
   },
 
@@ -176,8 +176,181 @@ window.CECIL_SITE = {
 
   projects: [
     {
-      id: "one-more-tomorrow",
+      id: "beggar-husband-seas",
       num: "01",
+      title: "My Beggar Husband Commands the Seas",
+      titleZh: "我的乞丐丈夫，七海向他俯首 · EP12 全集与 EP15–17 海底人鱼打戏代表作",
+      year: "2026.12",
+      type: "海外 AI 短剧",
+      format: "9:16 竖屏 · EP12 完整 4 段成片 + EP15–17 高燃海底打戏集锦",
+      aspect: "9:16",
+      role: "独立 AI 导演 / 海底打戏调度 / 2D 站位预演与 1080p 交付",
+      roleFilter: "AI 导演",
+      nature: "最新打戏代表作（EP12–17 · 28/28 真 P0=0 · EP15-S04 达 99.5 分）",
+      featured: true,
+      poster: "assets/stills/beggar-ep12-poster.jpg",
+      gallery: [
+        { src: "assets/stills/beggar-ep12-poster.jpg", caption: "EP12-S01 · 红发白珊瑚战甲人鱼女王 Serena 断戟反杀特写（97.0 S+）" },
+        { src: "assets/stills/beggar-ep15-vortex.jpg", caption: "EP15-S05 · 液态金涡护体破门疾掠，水下焦散与珍珠战甲质感（97.0 S+）" },
+        { src: "assets/stills/beggar-ep15-trident.jpg", caption: "EP15-S05 · Kaelan 怀抱幼女 Naya 逆光凝金色三叉戟压场" },
+        { src: "assets/stills/beggar-ep17-morkan.jpg", caption: "EP17-S04 修改定版 · 黑礁主 Morkan 穿碎裂圣殿石门降临对峙" },
+        { src: "assets/stills/beggar-ep12-palace.jpg", caption: "EP12-S04 · 海底王宫石阶冷暖心理温差与三方纵深站位（96.0 S+）" },
+        { src: "assets/visual-studies/previs-2d-beggar-ep12.jpg", caption: "2D 俯视站位与 180° 轴线反推图 · EP12-S01（23 张锚点卡 100% 合格）" }
+      ],
+      videos: [
+        { label: "EP15–17 海底人鱼打戏代表作高燃集锦（1080p 精选）", src: "assets/videos/beggar-action-reel.mp4", poster: "assets/stills/beggar-ep15-vortex.jpg" },
+        { label: "EP12 完整 4 段成片《拿着断戟，也能赢你》（1080p 全集）", src: "assets/videos/beggar-ep12-full.mp4", poster: "assets/stills/beggar-ep12-poster.jpg" }
+      ],
+      summary: "2026 年 12 月最新海底奇幻动作代表作：攻克全员无双腿人鱼水下物理、断戟三态同源重绘、金银液态法术对冲黑蛇水雾及 EP17 防双珠穿帮铁律。Wave 1–2 共 28 段真 P0=0、均分 96.31，EP15-S04 拿下 99.5 全场最高分。",
+      sections: {
+        opening: "《我的乞丐丈夫，七海向他俯首》（EP12–EP17）完整跑通新一代 8-Agent 黄金产线，集中体现 AI 高难奇幻打戏的物理自洽、多态道具一致性与水下实景光效控制。",
+        scriptNarrative: "从 EP12 Serena 持断戟在王宫石阶逆旋反杀，到 EP15–17 试炼圣殿战戟崩断、Kaelan 破门凝金戟护妻压伏 Darian、黑礁领主 Morkan 破雾降临的连续三集动作大高潮。",
+        directorStatement: "海底人鱼打戏绝不能套陆地打斗词：全剧强制将“跑/踩/踹”重写为“摆尾滑游、尾鳍蹬壁翻跃、纯液态金流缠腕压伏”，并把“眼睛发光”硬禁改写为“悬浮金涡辉光斜映眉骨与自然虹膜”，格调瞬间跃升至院线奇幻大片。",
+        visualAesthetics: "21:9 宽幅海底宫殿与深海圣殿按三区（左蓝/中黄/右绿）紧裁 9:16 竖屏：日外靠斜下海面日光束+石面流动焦散衬白珊瑚甲珠光；圣殿内冷幽深海叠加碎门强日光柱与液态金/暗紫黑雾对冲。",
+        visualAssets: "A03 前置门禁锁死三组状态跃迁（Serena 染血→掌伤→全伤；新战戟完好→黑纹→断裂 A++ 同源重绘；Darian 护腕破裂→渗血），新制无气泡试炼广场消除底图干扰，配 23 张 2D 站位锚点卡。",
+        shots: [
+          { no: "EP12-S01", tc: "97.0 S+", size: "低角斜仰 + 广角弧线跟移", focal: "35mm → 50mm", motion: "银蓝水环逆旋反缚", action: "断戟淡红血丝顺水飘过焦散光斑，银蓝水环兜转黑蛇反缠压阶，断戟尖稳停喉前。", sound: "水下低频暗涌 + 兵刃相击闷响" },
+          { no: "EP15-S04", tc: "99.5 S+", size: "悬石死寂接金涡映面", focal: "85mm → 28mm", motion: "双涡轰碎圣殿石门", action: "零发光眼纯靠悬浮金涡辉光映亮眉骨与自然虹膜，金银双流轰碎巨门炸开日光柱。", sound: "水压骤停死寂 → 低频轰鸣破门" },
+          { no: "EP15-S05", tc: "97.0 S+", size: "6.2m 逆光破门疾掠", focal: "35mm → 85mm", motion: "3.80s 物理安全窗", action: "Kaelan 怀抱幼女逆光疾掠凝金色三叉戟停喉前三寸，柔金流托稳全伤妻子刚柔并济。", sound: "水流破空 + 金流环绕清鸣" },
+          { no: "EP17-S04", tc: "修改精修版", size: "低角逆光金戟撞黑蛇", focal: "35mm → 65mm", motion: "32/32 镜左碎门避双珠", action: "金戟下压与黑蛇轰撞炸浪，Morkan 穿碎裂石门横挡父子间，黑水倒卷聚回定格。", sound: "深海巨浪震荡 + 冻结英文原声" }
+        ],
+        promptTitle: "02C 海底人鱼物理与零发光眼配方节选",
+        promptRaw: "全员人鱼尾无双腿，动作走水下悬浮游弋、摆尾蓄力、尾鳍蹬壁翻跃与水流阻尼；凯澜金流呈通透液态金光，黑礁黑蛇呈浓墨暗紫粘稠水雾；威压仅用悬浮金涡辉光映照眼表与面庞，严禁写眼睛发光或金眸。取珠后 32/32 镜全向锁画左碎裂石门与中段石柱，彻底规避右后祭坛原悬珠。",
+        repairRecord: "Wave 1（15 段）完成 11 处外交微修均分 95.53；Wave 2（13 段）完成 15 处微修均分 96.31、EP15-S04 达 99.5 分；成片后对 EP17-S02/S03/S04 执行定向实片精修交付。",
+        results: "树立 AI 海底奇幻打戏工业标杆：28/28 段零 P0、23 张 2D 站位卡轴线 100% 合格，成为作品集动作戏核心代表作。"
+      }
+    },
+    {
+      id: "a-lifetime-apart",
+      num: "02",
+      title: "A Lifetime Apart",
+      titleZh: "一生相隔 · EP07–EP10 欧洲古典电影质感（最新 Agent 全流程黄金模版）",
+      year: "2026.12",
+      type: "海外 AI 短剧",
+      format: "9:16 竖屏 · EP09 完整 5 段 S+ 成片 + EP07 烛火肖像 + EP10 收官",
+      aspect: "9:16",
+      role: "总导演 / Agent 全流程模版架构 / 3D 光学预演与独立盲审",
+      roleFilter: "AI 导演",
+      nature: "最新 Agent 黄金模版（全 19 段 3D 预演 · V2 均分 96.22 · 零 P0）",
+      featured: true,
+      poster: "assets/stills/lifetime-ep09-tears.jpg",
+      gallery: [
+        { src: "assets/stills/lifetime-ep09-tears.jpg", caption: "EP09-S02（98.0 S+）· 幼弟双小手捧脸 2.6s 无声落泪，欧洲电影催泪标杆" },
+        { src: "assets/stills/lifetime-ep09-wagon.jpg", caption: "EP09-S05（97.5 S+）· 低位车轮升俯晨雾城门长街，无词诗意史诗尾声" },
+        { src: "assets/stills/lifetime-ep07-candle-still.jpg", caption: "EP07-S05B（96.0 S+）· 14 世纪单支蜂蜡烛古典油画明暗静物与人像" },
+        { src: "assets/stills/lifetime-ep07-pomegranate.jpg", caption: "EP07-S04（94.0 S）· 南欧晴日红石榴小院慢呼吸空镜，100% 对齐实图" },
+        { src: "assets/stills/lifetime-ep10-poster.jpg", caption: "EP10-S04（98.0 S+）· 地中海晴日蓝紫金丝织锦长裙肖像质感" },
+        { src: "assets/stills/lifetime-ep10-cat.jpg", caption: "EP10-S04（98.0 S+）· 肥猫 Pippin 冷面舔爪破冰收官，自然暖阳" }
+      ],
+      videos: [
+        { label: "EP09 完整 5 段 S+ 成片（140s · 均分 96.5 · 2.6s 静默落泪 + 长街晨雾）", src: "assets/videos/lifetime-ep09-full.mp4", poster: "assets/stills/lifetime-ep09-tears.jpg" },
+        { label: "EP07-S05B 烛火夜话古典肖像定版（96.0 S+）", src: "assets/videos/lifetime-ep07-candle.mp4", poster: "assets/stills/lifetime-ep07-candle-still.jpg" },
+        { label: "EP10-S04 宫堡肥猫冷面破冰收官定版（98.0 S+）", src: "assets/videos/lifetime-ep10-finale.mp4", poster: "assets/stills/lifetime-ep10-poster.jpg" }
+      ],
+      summary: "新一代 8-Agent × 24-Skill 产线的完整教科书模版：全 19 段配套独立 3D 站位预演 HTML、ARRI Mini LF + Cooke S4 欧洲古典四阶真光配方、qa_check V3.9 零告警及 A05 V4.9 独立盲审（EP09–10 均分 96.22，3 段 97.5–98.0 S+）。",
+      sections: {
+        opening: "《一生相隔》（A Lifetime Apart）EP07–EP10 是一部 14 世纪南法/北意古典宫廷情感剧，也是目前整套 Agent + Skill + 3D 预演 + 上下文胶囊体系最完整、最稳定的黄金生产模版。",
+        scriptNarrative: "以姐妹夜话烛火盟约（EP07）、破晓冷蓝厅堂母女抉择（EP08）、幼弟捧脸无声道别与布篷马车驶入晨雾（EP09）及孤女入宫以一只冷面肥猫温柔融冰（EP10）构成极具欧洲艺术电影韵律的四集弧线。",
+        directorStatement: "放弃短剧常见的“满屏站桩播音”，强制建立“快慢双速欧洲电影韵律”：所有权力流转与情绪破防前必配 ≥2 处无词反应镜或手部/视线逻辑衔接镜，EP09-S02 敢于抽干声景留足 2.6 秒无声落泪。",
+        visualAesthetics: "14 世纪古典油画真实物理四阶光色：夜寝单支蜂蜡烛暖琥珀、黎明拱窗冷青灰、清晨石厅斜阳微尘、地中海清朗高斜日光；石灰岩凿痕与织锦经纬暗部清晰可读，全员自然哑光肤质与清澈写实虹膜。",
+        visualAssets: "全 4 集配套 5 份独立 Three.js 3D 空间预演（含总览 19 段可交互 HTML），实测桌宽 1.25m/双人距 1.50m 拦截拉臂穿帮、校验 6 机位全守南侧 180° 轴线，并以 --forbid-terms 铁锁双衣橱零串服。",
+        shots: [
+          { no: "EP07-S05B", tc: "96.0 S+", size: "单人迎掌反应接绕烛抚头", focal: "50mm → 85mm f/2.0", motion: "3D 预演校准前倾", action: "单人纯真浅笑起幅，Alys 明显前倾绕过蜂蜡烛火轻抚妹妹薄纱头顶，肖像光影如维米尔油画。", sound: "烛芯轻爆 + 压低细语" },
+          { no: "EP09-S02", tc: "98.0 S+", size: "6 秒呼吸长镜无声落泪", focal: "85mm f/2.0", motion: "极克制微推凝视", action: "抽干背景环境声，幼弟两只小手自画左下稳稳捧住姐姐泪颊，2.6s 静默落泪后转含泪浅笑。", sound: "声学抽空静默 → 轻柔原声" },
+          { no: "EP09-S05", tc: "97.5 S+", size: "贴地车轮升俯晨雾长街", focal: "35mm → 28mm", motion: "无词 24 秒诗意升俯", action: "低位贴地车轮过青石板→转角隐门→红瓦屋檐升俯，粗麻布篷孤车缓缓驶入晨雾城门。", sound: "木轮压石板回响 + 晨雾远风" },
+          { no: "EP10-S04", tc: "98.0 S+", size: "低角度肥猫破冰摇镜", focal: "50mm → 85mm", motion: "冷面喜剧转卸肩融冰", action: "橘猫 Pippin 舔爪拍尾冷面睨视，镜头从抚猫之手轻摇至 Alys 阳光下卸下紧绷的侧影收官。", sound: "石廊暖风 + 轻笑破冰" }
+        ],
+        promptTitle: "02C 欧洲古典电影四阶实景光色配方节选",
+        promptRaw: "14世纪南法/北意古典写实宫廷静水深流；ARRI Mini LF + Signature Prime / ALEXA 35 + Cooke S4 + Kodak 250D（仅全局声明防逐镜复读）；35–50mm 守建筑纵深与框中框几何、85mm f/2.0–2.8 凝视单人情绪近景；每段必配 >=2 处无词反应镜与逻辑衔接镜，严禁站桩播音。",
+        repairRecord: "EP07–08 经 V4.9 外科补丁（9 项 P1）复审升至均分 93.9；EP09–10 精准清零 EP10-S02 内卧房拱门穿行 P0-04 与银灰手镜色差 P1，V2 复审 9/9 全 P0=0/P1=0，均分 96.22。",
+        results: "成为整套 Agent + 3D 预演 + 4.5KB 胶囊体系的标准生产模版，且本集 19 段真实 3D 预演可在网站内直接打开交互体验。"
+      }
+    },
+    {
+      id: "say-my-name-widescreen",
+      num: "03",
+      title: "Say My Name This Time",
+      titleZh: "这次叫我的名字 · 16:9 横屏电影级完整成片（EP06 / EP05）",
+      year: "2026.12",
+      type: "横屏 AI 电影短剧",
+      format: "16:9 横屏 · 1920×1080 完整精剪成片（EP06 90s + EP05 108s）",
+      aspect: "16:9",
+      role: "独立 AI 导演 / 16:9 宽银幕调度 / 精剪成片交付",
+      roleFilter: "AI 导演",
+      nature: "16:9 横屏完整精剪成片（流媒体剧集质感）",
+      featured: true,
+      poster: "assets/stills/saymyname-ep06-diner.jpg",
+      gallery: [
+        { src: "assets/stills/saymyname-ep06-diner.jpg", caption: "EP06（16:9 横屏）· 深夜霓虹美式餐馆红裙与西装双人同框对话张力" },
+        { src: "assets/stills/saymyname-ep06-closeup.jpg", caption: "EP06（16:9 横屏）· 散景暖灯下血唇情绪特写，真实皮肤与泪光质感" },
+        { src: "assets/stills/saymyname-ep05-miami.jpg", caption: "EP05（16:9 横屏）· 海湾高空落地窗双人宽银幕构图与自然日景光比" },
+        { src: "assets/stills/saymyname-ep09-night.jpg", caption: "EP09（16:9 横屏）· 水岸暗夜玻璃倒影双层纵深构图" }
+      ],
+      videos: [
+        { label: "EP06 完整 16:9 横屏成片（90s · 暗夜车厢 × 霓虹餐馆 × 情绪反转）", src: "assets/videos/saymyname-ep06-wide.mp4", poster: "assets/stills/saymyname-ep06-diner.jpg" },
+        { label: "EP05 完整 16:9 横屏成片（108s · 会议室博弈 × 海湾高层午餐）", src: "assets/videos/saymyname-ep05-wide.mp4", poster: "assets/stills/saymyname-ep05-miami.jpg" }
+      ],
+      summary: "彻底跳出 9:16 竖屏碎切套路的 16:9 横屏流媒体剧集代表作：以宽银幕纵深双人同框、连续跟移与电影级浅景深夜景散景，完整交付 EP05（108s）与 EP06（90s）横屏精剪成片。",
+      sections: {
+        opening: "《这次叫我的名字》（Say My Name This Time）是团队重点攻坚的 16:9 横屏 1080p 真人 AI 剧集，验证了导演体系跨画幅（9:16 → 16:9）的视听迁移能力。",
+        scriptNarrative: "现代豪门都市暗流情感与身份悬疑：EP05 聚焦董事会权力压迫与海湾高层试探，EP06 从私密暗夜车厢转入温暖霓虹美式餐馆的松弛反差，再骤然坠入危机血唇特写。",
+        directorStatement: "16:9 横屏的精髓不是把竖屏拉宽，而是把关系放进同一画幅里呼吸：用前景肩背、餐桌物件与窗外迈阿密海湾/城市车流建立真实空间层次，减少无意义高频碎切。",
+        visualAesthetics: "美剧流媒体电影级色调与实景布光：霓虹餐馆冷蓝窗外与暖橙台灯交织、高空海景柔和漫射日光、夜车幽暗轮廓光与自然皮肤纹理。",
+        visualAssets: "全剧锁定男女主多套礼服/西装/日装跨集一致性与 16:9 宽银幕景别构图，结合后期精确气口剪辑与英文字幕排版完成交付。",
+        shots: [
+          { no: "EP06-餐馆", tc: "16:9 · 双人同框", size: "中近景宽银幕对坐", focal: "50mm", motion: "稳态关系守势", action: "红丝绒露肩礼服与黑西装在美式餐馆共享汉堡，松弛反差铺垫情绪高点。", sound: "餐馆霓虹环境音 + 亲密对话" },
+          { no: "EP06-血唇", tc: "16:9 · 情绪特写", size: "极浅景深单人特写", focal: "85mm f/2.0", motion: "焦外霓虹散景", action: "嘴角微伤红痕与清澈微震眼神直抵屏幕，完成从浪漫到悬疑的瞬间反转。", sound: "环境声渐隐 + 关键揭晓台词" },
+          { no: "EP05-海湾", tc: "16:9 · 高空日景", size: "窗景纵深双人构图", focal: "35mm → 50mm", motion: "自然天光光比", action: "中轴海湾天际线居中分隔二人，对话暗藏试探与情绪张力。", sound: "高空餐厅安静环境声" }
+        ],
+        promptTitle: "16:9 横屏跨画幅摄影原则",
+        promptRaw: "16:9 横屏优先纵深双人同框与连续跟移，严禁照搬 9:16 高频碎切；利用左右留白与前景遮挡构建权力距离，保持自然肤质与实景散景。",
+        repairRecord: "针对 EP05/EP06/EP11 执行精细选版、音画分离提取独白与剪辑气口压缩，输出可直接上线播放的横屏成片。",
+        results: "完整交付多集 1920×1080 横屏精剪成片，展现跨画幅影视导演的成熟美学控制力。"
+      }
+    },
+    {
+      id: "cursed-lion-king",
+      num: "04",
+      title: "I Married the Cursed Lion King",
+      titleZh: "我嫁给受诅咒的狮王 · 巴洛克雪宫王庭质感精粹（EP11 / EP16）",
+      year: "2026.12",
+      type: "海外 AI 短剧",
+      format: "9:16 竖屏 · EP11/EP16 高定雪宫王庭成片精粹（1080p）",
+      aspect: "9:16",
+      role: "AI 导演 / 视觉美学定调 / 定点站位与质感精修",
+      roleFilter: "AI 导演",
+      nature: "巴洛克奇幻高定美学成片（1080p 精修版）",
+      featured: true,
+      poster: "assets/stills/lionking-ep11-poster.jpg",
+      gallery: [
+        { src: "assets/stills/lionking-ep11-poster.jpg", caption: "EP11 精修定版 · 烛光巴洛克王宫星纱高定礼服情绪特写" },
+        { src: "assets/stills/lionking-ep11-snowwindow.jpg", caption: "EP11 · 阿尔卑斯雪峰巨型拱窗逆光双人构图，冰蓝雪光与丝绒袍反差" },
+        { src: "assets/stills/lionking-ep16-lion.jpg", caption: "EP16 · 极地雪庭实拍质感雄狮与女主同框调度" }
+      ],
+      videos: [
+        { label: "EP11 & EP16 雪宫王庭高定美学与雄狮同框精粹（1080p）", src: "assets/videos/lionking-showcase.mp4", poster: "assets/stills/lionking-ep11-poster.jpg" }
+      ],
+      summary: "极高审美浓度的欧式巴洛克雪宫奇幻佳作：将烛光帷幔卧殿、雪山落地巨窗冷白逆光、星纱刺绣礼服材质与雪庭真实雄狮同框统一在实拍电影级影调中。",
+      sections: {
+        opening: "《我嫁给受诅咒的狮王》（EP10–19 共 61 段 1080p 归档）主打奢华冷峻的欧式巴洛克雪宫美学与奇幻猛兽写实交互。",
+        scriptNarrative: "轮椅上身负诅咒的狮王与被迫联姻的王后在冰封雪峰宫殿中从戒备走向羁绊，以极高服装与建筑规格放大宿命浪漫感。",
+        directorStatement: "奇幻题材一旦陷入廉价塑料 CG 感就会出戏：我把所有重心放在丝绒刺绣、毛领质感、雪窗冷光漫反射与雄狮毛发的真实光学响应上，让奇幻世界拥有可触摸的重量。",
+        visualAesthetics: "冷暖强烈对比的古典电影用光——室内琥珀烛火暖调与窗外苍茫雪峰冰蓝天光互映，杜绝过曝白雾与假锐化。",
+        visualAssets: "逐段严格校对高定星纱礼服、毛领黑金王袍、轮椅空间站位与雪庭真实动物比例，并在 EP10–14 完成多轮定点站位与质感返修。",
+        shots: [
+          { no: "EP11-肖像", tc: "1080p 精修版", size: "烛光浅景深仰角近景", focal: "85mm f/2.0", motion: "极微呼吸推进", action: "星纱高定礼服与珍珠冠冕在柔暖背景散景中呈现油画般细腻质感。", sound: "古典弦乐氛围 + 细腻原声" },
+          { no: "EP11-雪窗", tc: "1080p 精修版", size: "巨幅雪窗逆光关系景", focal: "35mm", motion: "剪影与窗光勾边", action: "阿尔卑斯雪峰落地拱窗前，轮椅狮王与王后以冷白逆光勾勒极强宿命张力。", sound: "风雪低鸣 + 贴近耳语" },
+          { no: "EP16-雪庭", tc: "1080p 实片", size: "冰雪石阶实拍质感同框", focal: "50mm", motion: "写实动物毛发光感", action: "冬日漫射天光下女主与写实雄狮自然同框，皮毛、雪景与礼服层次逼真无违和。", sound: "雪地脚步与低沉兽息" }
+        ],
+        promptTitle: "巴洛克雪宫实拍质感控光策略",
+        promptRaw: "以真实物理窗光（雪地冷漫反射）和室内低色温壁灯/烛火做明暗分区，严锁星纱薄透折射与暗金刺绣质感，雄狮毛发遵循自然阴天漫射光不加廉价特效光边。",
+        repairRecord: "针对 EP10–14 多段站位、镜距与质感执行定向精修（如 EP11 第 4 段重点重塑站位与镜头质感），成片完成度极高。",
+        results: "交付 61 段高美学 1080p 成片，成为奇幻宫廷类 AI 短剧的视觉审美代表。"
+      }
+    },
+    {
+      id: "one-more-tomorrow",
+      num: "05",
       title: "One More Tomorrow",
       titleZh: "再多一个明天 · 精品现实主义电影级短剧（6 段高光成片全收）",
       year: "2026",

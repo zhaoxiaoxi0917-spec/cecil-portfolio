@@ -1,12 +1,16 @@
-/* CECIL ZHAO V3.2 — Playful Cinema Scroll-Narrative Controller
- * Features: 24fps SMPTE Timecode HUD, Top Film-Reel Progress, Compact Chapter Rail,
- * Sticky Scrollytelling Stage, Horizontal Scroll-Linked 35mm Contact Strip & Draggable Wipe Sliders.
+/* CECIL ZHAO V4.0 — Tactile Cinema Interaction & Scroll-Narrative Controller
+ * Features:
+ *   - 24fps SMPTE Timecode HUD & Top Film-Reel Progress
+ *   - Compact Vertical Chapter Rail
+ *   - Sticky Scrollytelling Stage
+ *   - Interactive Left/Right Draggable 35mm Contact Strip (Pointer Drag + Inertia + Trackpad/Touch + Prev/Next + Scrub Bar + Click-vs-Drag)
+ *   - Draggable Before/After Curtain Wipe Sliders
+ *   - Hero Subtle Parallax (respects prefers-reduced-motion)
  */
 (function () {
   const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function formatSMPTE(ratio) {
-    // Map full page scroll (0..1) to a crisp 03:24:00 (204s @ 24fps) cinema reel timecode
     const totalFrames = Math.round(ratio * 204 * 24);
     const ff = totalFrames % 24;
     const totalSec = Math.floor(totalFrames / 24);
@@ -146,36 +150,230 @@
     });
   }
 
+  /* Interactive 35mm Contact Sheet: Native Scroll + Mouse Grab/Drag with Inertia + Prev/Next + Scrub Bar */
   function initHorizontalFilmstrip() {
-    if (prefersReduced) return;
     const bands = Array.from(document.querySelectorAll("[data-filmstrip-band]"));
     if (!bands.length) return;
-    let ticking = false;
-    function update() {
-      ticking = false;
-      const vh = window.innerHeight;
-      bands.forEach(band => {
-        const track = band.querySelector("[data-filmstrip-track]");
-        const vp = band.querySelector(".filmstrip-viewport");
-        if (!track || !vp) return;
-        const rect = band.getBoundingClientRect();
-        if (rect.bottom < -120 || rect.top > vh + 120) return;
-        const startY = vh * 0.82;
-        const span = Math.max(1, startY + rect.height * 0.65);
-        const progress = Math.min(1, Math.max(0, (startY - rect.top) / span));
-        const maxShift = Math.max(0, track.scrollWidth - vp.clientWidth);
-        const shift = -progress * maxShift;
-        track.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
-      });
-    }
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
+
+    bands.forEach(band => {
+      const vp = band.querySelector(".filmstrip-viewport");
+      const track = band.querySelector("[data-filmstrip-track]");
+      if (!vp || !track) return;
+
+      const prevBtn = band.querySelector("[data-strip-prev]");
+      const nextBtn = band.querySelector("[data-strip-next]");
+      const scrubRange = band.querySelector("[data-strip-scrub]");
+      const counterEl = band.querySelector("[data-strip-counter]");
+      const statusEl = band.querySelector("[data-strip-status]");
+      const cells = Array.from(track.querySelectorAll(".strip-cell"));
+      const total = cells.length;
+
+      // Scrollability edge fade hints fallback when CSS scroll-driven animations unsupported
+      if (!CSS.supports || !CSS.supports("animation-timeline", "scroll()")) {
+        if (cells.length >= 2 && "IntersectionObserver" in window) {
+          const edgeIO = new IntersectionObserver((entries) => {
+            entries.forEach(({ target, intersectionRatio }) => {
+              if (target === cells[0]) vp.classList.toggle("more-start", intersectionRatio < 0.98);
+              if (target === cells[cells.length - 1]) vp.classList.toggle("more-end", intersectionRatio < 0.98);
+            });
+          }, { root: vp, threshold: 0.98, rootMargin: "2px" });
+          edgeIO.observe(cells[0]);
+          edgeIO.observe(cells[cells.length - 1]);
+        }
       }
-    }, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
-    update();
+
+      let rafScroll = false;
+      let lastAnnounced = -1;
+
+      function getMaxScroll() {
+        return Math.max(0, vp.scrollWidth - vp.clientWidth);
+      }
+
+      function getActiveCellIndex() {
+        if (!cells.length) return 0;
+        const center = vp.scrollLeft + vp.clientWidth * 0.35;
+        let best = 0;
+        let bestDist = Infinity;
+        cells.forEach((cell, idx) => {
+          const cellCenter = cell.offsetLeft + cell.offsetWidth * 0.5;
+          const dist = Math.abs(cellCenter - center);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = idx;
+          }
+        });
+        return best;
+      }
+
+      function syncHUD(announce) {
+        const max = getMaxScroll();
+        const ratio = max > 0 ? Math.min(1, Math.max(0, vp.scrollLeft / max)) : 0;
+        if (scrubRange && document.activeElement !== scrubRange) {
+          scrubRange.value = String(Math.round(ratio * 1000));
+        }
+        const activeIdx = getActiveCellIndex();
+        if (counterEl && total > 0) {
+          const pad = n => String(n).padStart(2, "0");
+          counterEl.textContent = `${pad(activeIdx + 1)} / ${pad(total)}`;
+        }
+        if (prevBtn) {
+          const atStart = vp.scrollLeft <= 4;
+          prevBtn.disabled = atStart;
+          if (atStart && document.activeElement === prevBtn && nextBtn) nextBtn.focus();
+        }
+        if (nextBtn) {
+          const atEnd = max > 0 && vp.scrollLeft >= max - 4;
+          nextBtn.disabled = atEnd;
+          if (atEnd && document.activeElement === nextBtn && prevBtn) prevBtn.focus();
+        }
+        if (announce && statusEl && activeIdx !== lastAnnounced && total > 0) {
+          lastAnnounced = activeIdx;
+          statusEl.textContent = `底片 ${activeIdx + 1} / ${total}`;
+        }
+      }
+
+      let settleTimer = null;
+      vp.addEventListener("scroll", () => {
+        if (!rafScroll) {
+          rafScroll = true;
+          requestAnimationFrame(() => {
+            rafScroll = false;
+            syncHUD(false);
+          });
+        }
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => syncHUD(true), 160);
+      }, { passive: true });
+
+      // Prev / Next step buttons
+      function stepBy(dir) {
+        const cardW = (cells[0] ? cells[0].offsetWidth : 300) + 18;
+        const step = Math.max(cardW, Math.round(vp.clientWidth * 0.65));
+        vp.scrollBy({ left: dir * step, behavior: prefersReduced ? "auto" : "smooth" });
+      }
+      if (prevBtn) prevBtn.addEventListener("click", () => stepBy(-1));
+      if (nextBtn) nextBtn.addEventListener("click", () => stepBy(1));
+
+      // Interactive Scrub Range Slider
+      if (scrubRange) {
+        scrubRange.addEventListener("input", () => {
+          const max = getMaxScroll();
+          vp.scrollLeft = (Number(scrubRange.value) / 1000) * max;
+        });
+      }
+
+      // Keyboard Left/Right on focused viewport
+      vp.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepBy(1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepBy(-1);
+        }
+      });
+
+      // Mouse Grab-and-Drag with Smooth Momentum Inertia (Touch uses native browser physics!)
+      let isPointerDown = false;
+      let hasDragged = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let lastX = 0;
+      let lastTime = 0;
+      let velocity = 0;
+      let momentumId = 0;
+
+      function cancelMomentum() {
+        if (momentumId) {
+          cancelAnimationFrame(momentumId);
+          momentumId = 0;
+        }
+      }
+
+      function runMomentum() {
+        if (Math.abs(velocity) < 0.25) {
+          momentumId = 0;
+          vp.classList.remove("is-gliding");
+          return;
+        }
+        vp.scrollLeft -= velocity * 16;
+        velocity *= 0.92;
+        momentumId = requestAnimationFrame(runMomentum);
+      }
+
+      vp.addEventListener("pointerdown", (e) => {
+        // Only intercept mouse primary button; let touch/pen use native browser momentum scrolling
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        cancelMomentum();
+        isPointerDown = true;
+        hasDragged = false;
+        startX = e.clientX;
+        lastX = e.clientX;
+        lastTime = performance.now();
+        startScrollLeft = vp.scrollLeft;
+        velocity = 0;
+      });
+
+      vp.addEventListener("pointermove", (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - startX;
+        if (!hasDragged && Math.abs(dx) > 6) {
+          hasDragged = true;
+          vp.classList.add("is-dragging");
+          try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        if (!hasDragged) return;
+        const now = performance.now();
+        const dt = Math.max(1, now - lastTime);
+        velocity = (e.clientX - lastX) / dt;
+        lastX = e.clientX;
+        lastTime = now;
+        vp.scrollLeft = startScrollLeft - dx;
+      });
+
+      function endDrag(e) {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        vp.classList.remove("is-dragging");
+        if (e && typeof e.pointerId === "number" && vp.hasPointerCapture && vp.hasPointerCapture(e.pointerId)) {
+          try { vp.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+        if (hasDragged) {
+          // Flag briefly to suppress click-to-lightbox immediately after a drag gesture
+          vp.dataset.suppressClick = "1";
+          setTimeout(() => { delete vp.dataset.suppressClick; }, 120);
+          if (!prefersReduced && Math.abs(velocity) > 0.15) {
+            vp.classList.add("is-gliding");
+            momentumId = requestAnimationFrame(runMomentum);
+          }
+        }
+      }
+
+      vp.addEventListener("pointerup", endDrag);
+      vp.addEventListener("pointercancel", endDrag);
+
+      // Prevent native image ghost drag when grabbing mouse
+      track.addEventListener("dragstart", (e) => e.preventDefault());
+
+      // Suppress lightbox open if user just finished dragging
+      vp.addEventListener("click", (e) => {
+        if (vp.dataset.suppressClick === "1") {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      // Shift+Wheel horizontal scroll assist on desktop mice
+      vp.addEventListener("wheel", (e) => {
+        if (e.shiftKey && Math.abs(e.deltaY) > 0) {
+          e.preventDefault();
+          vp.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      window.addEventListener("resize", () => syncHUD(false), { passive: true });
+      syncHUD(false);
+    });
   }
 
   function initCompareSliders() {
@@ -185,6 +383,7 @@
       function setVal(v) {
         const clamped = Math.min(96, Math.max(4, Number(v)));
         stage.style.setProperty("--wipe", clamped + "%");
+        range.value = String(clamped);
       }
       range.addEventListener("input", () => setVal(range.value));
       setVal(range.value || 52);
@@ -221,6 +420,7 @@
       initHorizontalFilmstrip();
       initCompareSliders();
       initHeroParallax();
-    }
+    },
+    initCompareSliders
   };
 })();
